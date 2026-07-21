@@ -15,6 +15,8 @@ import PromotionsDashboard from "./PromotionsDashboard";
 import CentresAnalytics from "./CentresAnalytics";
 import Enquiries from "./Enquiries";
 import Orderspage from "./Orderspage";
+import Repportsanylisis from './Repportsanylisis';
+import FacilitiesManagement from './FacilitiesManagement';
 // import Salesdata from "./Salesdata";
 // import Quotations from "./Quotations";
 // import Orders from "./Orders";
@@ -65,6 +67,9 @@ export default function VendorDashboard() {
                     <Route path="centresanalytics" element={<CentresAnalytics />} />
                     <Route path="enquiries" element={<Enquiries />} />
                     <Route path="orderspage" element={<Orderspage />} />
+                    <Route path="/Repportsanylisis"element={<Repportsanylisis/>}/>
+                    <Route path="/FacilitiesManagement"element={<FacilitiesManagement/>}/>
+
                     {/* <Route path="salesdata" element={<Salesdata />} /> */}
                 </Routes>
             </div>

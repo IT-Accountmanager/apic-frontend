@@ -1,13 +1,9 @@
 // src/services/authService.js
 import { MAIN_API } from "../config/api";
-console.log('MAIN_API URL:', MAIN_API); // ✅ Add this line
 const authService = {
   // Login user with role-based endpoint
   login: async (identifier, password, role) => {
-    console.log('=== LOGIN ATTEMPT ===');
-    console.log('Role selected:', role);
-    console.log('Identifier:', identifier);
-    console.log('Password:', password ? '****' : 'empty');
+   
 
     try {
       // Map role to endpoint
@@ -22,7 +18,6 @@ const authService = {
         throw new Error('Invalid role selected');
       }
 
-      console.log('Endpoint:', endpoint);
 
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -68,24 +63,17 @@ const authService = {
     }
   },
 
-
-
-  // Register user with role-based endpoint
   // Register user with role-based endpoint
   register: async (userData, role) => {
     try {
       let endpoint = '';
       if (role === 'Innovator') {
         endpoint = `${MAIN_API}/user/register`;
-      } else if (role === 'admin') {
-        endpoint = `${MAIN_API}/admin/register`;
       } else if (role === 'vendor') {
         endpoint = `${MAIN_API}/vendor/register`;
       } else if (role === 'expert') {
-        // When expert API is available, update this
-        // For now, using user register endpoint
-        endpoint = `${MAIN_API}/user/register`;
-        console.warn('Expert registration using user endpoint - update when API is available');
+        endpoint = `${MAIN_API}/expert/register`;
+        console.warn('Expert registration - update when API is available');
       } else {
         throw new Error('Invalid role selected');
       }

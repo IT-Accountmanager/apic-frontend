@@ -21,6 +21,7 @@ export default function Sidebar({ collapsed, setCollapsed, basePath = "/admin" }
             items: [
                 { icon: LayoutDashboard, label: "Dashboard", path: `${basePath}`, end: true },
                 { icon: Cpu, label: "Machines", path: `${basePath}/machines` },
+                { icon: Cpu, label: "Facilities", path: `${basePath}/FacilitiesManagement` },
                 // { icon: Lightbulb, label: "Innovators", path: `${basePath}/userdata` },
                 // { icon: GraduationCap, label: "Experts", path: `${basePath}/expertsmanagement` },
 
@@ -28,6 +29,8 @@ export default function Sidebar({ collapsed, setCollapsed, basePath = "/admin" }
                 { icon: ShoppingCart, label: "Orders", path: `${basePath}/orderspage` },
                 // { icon: Megaphone, label: "Promotions", path: `${basePath}/promotionsdashboard` },
                 { icon: LifeBuoy, label: "Support", path: `${basePath}/support` },
+                 { icon: LifeBuoy, label: "Reports", path: `${basePath}/Repportsanylisis` },
+                
             ],
         },
     ];

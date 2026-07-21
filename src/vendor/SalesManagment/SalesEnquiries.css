@@ -70,14 +70,14 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  color: #e66d33;
+  color: #4f46e5;
   margin-bottom: 8px;
 }
 
 .vks-top-stat-value {
   font-size: 28px;
   font-weight: 800;
-  color: #e66d33;
+  color: #4f46e5;
   line-height: 1.2;
   margin-bottom: 4px;
 }
@@ -229,7 +229,7 @@ body {
 
 /* Status Card Colors */
 .vks-status-card-pending {
-  border-left-color: #f59e0b;
+  border-left-color: #4f46e5;
 }
 .vks-status-card-submitted {
   border-left-color: #3b82f6;
@@ -247,7 +247,7 @@ body {
   border-left-color: #06b6d4;
 }
 .vks-status-card-progress {
-  border-left-color: #f59e0b;
+  border-left-color: #4f46e5;
 }
 .vks-status-card-completed {
   border-left-color: #10b981;

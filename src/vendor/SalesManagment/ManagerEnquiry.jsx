@@ -457,7 +457,7 @@ const ManagerEnquiry = () => {
           </div>
           <div className="manager-enq-stat-card">
             <div className="manager-enq-stat-label">PENDING APPROVAL</div>
-            <div className="manager-enq-stat-value" style={{ color: '#f59e0b' }}>{pendingApprovalCount}</div>
+            <div className="manager-enq-stat-value" style={{ color: '#4f46e5' }}>{pendingApprovalCount}</div>
           </div>
           <div className="manager-enq-stat-card">
             <div className="manager-enq-stat-label">APPROVED</div>

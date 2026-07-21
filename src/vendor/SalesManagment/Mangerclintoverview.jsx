@@ -8,7 +8,7 @@ const ManagerDashboard = () => {
     { id: 2, name: 'Karan Verma', role: 'Executive', email: 'karan@company.com', phone: '+91 98765 43211', joinDate: '2024-02-10', status: 'Active', target: 3500000, achieved: 2160000, leads: 6, dealsWon: 3, avatar: 'K', color: '#10b981' },
     { id: 3, name: 'Neha Gupta', role: 'Manager', email: 'neha@company.com', phone: '+91 98765 43212', joinDate: '2023-11-20', status: 'Active', target: 4000000, achieved: 1200000, leads: 5, dealsWon: 2, avatar: 'N', color: '#8b5cf6' },
     { id: 4, name: 'Raj Malhotra', role: 'Sales Executive', email: 'raj@company.com', phone: '+91 98765 43213', joinDate: '2024-03-05', status: 'Active', target: 2500000, achieved: 500000, leads: 3, dealsWon: 1, avatar: 'R', color: '#ef4444' },
-    { id: 5, name: 'Aarav Mehta', role: 'Admin', email: 'aarav@company.com', phone: '+91 98765 43214', joinDate: '2023-10-01', status: 'Active', target: 0, achieved: 0, leads: 2, dealsWon: 1, avatar: 'A', color: '#f59e0b' }
+    { id: 5, name: 'Aarav Mehta', role: 'Admin', email: 'aarav@company.com', phone: '+91 98765 43214', joinDate: '2023-10-01', status: 'Active', target: 0, achieved: 0, leads: 2, dealsWon: 1, avatar: 'A', color: '#4f46e5' }
   ]);
 
   // Team performance metrics

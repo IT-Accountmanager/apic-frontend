@@ -107,7 +107,7 @@ const chats = [
 
 // ---- Status configuration ---------------------------------------------------
 const STATUS_CONFIG = {
-    pending_acceptance: { label: "Awaiting Buyer", bg: "#FFF7E6", text: "#B45309", dot: "#F59E0B" },
+    pending_acceptance: { label: "Awaiting Buyer", bg: "#FFF7E6", text: "#B45309", dot: "#4f46e5" },
     in_production: { label: "In Production", bg: "#E9F7FE", text: "#0369A1", dot: "#0EA5E9" },
     shipped: { label: "Shipped", bg: "#F3EEFE", text: "#6D28D9", dot: "#8B5CF6" },
     delivered: { label: "Delivered", bg: "#EAFBF1", text: "#15803D", dot: "#22C55E" },
@@ -266,7 +266,7 @@ export default function VendorDashboard() {
                         value={chats.length}
                         sub={`${stats.unreadChats} unread`}
                         icon={MessageSquare}
-                        accent="#F59E0B"
+                        accent="#4f46e5"
                     />
                     <StatCard
                         label="Vendor Rating"
@@ -403,7 +403,7 @@ export default function VendorDashboard() {
                                                                 m.utilization > 70
                                                                     ? "#22C55E"
                                                                     : m.utilization > 30
-                                                                        ? "#F59E0B"
+                                                                        ? "#4f46e5"
                                                                         : "#CBD5E1",
                                                         }}
                                                     />

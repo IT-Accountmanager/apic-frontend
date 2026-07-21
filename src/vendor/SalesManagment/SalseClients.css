@@ -40,16 +40,16 @@
 .cv-title {
   font-size: 28px;
   font-weight: 700;
-  color: #e66d33;
+  color: #4f46e5;
   margin: 0;
-  background: linear-gradient(135deg, #e66d33 0%, #e66d33 100%);
+  background: linear-gradient(135deg, #4f46e5 0%, #4f46e5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .cv-badge {
-  background: linear-gradient(135deg, #e66d33 0%, #e66d33 100%);
+  background: linear-gradient(135deg, #4f46e5 0%, #4f46e5 100%);
   color: white;
   padding: 4px 12px;
   border-radius: 20px;
@@ -117,8 +117,8 @@
 .cv-stat-value {
   font-size: 32px;
   font-weight: 700;
-  color: #e66d33;
-  background: linear-gradient(135deg, #e66d33 0%, #e66d33 100%);
+  color: #4f46e5;
+  background: linear-gradient(135deg, #4f46e5 0%, #4f46e5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -187,7 +187,7 @@
 
 .cv-cell-company {
   font-weight: 600;
-  color: #e66d33;
+  color: #4f46e5;
 }
 
 .cv-cell-email {
@@ -364,7 +364,7 @@
   align-items: center;
   padding: 20px 25px;
   border-bottom: 2px solid #e9ecef;
-  background: linear-gradient(135deg, #e66d33 0%, #e66d33 100%);
+  background: linear-gradient(135deg, #4f46e5 0%, #4f46e5 100%);
   color: white;
   border-radius: 20px 20px 0 0;
 }
@@ -420,7 +420,7 @@
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
-  color: #e66d33;
+  color: #4f46e5;
   font-size: 13px;
 }
 
@@ -440,7 +440,7 @@
 .cv-form-group textarea:focus,
 .cv-form-group select:focus {
   outline: none;
-  border-color: #e66d33;
+  border-color: #4f46e5;
   box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
 }
 
@@ -483,7 +483,7 @@
 
 .cv-detail-value {
   flex: 1;
-  color: #e66d33;
+  color: #4f46e5;
   font-size: 14px;
   word-break: break-word;
 }
@@ -519,7 +519,7 @@
   padding: 15px;
   border-radius: 12px;
   margin-bottom: 20px;
-  border-left: 4px solid #e66d33;
+  border-left: 4px solid #4f46e5;
 }
 
 .cv-info-box p {
@@ -838,7 +838,7 @@ input[type="file"]:hover {
   width: 20px;
   height: 20px;
   border: 2px solid #f3f3f3;
-  border-top: 2px solid #e66d33;
+  border-top: 2px solid #4f46e5;
   border-radius: 50%;
   animation: cvSpin 1s linear infinite;
 }

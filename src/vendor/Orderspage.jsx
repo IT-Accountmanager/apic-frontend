@@ -127,7 +127,7 @@ const initialOrders = [
 const STATUS_CONFIG = {
     pending_acceptance: {
         label: "Awaiting Your Acceptance",
-        dot: "#F59E0B",
+        dot: "#4f46e5",
         bg: "#FFF7E6",
         text: "#B45309",
     },
@@ -540,7 +540,7 @@ export default function OrdersPage() {
                         label="Pending Acceptance"
                         value={counts.pending}
                         icon={Clock}
-                        accent="#F59E0B"
+                        accent="#4f46e5"
                     />
                     <StatCard
                         label="Accepted / Active"

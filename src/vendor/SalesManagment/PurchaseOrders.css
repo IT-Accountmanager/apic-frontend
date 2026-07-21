@@ -259,7 +259,7 @@ padding: 1rem;
 }
 
 .po-project-status.pending {
-  color: #d97706;
+  color: #4f46e5;
   background: #fffbeb;
   padding: 0.25rem 0.75rem;
   border-radius: 40px;
@@ -302,7 +302,7 @@ padding: 1rem;
 
 /* Generate Project Button */
 .po-generate-project-btn {
-  background: linear-gradient(135deg, #e66d33, #e66d33);
+  background: linear-gradient(135deg, #4f46e5, #4f46e5);
   border: none;
   color: white;
   padding: 0.4rem 0.9rem;
@@ -339,7 +339,7 @@ padding: 1rem;
 .po-tip {
   margin: 0 2rem 2rem 2rem;
   background: #fef3c7;
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid #4f46e5;
   padding: 0.75rem 1rem;
   border-radius: 12px;
   display: flex;
@@ -489,7 +489,7 @@ padding: 1rem;
 .po-form-group select:focus,
 .po-form-group textarea:focus {
   outline: none;
-  border-color: #e66d33;
+  border-color: #4f46e5;
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
 }
 
@@ -557,14 +557,14 @@ padding: 1rem;
 
 .po-project-icon-large {
   font-size: 3rem;
-  background: linear-gradient(135deg, #e66d33, #e66d33);
+  background: linear-gradient(135deg, #4f46e5, #4f46e5);
   width: 60px;
   height: 60px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 20px;
-  background: linear-gradient(135deg, #e66d33, #e66d33);
+  background: linear-gradient(135deg, #4f46e5, #4f46e5);
   box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
 }
 
@@ -630,7 +630,7 @@ padding: 1rem;
 
 .po-status-planning {
   background: #fef3c7;
-  color: #d97706;
+  color: #4f46e5;
 }
 
 .po-status-active {
@@ -682,7 +682,7 @@ padding: 1rem;
 }
 
 .po-generate-save-button {
-  background: linear-gradient(135deg, #e66d33, #e66d33);
+  background: linear-gradient(135deg, #4f46e5, #4f46e5);
   border: none;
   color: white;
   padding: 0.5rem 1.2rem;

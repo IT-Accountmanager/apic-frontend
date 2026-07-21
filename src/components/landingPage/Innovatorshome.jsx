@@ -1,14 +1,15 @@
 // AbnerLogin.jsx
 import React, { useState } from 'react';
-import { 
-  CheckCircle, 
-  ArrowRight, 
-  Shield, 
-  Zap, 
-  Users, 
-  Mail, 
-  Lock, 
-  Eye, 
+import { Link, useNavigate } from "react-router-dom";
+import {
+  CheckCircle,
+  ArrowRight,
+  Shield,
+  Zap,
+  Users,
+  Mail,
+  Lock,
+  Eye,
   EyeOff,
   User,
   Building,
@@ -18,8 +19,8 @@ import {
 import Navbar from './Navbar';
 import './Innovatorshome.css';
 import InvoterFeatureSection from './InvoterFeatureSection';
-import  CTA from './CTA';
-import Footer from'./Footer';
+import CTA from './CTA';
+import Footer from './Footer';
 
 const AbnerLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -27,15 +28,18 @@ const AbnerLogin = () => {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsLoading(true);
     // Simulate login
+    navigate("/app/dashboard");
     setTimeout(() => {
       setIsLoading(false);
-      alert('✅ Login successful! Welcome to APIC ProtoHub.');
+
     }, 1500);
+
   };
 
   // Social Login Handlers
@@ -93,7 +97,7 @@ const AbnerLogin = () => {
 
               {/* Description */}
               <p className="abner-description">
-                Join the future of manufacturing innovation. Access cutting-edge 
+                Join the future of manufacturing innovation. Access cutting-edge
                 machinery and collaborate with experts.
               </p>
 
@@ -250,12 +254,12 @@ const AbnerLogin = () => {
                   </button>
 
                   {/* Divider */}
-                  <div className="abner-divider">
+                  {/* <div className="abner-divider">
                     <span>Or continue with</span>
-                  </div>
+                  </div> */}
 
                   {/* Social Login - With Functionality */}
-                  <div className="abner-social-login">
+                  {/* <div className="abner-social-login">
                     <button 
                       type="button" 
                       className="abner-social-btn google-btn"
@@ -289,11 +293,11 @@ const AbnerLogin = () => {
                       </svg>
                       GitHub
                     </button>
-                  </div>
+                  </div> */}
 
                   {/* Sign Up Link */}
                   <p className="abner-signup-link">
-                    Don't have an account? <a href="#">Sign up now</a>
+                    Don't have an account? <Link to="/register">Sign up now</Link>
                   </p>
                 </form>
               </div>
@@ -301,9 +305,9 @@ const AbnerLogin = () => {
           </div>
         </div>
       </section>
-      <InvoterFeatureSection/>
+      <InvoterFeatureSection />
       <CTA />
-            <Footer />
+      <Footer />
     </>
   );
 };

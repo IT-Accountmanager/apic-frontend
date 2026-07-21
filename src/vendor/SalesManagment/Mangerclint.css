@@ -65,7 +65,7 @@
 }
 
 .mgr-approval-btn {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, #4f46e5, #4f46e5);
   border: none;
   color: white;
   padding: 0.6rem 1.2rem;
@@ -208,7 +208,7 @@
 }
 
 .mgr-metric-value.mgr-warning {
-  color: #f59e0b;
+  color: #4f46e5;
 }
 
 .mgr-metric-trend {
@@ -378,7 +378,7 @@
 
 .mgr-target-btn {
   padding: 0.3rem 0.8rem;
-  background: #f59e0b;
+  background: #4f46e5;
   color: white;
   border: none;
   border-radius: 6px;
@@ -388,7 +388,7 @@
 }
 
 .mgr-target-btn:hover {
-  background: #d97706;
+  background: #4f46e5;
 }
 
 /* Charts Row */
@@ -847,7 +847,7 @@
   padding: 1rem;
   background: #f8fafc;
   border-radius: 12px;
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid #4f46e5;
 }
 
 .mgr-approval-info {
@@ -948,7 +948,7 @@
 
 .mgr-target-btn-modal {
   padding: 0.5rem 1.2rem;
-  background: #f59e0b;
+  background: #4f46e5;
   color: white;
   border: none;
   border-radius: 10px;
@@ -958,7 +958,7 @@
 }
 
 .mgr-target-btn-modal:hover {
-  background: #d97706;
+  background: #4f46e5;
 }
 
 /* Responsive Design */

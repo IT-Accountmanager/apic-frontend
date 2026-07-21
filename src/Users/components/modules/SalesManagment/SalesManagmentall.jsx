@@ -23,8 +23,8 @@ const Company = () => {
 
    const tabs = [
       { id: 2, name: "Dashboard", component: () => <SalesEnquiries title="Dashboard" /> },
-    { id: 7, name: "Sourcing", component: () => <Salsecommtionsectting title="Sourcing" /> },
-    { id: 1, name: "Enquiries", component: () => <SalesDashboard title="Dashboard" /> },
+    // { id: 7, name: "Sourcing", component: () => <Salsecommtionsectting title="Sourcing" /> },
+    // { id: 1, name: "Enquiries", component: () => <SalesDashboard title="Dashboard" /> },
   
     { id: 3, name: "Quotation Approval", component: () => <SalseQuotation title="Quotations" /> },
     // { id: 4, name: "Pipeline", component: () => <SalesPipeline title="Pipeline" /> },

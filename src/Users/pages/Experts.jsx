@@ -1,7 +1,29 @@
+import { useState } from "react";
 import ExpertCard from "../components/modules/experts/ExpertCard";
+import BookingPopup from "../components/modules/experts/BookingPopup";
 import expertsData from "../data/expertsData";
 
 export default function Experts() {
+  const [selectedExpert, setSelectedExpert] = useState(null);
+  const [showBooking, setShowBooking] = useState(false);
+
+  const handleBookClick = (expert) => {
+    setSelectedExpert(expert);
+    setShowBooking(true);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const handleCloseBooking = () => {
+    setShowBooking(false);
+    setSelectedExpert(null);
+    document.body.style.overflow = 'unset';
+  };
+
+  const handleBookingSubmit = (expert) => {
+    alert(`✅ Booking request sent to ${expert.name}!`);
+    handleCloseBooking();
+  };
+
   return (
     <div>
       <div className="bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#4c1d95] text-white rounded-2xl px-5 py-8 sm:px-8 sm:py-10 mb-6">
@@ -19,9 +41,22 @@ export default function Experts() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {expertsData.map((expert) => (
-          <ExpertCard key={expert.name} expert={expert} />
+          <ExpertCard 
+            key={expert.name} 
+            expert={expert} 
+            onBookClick={handleBookClick}
+          />
         ))}
       </div>
+
+      {/* Booking Popup */}
+      {showBooking && selectedExpert && (
+        <BookingPopup
+          expert={selectedExpert}
+          onClose={handleCloseBooking}
+          onSubmit={handleBookingSubmit}
+        />
+      )}
     </div>
   );
 }

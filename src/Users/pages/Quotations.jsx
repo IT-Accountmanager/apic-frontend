@@ -304,13 +304,13 @@ export default function Quotations() {
       </p>
 
       {/* Summary stats */}
-      <div className="grid sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
+     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
         {stats.map((s) => (
           <div
             key={s.label}
-            className="bg-white border border-gray-100 rounded-2xl p-5"
+            className="bg-white border border-gray-100 rounded-2xl p-3"
           >
-            <p className="text-xs font-semibold text-gray-400 tracking-wide mb-2">
+            <p className="text-xs font-semibold text-gray-400 tracking-wide">
               {s.label.toUpperCase()}
             </p>
             <p className="text-2xl font-extrabold text-gray-900">{s.value}</p>
@@ -319,7 +319,7 @@ export default function Quotations() {
       </div>
 
       {/* Table */}
-      <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden mb-8">
+      <div className="bg-white border border-gray-100 rounded-2xl overflow-auto mb-8">
         <table className="w-full text-sm">
           <thead style={{backgroundColor:"#f9fbfe"}}>
             <tr className="border-b border-gray-100 text-left text-xs font-semibold text-gray-400 tracking-wide">
@@ -345,7 +345,7 @@ export default function Quotations() {
                   key={q.id}
                   className="border-b border-gray-50 last:border-0 hover:bg-gray-50/60 transition"
                 >
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-4" style={{ whiteSpace:"nowrap"}}>
                     <p className="font-semibold text-gray-900">{q.title}</p>
                     <p className="text-xs text-gray-400">{q.id}</p>
                   </td>

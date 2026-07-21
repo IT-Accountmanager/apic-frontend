@@ -200,7 +200,7 @@ export default function Login() {
     const [inputType, setInputType] = useState("email"); // 'email' or 'phone'
 
     const roles = [
-        { id: "user", label: "innovator", icon: User },
+        { id: "user", label: "Innovator", icon: User },
         { id: "expert", label: "Expert", icon: Briefcase },
         { id: "vendor", label: "Vendor", icon: Building2 },
         { id: "admin", label: "Admin", icon: Shield },
@@ -235,12 +235,13 @@ export default function Login() {
 
     //         if (response.success) {
     //             console.log('Redirecting based on role:', selectedRole);
+                
 
     //             // ✅ Updated redirect logic
     //             if (selectedRole === "user" || selectedRole === "Innovator") {
     //                 navigate("/app/dashboard");
     //             } else if (selectedRole === "expert") {
-    //                 navigate("/app/expert-dashboard");
+    //                 navigate("/experts");
     //             } else if (selectedRole === "admin") {
     //                 navigate("/admin");
     //             } else if (selectedRole === "vendor") {
@@ -260,6 +261,8 @@ export default function Login() {
     //         setLoading(false);
     //     }
     // };
+
+
     const handleSubmit = (e) => {
         e.preventDefault();
 
@@ -277,6 +280,8 @@ export default function Login() {
             navigate("/vendor");  // ✅ Test if vendor path works
         }
     };
+    
+    
     return (
         <div className="min-h-screen grid lg:grid-cols-2">
             {/* Left panel */}
@@ -328,7 +333,7 @@ export default function Login() {
                     )}
 
                     {/* Role Selector - Subtle Toggle */}
-                    <div className="bg-gray-50/80 rounded-xl p-1.5 mb-8 border border-gray-100/80 flex gap-1">
+                    <div style={{ overflow:"auto"}} className="bg-gray-50/80 rounded-xl p-1.5 mb-8 border border-gray-100/80 flex gap-1">
                         {roles.map((role) => {
                             const Icon = role.icon;
                             const isActive = selectedRole === role.id;
@@ -338,7 +343,7 @@ export default function Login() {
                                     type="button"
                                     onClick={() => setSelectedRole(role.id)}
                                     className={`
-                                        flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200
+                                        flex-1 flex items-center justify-center gap-2 px-2 py-1.5 rounded-lg text-sm font-medium transition-all duration-200
                                         ${isActive
                                             ? "bg-white shadow-sm text-indigo-700 ring-1 ring-indigo-100"
                                             : "text-gray-500 hover:text-gray-700 hover:bg-white/50"

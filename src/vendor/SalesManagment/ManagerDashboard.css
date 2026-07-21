@@ -70,14 +70,14 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  color: #e66d33;
+  color: #4f46e5;
   margin-bottom: 8px;
 }
 
 .manager-top-stat-value {
   font-size: 28px;
   font-weight: 800;
-  color: #e66d33;
+  color: #4f46e5;
   line-height: 1.2;
   margin-bottom: 4px;
 }
@@ -229,7 +229,7 @@ body {
 
 /* Status Card Colors */
 .manager-status-card-pending {
-  border-left-color: #f59e0b;
+  border-left-color: #4f46e5;
 }
 .manager-status-card-submitted {
   border-left-color: #3b82f6;
@@ -247,7 +247,7 @@ body {
   border-left-color: #06b6d4;
 }
 .manager-status-card-progress {
-  border-left-color: #f59e0b;
+  border-left-color: #4f46e5;
 }
 .manager-status-card-completed {
   border-left-color: #10b981;
@@ -345,7 +345,7 @@ body {
 
 .manager-owner-name {
   font-weight: 600;
-  color: #e66d33;
+  color: #4f46e5;
 }
 
 /* Progress Bar */
@@ -359,7 +359,7 @@ body {
   font-size: 12px;
   font-weight: 700;
   min-width: 42px;
-  color: #e66d33;
+  color: #4f46e5;
 }
 
 .manager-progress-bar {
@@ -372,7 +372,7 @@ body {
 }
 
 .manager-progress-fill {
-  background: #e66d33;
+  background: #4f46e5;
   height: 6px;
   border-radius: 20px;
   transition: width 0.3s ease;

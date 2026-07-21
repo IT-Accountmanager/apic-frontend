@@ -231,7 +231,7 @@
 }
 
 .enq-edit-quote-btn {
-  background: #f59e0b;
+  background: #4f46e5;
   color: white;
 }
 
@@ -980,7 +980,7 @@
 }
 
 .enq-edit-quote-btn {
-  background: #f59e0b;
+  background: #4f46e5;
   color: white;
   border: none;
   padding: 5px 12px;
@@ -992,7 +992,7 @@
 }
 
 .enq-edit-quote-btn:hover {
-  background: #d97706;
+  background: #4f46e5;
 }
 
 .enq-send-again-btn {

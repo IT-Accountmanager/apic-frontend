@@ -22,7 +22,7 @@ const SalesReports = () => {
     { id: 2, name: 'Karan Verma', role: 'Executive', leads: 6, converted: 4, dealsWon: 3, revenue: 2160000, target: 3500000, avatar: 'K', color: '#10b981', trend: '+8%' },
     { id: 3, name: 'Neha Gupta', role: 'Manager', leads: 5, converted: 4, dealsWon: 2, revenue: 1200000, target: 4000000, avatar: 'N', color: '#8b5cf6', trend: '+5%' },
     { id: 4, name: 'Raj Malhotra', role: 'Sales Executive', leads: 3, converted: 2, dealsWon: 1, revenue: 500000, target: 2500000, avatar: 'R', color: '#ef4444', trend: '-2%' },
-    { id: 5, name: 'Aarav Mehta', role: 'Admin', leads: 2, converted: 1, dealsWon: 1, revenue: 0, target: 0, avatar: 'A', color: '#f59e0b', trend: '0%' }
+    { id: 5, name: 'Aarav Mehta', role: 'Admin', leads: 2, converted: 1, dealsWon: 1, revenue: 0, target: 0, avatar: 'A', color: '#4f46e5', trend: '0%' }
   ]);
 
   // Monthly revenue data
@@ -38,7 +38,7 @@ const SalesReports = () => {
   // Deal pipeline data
   const pipelineData = [
     { name: 'Won Deals', value: 12, color: '#10b981', percentage: 50 },
-    { name: 'In Negotiation', value: 6, color: '#f59e0b', percentage: 25 },
+    { name: 'In Negotiation', value: 6, color: '#4f46e5', percentage: 25 },
     { name: 'Proposal Sent', value: 4, color: '#3b82f6', percentage: 17 },
     { name: 'Initial Contact', value: 2, color: '#8b5cf6', percentage: 8 }
   ];

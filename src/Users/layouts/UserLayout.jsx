@@ -401,7 +401,7 @@ function NavItem({ to, label, icon: Icon, badge, onClick, isCollapsed }) {
       title={isCollapsed ? label : ""}
     >
       <span className={`flex items-center gap-3 ${isCollapsed ? "justify-center" : ""}`}>
-        <Icon className="w-5 h-5 shrink-0" />
+        <Icon className="w-6 h-6 shrink-0" />
         {!isCollapsed && <span className="truncate">{label}</span>}
       </span>
       {!isCollapsed && badge != null && (
@@ -631,13 +631,13 @@ export default function UserLayout() {
               {isProfileOpen && (
                 <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-100 py-1 overflow-hidden z-50 animate-fadeIn">
                   {/* User info */}
-                  <div className="px-4 py-3 border-b border-gray-100">
+                  {/* <div className="px-4 py-3 border-b border-gray-100">
                     <p className="font-semibold text-gray-900">A. Reddy</p>
                     <p className="text-xs text-gray-500">innovator@apic.ap.gov.in</p>
-                  </div>
+                  </div> */}
 
                   {/* Menu items */}
-                  <button
+                  {/* <button
                     onClick={() => {
                       closeProfile();
                       // Navigate to profile page if needed
@@ -647,9 +647,9 @@ export default function UserLayout() {
                     <User className="w-4 h-4 text-gray-400" />
                     Profile
                     <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
-                  </button>
+                  </button> */}
 
-                  <button
+                  {/* <button
                     onClick={() => {
                       closeProfile();
                       // Navigate to settings page if needed
@@ -659,16 +659,16 @@ export default function UserLayout() {
                     <Settings className="w-4 h-4 text-gray-400" />
                     Settings
                     <ChevronRight className="w-4 h-4 text-gray-300 ml-auto" />
-                  </button>
+                  </button> */}
 
                   {/* Logout button */}
                   <button
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition border-t border-gray-100"
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-black-600 hover:bg-red-50 transition border-t border-gray-100"
                   >
                     <LogOut className="w-4 h-4" />
                     Logout
-                    <ChevronRight className="w-4 h-4 text-red-300 ml-auto" />
+                    <ChevronRight className="w-4 h-4 text-black-300 ml-auto" />
                   </button>
                 </div>
               )}
