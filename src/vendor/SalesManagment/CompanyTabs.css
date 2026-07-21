@@ -1,0 +1,97 @@
+/* ================================
+   Company Tabs Unique CSS
+   File: CompanyTabs.css
+================================ */
+
+/* Main Wrapper */
+.cm-tabs-wrapper {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Scroll Container */
+.cm-tabs-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 10px 0;
+}
+
+.cm-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tabs Row */
+.cm-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: max-content;
+}
+
+/* Tab Button */
+.cm-tab-btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #555;
+  position: relative;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+/* Hover */
+.cm-tab-btn:hover {
+  color: #4f46e5;
+}
+
+/* Active Tab */
+.cm-tab-btn.cm-tab-active {
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* Bottom Active Line */
+.cm-tab-btn.cm-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: #4f46e5;
+  border-radius: 20px;
+}
+
+/* Component Section */
+.cm-tab-content {
+  width: 100%;
+  height: 70vh;
+  overflow: auto;
+}
+
+/* Desktop Sticky */
+@media (min-width: 769px) {
+  .cm-tabs-wrapper {
+    position: sticky;
+    top: 0;
+    background: #fff;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .cm-tabs-row {
+    gap: 18px;
+  }
+
+  .cm-tab-btn {
+    font-size: 14px;
+  }
+}

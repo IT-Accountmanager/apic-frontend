@@ -1,0 +1,612 @@
+/* Dashboard.css - Unique vks- prefixed classes */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+ 
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Main Container */
+.vks-dashboard-container {
+  min-height: 100vh;
+
+}
+
+.vks-dashboard-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Header Area */
+.vks-header-area {
+  margin-bottom: 28px;
+}
+
+.vks-title-main {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a2c3e;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+
+.vks-title-sub {
+  font-size: 14px;
+  color: #5a6e7c;
+  border-left: 3px solid #3b82f6;
+  padding-left: 12px;
+  margin-top: 4px;
+}
+
+/* Top Stats Grid - 6 cards */
+.vks-top-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.vks-top-stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid #e9ecef;
+}
+
+.vks-top-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.vks-top-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #e66d33;
+  margin-bottom: 8px;
+}
+
+.vks-top-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #e66d33;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.vks-top-stat-sub {
+  font-size: 10px;
+  color: #8ba0b0;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Pipeline Flow Area */
+.vks-pipeline-area {
+  background: white;
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 10px;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow-x: auto;
+}
+
+.vks-section-heading {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e2f3e;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #eef2f6;
+}
+
+.vks-pipeline-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 700px;
+}
+
+.vks-pipeline-node {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-width: 110px;
+  text-align: center;
+  border: 1px solid #e4e9ef;
+  transition: all 0.2s;
+}
+
+.vks-pipeline-node:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.vks-pipeline-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3b4e5e;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.vks-pipeline-counter {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1f3a4b;
+  line-height: 1.2;
+}
+
+.vks-pipeline-amount {
+  font-size: 11px;
+  font-weight: 600;
+  color: #2c7a4d;
+  background: #e6f4ea;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-top: 8px;
+}
+
+.vks-pipeline-connector {
+  font-size: 22px;
+  color: #9aaebf;
+  font-weight: 400;
+  margin: 0 4px;
+}
+
+/* Two Column Layout */
+.vks-two-column-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* Enquiry Status & Project Status Cards */
+.vks-enquiry-status-area,
+.vks-project-status-area {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.vks-status-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vks-status-card {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s;
+  border-left: 4px solid;
+}
+
+.vks-status-card:hover {
+  transform: translateX(4px);
+  background: #f1f5f9;
+}
+
+.vks-status-card-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b4e5e;
+}
+
+.vks-status-card-count {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1e2f3e;
+}
+
+.vks-status-card-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c7a4d;
+  background: #e6f4ea;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* Status Card Colors */
+.vks-status-card-pending {
+  border-left-color: #f59e0b;
+}
+.vks-status-card-submitted {
+  border-left-color: #3b82f6;
+}
+.vks-status-card-approved {
+  border-left-color: #10b981;
+}
+.vks-status-card-rejected {
+  border-left-color: #ef4444;
+}
+.vks-status-card-revision {
+  border-left-color: #8b5cf6;
+}
+.vks-status-card-initiated {
+  border-left-color: #06b6d4;
+}
+.vks-status-card-progress {
+  border-left-color: #f59e0b;
+}
+.vks-status-card-completed {
+  border-left-color: #10b981;
+}
+
+/* Recent Enquiries Area */
+.vks-recent-area {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.vks-recent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #eef2f6;
+}
+
+.vks-recent-header .vks-section-heading {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.vks-view-all-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: #3b82f6;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.vks-view-all-link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* Table Styles */
+.vks-table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.vks-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.vks-table-header-row {
+  background: #f9fbfd;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.vks-table-header {
+  text-align: left;
+  padding: 14px 12px;
+  font-weight: 700;
+  font-size: 12px;
+  color: #4f6f8f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vks-table-row {
+  border-bottom: 1px solid #f0f3f8;
+  transition: background 0.15s;
+}
+
+.vks-table-row:hover {
+  background: #fafcff;
+}
+
+.vks-table-cell {
+  padding: 14px 12px;
+  color: #1e2f3e;
+  font-size: 13px;
+}
+
+/* Status Badges for Table */
+.vks-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vks-badge-approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.vks-badge-quote-submitted {
+  background: #fff3e0;
+  color: #b45309;
+}
+
+.vks-badge-pending-quote {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.vks-client-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vks-client-accepted {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.vks-client-negotiation {
+  background: #ffedd5;
+  color: #b45309;
+}
+
+.vks-client-empty {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN - ALL SCREENS & MOBILE VIEWS */
+/* ============================================ */
+
+/* Desktop (1200px+) */
+@media (min-width: 1200px) {
+  .vks-dashboard-wrapper {
+    max-width: 1400px;
+  }
+}
+
+/* Tablet Landscape (992px - 1199px) */
+@media (max-width: 1199px) {
+  .vks-top-stats-grid {
+    gap: 10px;
+  }
+  .vks-top-stat-value {
+    font-size: 24px;
+  }
+  .vks-status-card {
+    padding: 12px 14px;
+  }
+  .vks-status-card-count {
+    font-size: 20px;
+  }
+}
+
+/* Tablet (768px - 991px) */
+@media (max-width: 991px) {
+  .vks-top-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  
+  .vks-two-column-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .vks-pipeline-track {
+    min-width: 650px;
+  }
+  
+  .vks-pipeline-node {
+    min-width: 95px;
+    padding: 10px 12px;
+  }
+  
+  .vks-pipeline-name {
+    font-size: 10px;
+  }
+  
+  .vks-pipeline-counter {
+    font-size: 18px;
+  }
+}
+
+/* Mobile Landscape (576px - 767px) */
+@media (max-width: 767px) {
+  .vks-dashboard-container {
+    padding: 16px;
+  }
+  
+  .vks-title-main {
+    font-size: 24px;
+  }
+  
+  .vks-title-sub {
+    font-size: 12px;
+  }
+  
+  .vks-top-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .vks-top-stat-card {
+    padding: 12px 10px;
+  }
+  
+  .vks-top-stat-value {
+    font-size: 22px;
+  }
+  
+  .vks-top-stat-label {
+    font-size: 10px;
+  }
+  
+  .vks-pipeline-track {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-width: auto;
+  }
+  
+  .vks-pipeline-connector {
+    transform: rotate(90deg);
+    text-align: center;
+    margin: -8px 0;
+  }
+  
+  .vks-pipeline-node {
+    width: 100%;
+  }
+  
+  .vks-section-heading {
+    font-size: 16px;
+  }
+  
+  .vks-status-card {
+    padding: 10px 14px;
+  }
+  
+  .vks-status-card-name {
+    font-size: 12px;
+  }
+  
+  .vks-status-card-count {
+    font-size: 20px;
+  }
+  
+  .vks-status-card-value {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+  
+  .vks-table-header,
+  .vks-table-cell {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+  
+  .vks-recent-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Mobile Portrait (375px - 575px) */
+@media (max-width: 575px) {
+  .vks-dashboard-container {
+    padding: 12px;
+  }
+  
+  .vks-title-main {
+    font-size: 20px;
+  }
+  
+  .vks-top-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .vks-top-stat-card {
+    padding: 10px 12px;
+  }
+  
+  .vks-top-stat-value {
+    font-size: 20px;
+  }
+  
+  .vks-pipeline-area,
+  .vks-enquiry-status-area,
+  .vks-project-status-area,
+  .vks-recent-area {
+    padding: 16px 12px;
+  }
+  
+  .vks-status-card {
+    padding: 10px 12px;
+  }
+  
+  .vks-status-card-count {
+    font-size: 18px;
+  }
+  
+  .vks-table-header,
+  .vks-table-cell {
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+  
+  .vks-status-badge,
+  .vks-client-badge {
+    padding: 2px 8px;
+    font-size: 9px;
+  }
+}
+
+/* Small Mobile (up to 374px) */
+@media (max-width: 374px) {
+  .vks-dashboard-container {
+    padding: 8px;
+  }
+  
+  .vks-title-main {
+    font-size: 18px;
+  }
+  
+  .vks-top-stat-value {
+    font-size: 18px;
+  }
+  
+  .vks-top-stat-label {
+    font-size: 9px;
+  }
+  
+  .vks-status-card-name {
+    font-size: 11px;
+  }
+  
+  .vks-status-card-count {
+    font-size: 16px;
+  }
+  
+  .vks-status-card-value {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+  
+  .vks-table-header,
+  .vks-table-cell {
+    padding: 6px 4px;
+    font-size: 9px;
+  }
+  
+  .vks-view-all-link {
+    font-size: 11px;
+  }
+}

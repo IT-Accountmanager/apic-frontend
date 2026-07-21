@@ -27,9 +27,10 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-gray-600">
             <li><a href="#facilities" className="hover:text-indigo-600">Facilities</a></li>
             <li><a href="#machines" className="hover:text-indigo-600">Machines</a></li>
-            <li><a href="#dashboard" className="hover:text-indigo-600">Innovator Dashboard</a></li>
-            <li><a href="#admin" className="hover:text-indigo-600">APIC Admin ERP</a></li>
-            <li><a href="#command" className="hover:text-indigo-600">Statewide Command</a></li>
+
+            <li><a href="#dashboard" className="hover:text-indigo-600">Innovator</a></li>
+            <li><a href="#admin" className="hover:text-indigo-600"></a>Export</li>
+
           </ul>
         </div>
 

@@ -7,6 +7,8 @@ import ExploreCentres from "./ExploreCentres";
 import BuiltFor from "./BuiltFor";
 import CTA from "./CTA";
 import Footer from "./Footer";
+import MachineCategories from "./MachineCategories";
+import Expertsdata from "./Expertsdata";
 
 export default function Landing() {
   return (
@@ -15,10 +17,13 @@ export default function Landing() {
       <Hero />
       <Stats />
       <Features />
-      <HowItWorks />
+      {/* <HowItWorks /> */}
+      <MachineCategories />
       <ExploreCentres />
-      <BuiltFor />
+      {/* <BuiltFor /> */}
+      <Expertsdata />
       <CTA />
+   
       <Footer />
     </div>
   );

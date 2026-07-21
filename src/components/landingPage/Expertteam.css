@@ -1,0 +1,849 @@
+/* ExpertMarketplace.css */
+.expert-marketplace {
+  width: 100%;
+  padding: 40px 20px 60px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.expert-marketplace-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ========== HEADER ========== */
+.expert-marketplace-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.expert-marketplace-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #eef2ff, #ede9fe);
+  color: #4f46e5;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.expert-marketplace-title {
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.expert-marketplace-title span {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.expert-marketplace-desc {
+  font-size: 15px;
+  color: #64748b;
+}
+
+/* ========== TOOLBAR ========== */
+.expert-marketplace-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.expert-search-wrapper {
+  flex: 1;
+  position: relative;
+  min-width: 200px;
+}
+
+.expert-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.expert-search-input {
+  width: 100%;
+  padding: 12px 40px 12px 44px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #0f172a;
+  background: white;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.expert-search-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.expert-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.expert-search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.expert-search-clear:hover {
+  color: #475569;
+}
+
+.expert-filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.expert-filter-toggle:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.expert-filter-count {
+  background: #6366f1;
+  color: white;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 50px;
+}
+
+/* ========== FILTER OPTIONS ========== */
+.expert-filter-options {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.expert-filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.expert-filter-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.expert-filter-clear {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #6366f1;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.expert-filter-clear:hover {
+  color: #4f46e5;
+}
+
+.expert-filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.expert-filter-tag {
+  padding: 6px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.expert-filter-tag:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.expert-filter-tag.active {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  border-color: #6366f1;
+}
+
+/* ========== RESULTS COUNT ========== */
+.expert-results-count {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.expert-results-count span {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ========== EXPERT CARDS GRID ========== */
+.expert-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Expert Card */
+.expert-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.expert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.expert-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.expert-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.expert-card:hover .expert-card-img {
+  transform: scale(1.05);
+}
+
+.expert-verified-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #22c55e;
+}
+
+.expert-verified-badge svg {
+  color: #22c55e;
+}
+
+.expert-availability {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.expert-availability.available {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.expert-availability.busy {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.expert-card-content {
+  padding: 16px 18px 18px;
+}
+
+.expert-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.expert-card-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.expert-card-role {
+  font-size: 12px;
+  color: #6366f1;
+  font-weight: 500;
+}
+
+.expert-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #fef3c7;
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.expert-card-details {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.expert-card-detail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.expert-card-detail svg {
+  color: #94a3b8;
+}
+
+.expert-card-expertise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.expert-skill-tag {
+  padding: 2px 10px;
+  background: #f1f5f9;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.expert-skill-tag.more {
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.expert-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.expert-connect-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.expert-connect-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.expert-book-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: white;
+  color: #334155;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.expert-book-btn:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+  background: #f8fafc;
+}
+
+/* ========== VIEW MORE ========== */
+.expert-view-more {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.expert-view-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  background: white;
+  color: #6366f1;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.expert-view-more-btn:hover:not(:disabled) {
+  border-color: #6366f1;
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.1);
+}
+
+.expert-view-more-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========== NO RESULTS ========== */
+.expert-no-results {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+  border: 2px dashed #e2e8f0;
+}
+
+.expert-no-results-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  margin: 0 auto 16px;
+}
+
+.expert-no-results-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.expert-no-results-desc {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.expert-no-results-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.expert-no-results-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+}
+
+/* ========== BOOKING POPUP ========== */
+.expert-booking-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.expert-booking-popup {
+  background: white;
+  border-radius: 24px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 32px;
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.expert-booking-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #64748b;
+}
+
+.expert-booking-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.expert-booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.expert-booking-expert-info {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.expert-booking-expert-image {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.expert-booking-expert-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.expert-booking-expert-role {
+  font-size: 13px;
+  color: #6366f1;
+  font-weight: 500;
+}
+
+.expert-booking-expert-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #d97706;
+  font-weight: 600;
+}
+
+.expert-booking-expert-reviews {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.expert-booking-rate {
+  text-align: right;
+}
+
+.expert-booking-rate-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.expert-booking-rate-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Booking Form */
+.expert-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.expert-booking-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expert-booking-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.expert-booking-label svg {
+  color: #6366f1;
+}
+
+.expert-booking-input,
+.expert-booking-textarea {
+  padding: 10px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #0f172a;
+  transition: all 0.3s ease;
+  outline: none;
+  font-family: inherit;
+}
+
+.expert-booking-input:focus,
+.expert-booking-textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.expert-booking-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.expert-booking-summary {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 4px;
+}
+
+.expert-booking-summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #475569;
+  padding: 4px 0;
+}
+
+.expert-booking-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.expert-booking-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 4px;
+}
+
+.expert-booking-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.3);
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .expert-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .expert-marketplace {
+    padding: 30px 16px 40px;
+  }
+
+  .expert-marketplace-toolbar {
+    flex-direction: column;
+  }
+
+  .expert-filter-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .expert-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .expert-booking-popup {
+    padding: 24px 20px;
+    margin: 10px;
+  }
+
+  .expert-booking-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .expert-booking-rate {
+    text-align: left;
+    width: 100%;
+  }
+
+  .expert-booking-expert-info {
+    width: 100%;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .expert-marketplace {
+    padding: 20px 12px 30px;
+  }
+
+  .expert-marketplace-title {
+    font-size: 24px;
+  }
+
+  .expert-booking-popup {
+    padding: 20px 16px;
+  }
+
+  .expert-booking-expert-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .expert-booking-expert-name {
+    font-size: 16px;
+  }
+
+  .expert-view-more-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .expert-filter-tags {
+    gap: 6px;
+  }
+
+  .expert-filter-tag {
+    font-size: 11px;
+    padding: 4px 12px;
+  }
+
+  .expert-card-actions {
+    flex-direction: column;
+  }
+
+  .expert-card-details {
+    gap: 8px;
+  }
+
+  .expert-card-detail {
+    font-size: 11px;
+  }
+}

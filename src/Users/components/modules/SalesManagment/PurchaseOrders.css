@@ -1,0 +1,887 @@
+/* PurchaseOrders.css - Complete styles for Purchase Orders component */
+
+/* Container and Layout */
+.po-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.po-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+
+
+  overflow: hidden;
+}
+
+/* Header Section */
+.po-header {
+padding: 1rem;
+
+  color: black;
+}
+
+.po-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.po-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.po-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+  color:"black";
+  background-color: black;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.po-badge {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.25rem 0.75rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.po-add-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.po-add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.po-description {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* Statistics Cards */
+.po-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.po-stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+}
+
+.po-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.po-stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.po-stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin-top: 0.25rem;
+}
+
+/* Success Toast Message */
+.po-success-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  z-index: 1100;
+  animation: slideInRight 0.3s ease, fadeOut 0.5s ease 2.5s forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.po-success-toast-icon {
+  font-size: 1.2rem;
+}
+
+/* Row Success Animation */
+.po-row-success {
+  background: linear-gradient(90deg, #ecfdf5, #d1fae5);
+  animation: highlightGreen 0.5s ease;
+}
+
+@keyframes highlightGreen {
+  0% {
+    background: #ffffff;
+  }
+  50% {
+    background: #a7f3d0;
+  }
+  100% {
+    background: #ecfdf5;
+  }
+}
+
+/* Table Section */
+.po-table-section {
+  padding: 0 2rem 2rem 2rem;
+}
+
+.po-table-responsive {
+  overflow-x: auto;
+}
+
+.po-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.po-table th {
+  text-align: left;
+  padding: 1rem 0.75rem;
+  background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.po-table td {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.po-table tr:hover {
+  background: #faf9ff;
+}
+
+.po-cell-po-no {
+  font-weight: 600;
+  color: #4f46e5;
+  font-family: monospace;
+}
+
+.po-cell-value {
+  font-weight: 600;
+  color: #059669;
+}
+
+.po-doc-btn {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.po-doc-btn:hover {
+  background: #eff6ff;
+}
+
+/* Project Status Styles */
+.po-project-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+
+.po-project-status.success {
+  color: #059669;
+  background: #ecfdf5;
+  padding: 0.25rem 0.75rem;
+  border-radius: 40px;
+  width: fit-content;
+}
+
+.po-project-status.pending {
+  color: #d97706;
+  background: #fffbeb;
+  padding: 0.25rem 0.75rem;
+  border-radius: 40px;
+  width: fit-content;
+}
+
+.po-success-tick {
+  background: #059669;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.po-pending-icon {
+  font-size: 14px;
+}
+
+.po-view-project-btn {
+  background: none;
+  border: 1px solid #059669;
+  color: #059669;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  transition: all 0.2s;
+}
+
+.po-view-project-btn:hover {
+  background: #059669;
+  color: white;
+}
+
+/* Generate Project Button */
+.po-generate-project-btn {
+  background: linear-gradient(135deg, #e66d33, #e66d33);
+  border: none;
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.po-generate-project-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4);
+}
+
+.po-project-done-btn {
+  background: #10b981;
+  border: none;
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.7;
+  cursor: default;
+  white-space: nowrap;
+}
+
+/* Tip Section */
+.po-tip {
+  margin: 0 2rem 2rem 2rem;
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: #92400e;
+}
+
+.po-tip-icon {
+  font-size: 1.2rem;
+}
+
+/* Modal Overlay */
+.po-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal */
+.po-modal {
+  background: white;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 550px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.3s ease;
+}
+
+.po-project-modal {
+  max-width: 650px;
+}
+
+.po-view-project-modal {
+  max-width: 550px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.po-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.po-modal-header h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.po-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #9ca3af;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.po-modal-close:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.po-modal-body {
+  padding: 1.5rem;
+}
+
+.po-modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  background: #f9fafb;
+}
+
+/* Form Styles */
+.po-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.po-form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.4rem;
+}
+
+.po-required {
+  color: #ef4444;
+}
+
+.po-form-group input,
+.po-form-group select,
+.po-form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.po-form-group input:focus,
+.po-form-group select:focus,
+.po-form-group textarea:focus {
+  outline: none;
+  border-color: #e66d33;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.po-form-group textarea {
+  resize: vertical;
+}
+
+.po-hint {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Form Row for two columns */
+.po-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+/* Project Info Bar */
+.po-project-info-bar {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.po-project-info-bar div {
+  color: #166534;
+}
+
+/* View Project Modal Styles */
+.po-view-project-content {
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.po-view-project-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.po-project-icon-large {
+  font-size: 3rem;
+  background: linear-gradient(135deg, #e66d33, #e66d33);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #e66d33, #e66d33);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+}
+
+.po-view-project-header h2 {
+  font-size: 1.3rem;
+  margin: 0 0 0.25rem 0;
+  color: #1f2937;
+}
+
+.po-project-subtitle {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.po-view-project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.po-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.po-info-label {
+  font-weight: 600;
+  color: #4b5563;
+  font-size: 0.8rem;
+  min-width: 100px;
+}
+
+.po-info-value {
+  color: #1f2937;
+  font-size: 0.85rem;
+  text-align: right;
+  word-break: break-word;
+  max-width: 60%;
+}
+
+.po-budget-value {
+  font-weight: 700;
+  color: #059669;
+}
+
+.po-description-text {
+  font-style: italic;
+  color: #6b7280;
+}
+
+/* Status Badges for Project View */
+.po-status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.po-status-planning {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.po-status-active {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.po-status-onhold {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.po-status-completed {
+  background: #d1fae5;
+  color: #059669;
+}
+
+/* Buttons */
+.po-cancel-button {
+  background: white;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.po-cancel-button:hover {
+  background: #f3f4f6;
+}
+
+.po-save-button {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.po-save-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.po-generate-save-button {
+  background: linear-gradient(135deg, #e66d33, #e66d33);
+  border: none;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.po-generate-save-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4);
+}
+
+.po-download-button {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: none;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.po-download-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+/* Document Modal */
+.po-doc-modal {
+  max-width: 480px;
+}
+
+.po-doc-preview {
+  text-align: center;
+  padding: 1rem;
+}
+
+.po-doc-icon {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+.po-doc-name {
+  font-weight: 600;
+  color: #4f46e5;
+  margin-bottom: 1rem;
+  word-break: break-all;
+}
+
+.po-doc-details {
+  text-align: left;
+  background: #f9fafb;
+  padding: 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.po-doc-details div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #e5e7eb;
+  padding-bottom: 0.25rem;
+}
+
+.po-doc-details div:last-child {
+  border-bottom: none;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .po-container {
+    padding: 1rem;
+  }
+  
+  .po-header {
+    padding: 1.25rem;
+  }
+  
+  .po-stats {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+  
+  .po-table-section {
+    padding: 0 1rem 1rem 1rem;
+  }
+  
+  .po-tip {
+    margin: 0 1rem 1rem 1rem;
+  }
+  
+  .po-stat-value {
+    font-size: 1.4rem;
+  }
+  
+  .po-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .po-project-info-bar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .po-table th,
+  .po-table td {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .po-generate-project-btn,
+  .po-project-done-btn {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.7rem;
+  }
+  
+  .po-info-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .po-info-value {
+    text-align: left;
+    max-width: 100%;
+  }
+  
+  .po-view-project-header {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .po-header-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .po-add-btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .po-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .po-modal {
+    width: 95%;
+    margin: 1rem;
+  }
+  
+  .po-success-toast {
+    left: 20px;
+    right: 20px;
+    top: 10px;
+    font-size: 0.8rem;
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Scrollbar Styling */
+.po-table-responsive::-webkit-scrollbar {
+  height: 8px;
+}
+
+.po-table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.po-table-responsive::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.po-table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Modal Scrollbar */
+.po-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.po-modal::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.po-modal::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}

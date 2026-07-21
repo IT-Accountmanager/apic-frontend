@@ -1,0 +1,775 @@
+/* AbnerLogin.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.abner-login-section {
+  position: relative;
+  width: 100%;
+  height: 550px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ========== BACKGROUND ========== */
+.abner-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.abner-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.abner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.85) 0%,
+    rgba(30, 27, 75, 0.75) 50%,
+    rgba(15, 23, 42, 0.85) 100%
+  );
+}
+
+.abner-glow-1 {
+  position: absolute;
+  top: -30%;
+  right: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent 70%);
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 1;
+}
+
+.abner-glow-2 {
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.10), transparent 70%);
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 1;
+}
+
+/* ========== CONTENT ========== */
+.abner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 450px;
+  padding: 20px 24px;
+}
+
+.abner-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* ========== LEFT SIDE ========== */
+.abner-left {
+  color: white;
+  padding-right: 10px;
+}
+
+.abner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 12px;
+}
+
+.abner-badge-icon {
+  color: #60a5fa;
+}
+
+.abner-heading {
+  margin-bottom: 8px;
+}
+
+.abner-heading-line1 {
+  display: block;
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+  line-height: 1.1;
+}
+
+.abner-heading-line2 {
+  display: block;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  line-height: 1.1;
+}
+
+.abner-description {
+  font-size: clamp(11px, 0.8vw, 13px);
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.5;
+  max-width: 400px;
+  margin-bottom: 12px;
+}
+
+/* Stats */
+.abner-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.abner-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.abner-stat-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #818cf8;
+  flex-shrink: 0;
+}
+
+.abner-stat-number {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+}
+
+.abner-stat-label {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.abner-stat-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Features */
+.abner-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.abner-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.abner-feature-icon {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+/* Trust */
+.abner-trust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.abner-trust-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.abner-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  margin-right: -6px;
+}
+
+.abner-avatar-more {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.06);
+}
+
+.abner-trust-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  line-height: 1.2;
+}
+
+.abner-trust-sub {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ========== RIGHT SIDE - FORM ========== */
+.abner-right {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 70px;
+}
+
+.abner-form-card {
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.abner-form-header {
+  margin-bottom: 20px;
+}
+
+.abner-form-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.abner-form-subtitle {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Form Fields */
+.abner-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.abner-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.abner-form-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.abner-form-label svg {
+  color: #818cf8;
+}
+
+.abner-input-wrapper {
+  position: relative;
+}
+
+.abner-input-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.abner-form-input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #0f172a;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.abner-form-input:focus {
+  border-color: #818cf8;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+}
+
+.abner-form-input::placeholder {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.abner-password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 2px;
+  transition: color 0.2s ease;
+}
+
+.abner-password-toggle:hover {
+  color: #475569;
+}
+
+/* Options */
+.abner-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.abner-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.abner-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: #818cf8;
+  cursor: pointer;
+}
+
+.abner-forgot-link {
+  color: #818cf8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 11px;
+  transition: color 0.2s ease;
+}
+
+.abner-forgot-link:hover {
+  color: #6366f1;
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.abner-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 12px rgba(99, 102, 241, 0.25);
+}
+
+.abner-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+}
+
+.abner-submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.abner-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.abner-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Divider */
+.abner-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.abner-divider::before,
+.abner-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* Social Login */
+.abner-social-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.abner-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.abner-social-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.abner-social-btn:active {
+  transform: scale(0.97);
+}
+
+.abner-social-btn.google-btn:hover {
+  border-color: #4285F4;
+  background: #f0f7ff;
+}
+
+.abner-social-btn.facebook-btn:hover {
+  border-color: #1877F2;
+  background: #f0f4ff;
+}
+
+.abner-social-btn.github-btn:hover {
+  border-color: #000;
+  background: #f5f5f5;
+}
+
+.abner-social-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Sign Up Link */
+.abner-signup-link {
+  text-align: center;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.abner-signup-link a {
+  color: #818cf8;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.abner-signup-link a:hover {
+  color: #6366f1;
+  text-decoration: underline;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .abner-login-section,
+  .abner-content {
+    height: auto;
+    min-height: 450px;
+  }
+
+  .abner-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .abner-form-card {
+    max-width: 340px;
+    padding: 20px 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .abner-login-section,
+  .abner-content {
+    height: auto;
+    min-height: 450px;
+  }
+
+  .abner-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .abner-left {
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .abner-description {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .abner-stats {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .abner-features {
+    align-items: center;
+  }
+
+  .abner-trust {
+    justify-content: center;
+  }
+
+  .abner-right {
+    justify-content: center;
+  }
+
+  .abner-form-card {
+    max-width: 400px;
+    padding: 20px 24px;
+  }
+
+  .abner-social-login {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .abner-login-section,
+  .abner-content {
+    height: auto;
+    min-height: 450px;
+  }
+
+  .abner-content {
+    padding: 16px;
+  }
+
+  .abner-form-card {
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+
+  .abner-form-title {
+    font-size: 18px;
+  }
+
+  .abner-heading-line1 {
+    font-size: 22px;
+  }
+
+  .abner-heading-line2 {
+    font-size: 26px;
+  }
+
+  .abner-stats {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .abner-stat-divider {
+    display: none;
+  }
+
+  .abner-stat-item {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .abner-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 8px;
+  }
+
+  .abner-avatar-more {
+    width: 24px;
+    height: 24px;
+    font-size: 7px;
+  }
+
+  .abner-form-input {
+    font-size: 11px;
+    padding: 7px 10px 7px 34px;
+  }
+
+  .abner-submit-btn {
+    font-size: 12px;
+    padding: 9px 16px;
+  }
+
+  .abner-social-login {
+    grid-template-columns: 1fr;
+  }
+
+  .abner-social-btn {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+}
+
+/* Extra Small */
+@media (max-width: 380px) {
+  .abner-form-card {
+    padding: 14px 14px;
+  }
+
+  .abner-heading-line1 {
+    font-size: 18px;
+  }
+
+  .abner-heading-line2 {
+    font-size: 22px;
+  }
+
+  .abner-description {
+    font-size: 10px;
+  }
+
+  .abner-form-title {
+    font-size: 16px;
+  }
+
+  .abner-form-subtitle {
+    font-size: 10px;
+  }
+}
+
+/* Landscape Mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .abner-login-section,
+  .abner-content {
+    height: auto;
+    min-height: 450px;
+  }
+
+  .abner-content {
+    padding: 12px 16px;
+  }
+
+  .abner-container {
+    gap: 20px;
+  }
+
+  .abner-heading-line1 {
+    font-size: 52px;
+  }
+
+  .abner-heading-line2 {
+    font-size: 52px;
+  }
+
+  .abner-stats {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .abner-features {
+    margin-bottom: 8px;
+  }
+
+  .abner-form-card {
+    padding: 16px 20px;
+  }
+
+  .abner-form-header {
+    margin-bottom: 12px;
+  }
+}

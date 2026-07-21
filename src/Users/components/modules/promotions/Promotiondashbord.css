@@ -1,0 +1,122 @@
+/* main container */
+.dash-container {
+    max-width: 1300px;
+    margin: auto;
+    /* padding: 18px; */
+    /* background: #f7f9fc; */
+    font-family: Inter, sans-serif;
+}
+
+/* header */
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.create-btn {
+    text-transform: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+/* stats */
+.stats-wrap {
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    padding: 14px !important;
+    border-radius: 14px !important;
+    /* box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06) !important; */
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-icon {
+    color: #e66d33;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.stat-label {
+    font-size: 11px !important;
+    color: #6b7280;
+}
+
+/* section */
+.section-title {
+    font-weight: 700 !important;
+    margin: 12px 0 !important;
+}
+
+/* recent */
+.recent-card-wrap {
+    border-radius: 16px !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06) !important;
+    overflow: hidden;
+}
+
+.recent-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.recent-row:last-child {
+    border-bottom: none;
+}
+
+.recent-name {
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+.recent-meta {
+    font-size: 11px !important;
+    color: #6b7280;
+}
+
+.recent-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.recent-price {
+    font-weight: 700 !important;
+    color: #e66d33;
+}
+
+/* mobile */
+@media (max-width: 600px) {
+    .recent-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .recent-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .promotionsdashboard-data {
+        width: 85vw !important;
+    }
+}

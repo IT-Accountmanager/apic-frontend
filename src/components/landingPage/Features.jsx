@@ -14,13 +14,11 @@ const features = [
 export default function Features() {
   return (
     <section className="max-w-7xl mx-auto px-6 py-20">
-      <span className="inline-block text-xs font-semibold bg-gray-100 rounded-full px-4 py-1.5 mb-5">
-        Platform Capabilities
-      </span>
+
       <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 max-w-2xl">
-        Everything you need to{" "}
+        How ProtoHub {" "}
         <span className="bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">
-          build your prototype
+          works
         </span>
       </h2>
       <p className="text-gray-600 max-w-xl mb-12">

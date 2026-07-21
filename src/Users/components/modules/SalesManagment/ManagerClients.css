@@ -1,0 +1,813 @@
+
+.mgr-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+ 
+}
+
+.mgr-wrapper {
+  max-width: 1600px;
+  margin: 0 auto;
+ 
+  border-radius: 24px;
+
+  overflow: hidden;
+
+}
+
+/* ---------- Header Section ---------- */
+.mgr-header {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+
+}
+
+.mgr-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.mgr-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mgr-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1f36;
+  margin: 0;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mgr-badge {
+  background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.mgr-header-right {
+  display: flex;
+  align-items: center;
+}
+
+.mgr-date {
+  background: #f0f2f5;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.mgr-subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin: 8px 0 0 0;
+  font-weight: 400;
+}
+
+/* ---------- Stats Cards ---------- */
+.mgr-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.mgr-stat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid #e9edf2;
+}
+
+.mgr-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.mgr-stat-icon {
+  font-size: 38px;
+}
+
+.mgr-stat-info {
+  flex: 1;
+}
+
+.mgr-stat-label {
+  display: block;
+  font-size: 13px;
+  color: #6c7a91;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.mgr-stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1e3c72;
+}
+
+.mgr-stat-active .mgr-stat-value {
+  color: #2e7d32;
+}
+
+.mgr-stat-po .mgr-stat-value {
+  color: #1565c0;
+}
+
+.mgr-stat-renewal .mgr-stat-value {
+  color: #e65100;
+}
+
+/* ---------- Table Section ---------- */
+.mgr-table-wrapper {
+  margin-top: 16px;
+}
+
+.mgr-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mgr-table-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e2a3a;
+  margin: 0;
+}
+
+.mgr-refresh-btn {
+  background: #f0f2f5;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2d3748;
+  transition: all 0.2s;
+}
+
+.mgr-refresh-btn:hover {
+  background: #e2e8f0;
+  transform: scale(0.98);
+}
+
+.mgr-table-responsive {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid #eef2f6;
+  background: white;
+}
+
+.mgr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 1100px;
+}
+
+.mgr-table thead {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+}
+
+.mgr-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.mgr-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #eef2f6;
+  vertical-align: middle;
+  color: #2d3748;
+}
+
+.mgr-table tbody tr:hover {
+  background: #f8fafc;
+  transition: background 0.2s;
+}
+
+/* Row warning for renewal due */
+.mgr-row-warning {
+  background: #fff9e6;
+  border-left: 3px solid #f59e0b;
+}
+
+.mgr-row-warning:hover {
+  background: #fff3d1 !important;
+}
+
+/* Cell specific styles */
+.mgr-client-no {
+  font-weight: 700;
+  color: #2a5298;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.mgr-company {
+  font-weight: 600;
+  color: #1e3c72;
+}
+
+.mgr-email {
+  color: #4a6fa5;
+  font-size: 12px;
+}
+
+.mgr-value {
+  font-weight: 500;
+  color: #2e7d32;
+}
+
+.mgr-expiring {
+  color: #e65100;
+  font-weight: 600;
+}
+
+.mgr-warning-badge {
+  display: inline-block;
+  background: #f59e0b;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 20px;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+/* Status badges inside table */
+.mgr-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 90px;
+}
+
+.mgr-status-active {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+.mgr-status-inactive {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+/* PO Badges */
+.mgr-badge-po {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mgr-badge-pending {
+  background: #fff3e0;
+  color: #e65100;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Action Buttons Group */
+.mgr-action-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mgr-btn-view,
+.mgr-btn-edit,
+.mgr-btn-approve,
+.mgr-btn-reminder {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.mgr-btn-view {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.mgr-btn-view:hover {
+  background: #bbdef5;
+  transform: translateY(-1px);
+}
+
+.mgr-btn-edit {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.mgr-btn-edit:hover {
+  background: #ffe0b2;
+  transform: translateY(-1px);
+}
+
+.mgr-btn-approve {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.mgr-btn-approve:hover {
+  background: #c8e6c9;
+  transform: translateY(-1px);
+}
+
+.mgr-btn-reminder {
+  background: #f3e5f5;
+  color: #6a1b9a;
+}
+
+.mgr-btn-reminder:hover {
+  background: #e1bee7;
+  transform: translateY(-1px);
+}
+
+/* ---------- Modal Overlay & Base ---------- */
+.mgr-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+}
+
+.mgr-modal {
+  background: white;
+  border-radius: 28px;
+  max-width: 520px;
+  max-height: 90%;
+  scrollbar-width: none;
+  overflow: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  animation: mgrSlideUp 0.3s ease;
+}
+
+@keyframes mgrSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mgr-modal-view {
+  width: 650px;
+}
+
+.mgr-modal-edit {
+  width: 720px;
+}
+
+.mgr-modal-approve {
+  width: 550px;
+}
+
+/* Modal Header */
+.mgr-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 2px solid #eef2f6;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+  border-radius: 28px 28px 0 0;
+}
+
+.mgr-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.mgr-modal-close {
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.2s;
+  line-height: 1;
+}
+
+.mgr-modal-close:hover {
+  transform: scale(1.1);
+}
+
+/* Modal Body */
+.mgr-modal-body {
+  padding: 28px;
+  max-height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+/* Modal Footer */
+.mgr-modal-footer {
+  padding: 18px 28px;
+  border-top: 1px solid #eef2f6;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Detail Grid (View Modal) ---------- */
+.mgr-detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mgr-detail-row {
+  display: flex;
+  border-bottom: 1px solid #f0f2f5;
+  padding: 10px 0;
+}
+
+.mgr-detail-label {
+  width: 140px;
+  font-weight: 600;
+  color: #5a6e8a;
+  font-size: 13px;
+}
+
+.mgr-detail-row span:last-child {
+  flex: 1;
+  color: #1e2a3a;
+  font-weight: 500;
+}
+
+.mgr-highlight {
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.mgr-status-badge {
+  display: inline-block;
+  background: #e8f5e9;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* ---------- Form Styles (Edit Modal) ---------- */
+.mgr-form-group {
+  margin-bottom: 18px;
+}
+
+.mgr-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2a5298;
+  font-size: 13px;
+}
+
+.mgr-form-group input,
+.mgr-form-group textarea,
+.mgr-form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.mgr-form-group input:focus,
+.mgr-form-group textarea:focus,
+.mgr-form-group select:focus {
+  outline: none;
+  border-color: #2a5298;
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+}
+
+.mgr-form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.mgr-form-row .mgr-form-group {
+  flex: 1;
+}
+
+/* Info Card (Approve Modal) */
+.mgr-info-card {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border-left: 4px solid #2a5298;
+}
+
+.mgr-info-card p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.mgr-warning-note {
+  background: #fff9e6;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #b45309;
+  margin-top: 16px;
+  border-left: 3px solid #f59e0b;
+}
+
+/* ---------- Button Styles ---------- */
+.mgr-btn-secondary {
+  padding: 10px 24px;
+  background: #e2e8f0;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.mgr-btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.mgr-btn-cancel {
+  padding: 10px 24px;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #475569;
+}
+
+.mgr-btn-cancel:hover {
+  background: #e2e8f0;
+}
+
+.mgr-btn-save {
+  padding: 10px 28px;
+  background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  transition: all 0.2s;
+}
+
+.mgr-btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+.mgr-btn-approve-submit {
+  padding: 10px 28px;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  transition: all 0.2s;
+}
+
+.mgr-btn-approve-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* ---------- Scrollbar Styling ---------- */
+.mgr-modal-body::-webkit-scrollbar,
+.mgr-table-responsive::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.mgr-modal-body::-webkit-scrollbar-track,
+.mgr-table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.mgr-modal-body::-webkit-scrollbar-thumb,
+.mgr-table-responsive::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.mgr-modal-body::-webkit-scrollbar-thumb:hover,
+.mgr-table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 1024px) {
+  .mgr-wrapper {
+    padding: 20px;
+  }
+
+  .mgr-title {
+    font-size: 24px;
+  }
+
+  .mgr-table th,
+  .mgr-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .mgr-action-group {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mgr-action-group button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .mgr-container {
+    padding: 12px;
+  }
+
+  .mgr-wrapper {
+    padding: 16px;
+  }
+
+  .mgr-header-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mgr-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .mgr-stat-card {
+    padding: 14px;
+  }
+
+  .mgr-stat-value {
+    font-size: 26px;
+  }
+
+  .mgr-form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .mgr-detail-row {
+    flex-direction: column;
+  }
+
+  .mgr-detail-label {
+    width: auto;
+    margin-bottom: 5px;
+  }
+
+  .mgr-modal {
+    width: 95%;
+    max-height: 95%;
+  }
+
+  .mgr-modal-body {
+    padding: 16px;
+  }
+
+  .mgr-modal-footer {
+    flex-direction: column;
+  }
+
+  .mgr-modal-footer button {
+    width: 100%;
+  }
+
+  .mgr-table-responsive {
+    overflow-x: auto;
+  }
+
+  .mgr-table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mgr-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mgr-title {
+    font-size: 20px;
+  }
+
+  .mgr-badge {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+
+  .mgr-stat-icon {
+    font-size: 28px;
+  }
+
+  .mgr-stat-value {
+    font-size: 22px;
+  }
+
+  .mgr-table-header h3 {
+    font-size: 16px;
+  }
+
+  .mgr-refresh-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}
+
+/* ---------- Animation for buttons feedback ---------- */
+.mgr-btn-save:active,
+.mgr-btn-approve-submit:active,
+.mgr-btn-view:active,
+.mgr-btn-edit:active {
+  transform: scale(0.96);
+}
+
+/* Print friendly */
+@media print {
+  .mgr-container {
+    background: white;
+    padding: 0;
+  }
+  .mgr-stats-grid,
+  .mgr-action-group,
+  .mgr-refresh-btn,
+  .mgr-modal-overlay {
+    display: none;
+  }
+  .mgr-table {
+    font-size: 10px;
+  }
+}

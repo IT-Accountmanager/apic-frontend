@@ -1,0 +1,68 @@
+.campaign-progress {
+    /* max-width: 800px; */
+    margin: 0px auto 40px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 2px 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.progress-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s;
+}
+
+.progress-circle.completed {
+    background: #10b981;
+    color: white;
+}
+
+.progress-circle.active {
+    background: #667eea;
+    color: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+.progress-label {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #999;
+}
+
+.progress-label.active {
+    color: #333;
+}
+
+.progress-line {
+    flex: 1;
+    height: 2px;
+    background: #e0e0e0;
+    margin: 0 10px;
+    margin-top: -20px;
+}
+
+.progress-line.filled {
+    background: #667eea;
+}

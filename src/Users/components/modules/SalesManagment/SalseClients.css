@@ -1,0 +1,1102 @@
+/* SalseClients.css */
+
+/* Main Container */
+.cv-container {
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.cv-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+
+  overflow: hidden;
+ 
+}
+
+/* Header Section */
+.cv-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.cv-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.cv-header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.cv-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e66d33;
+  margin: 0;
+  background: linear-gradient(135deg, #e66d33 0%, #e66d33 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cv-badge {
+  background: linear-gradient(135deg, #e66d33 0%, #e66d33 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cv-add-btn {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.cv-add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40,167,69,0.3);
+}
+
+.cv-description {
+  color: #6c757d;
+  font-size: 13px;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Statistics Cards */
+.cv-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.cv-stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.cv-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.cv-stat-label {
+  font-size: 13px;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.cv-stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #e66d33;
+  background: linear-gradient(135deg, #e66d33 0%, #e66d33 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Table Section */
+.cv-table-section {
+  margin-bottom: 20px;
+}
+
+.cv-table-responsive {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.cv-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 13px;
+}
+
+.cv-table thead {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.cv-table th {
+  padding: 14px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.cv-table td {
+  padding: 3px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+.cv-table tbody tr:hover {
+  background: #f8f9fa;
+  transition: background 0.2s ease;
+}
+
+/* Row with renewal warning */
+.cv-renewal-warning {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+}
+
+.cv-renewal-warning:hover {
+  background: #ffeaa7 !important;
+}
+
+/* Cell specific styles */
+.cv-cell-client-no {
+  font-weight: 700;
+  color: #28a745;
+  font-family: monospace;
+}
+
+.cv-cell-company {
+  font-weight: 600;
+  color: #e66d33;
+}
+
+.cv-cell-email {
+  color: #4a90e2;
+}
+
+.cv-cell-enquiry {
+  font-family: monospace;
+  color: #6c757d;
+}
+
+.cv-cell-pos {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Expiring soon styling */
+.cv-expiring-soon {
+  color: #dc3545;
+  font-weight: 600;
+  position: relative;
+}
+
+.cv-renewal-badge {
+  display: inline-block;
+  background: #ffc107;
+  color: #856404;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  margin-left: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Status Badges */
+.cv-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 70px;
+}
+
+.cv-status-active {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.cv-status-inactive {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Action Buttons */
+.cv-action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cv-view-btn {
+  padding: 5px 12px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.cv-view-btn:hover {
+  background: #357abd;
+  transform: translateY(-1px);
+}
+
+.cv-renewal-btn {
+  padding: 5px 12px;
+  background: #ffc107;
+  color: #856404;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.cv-renewal-btn:hover {
+  background: #e0a800;
+  transform: translateY(-1px);
+}
+
+.cv-po-btn {
+  padding: 5px 12px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.cv-po-btn:hover {
+  background: #5a32a3;
+  transform: translateY(-1px);
+}
+
+/* Modal Overlay */
+.cv-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+/* Modal Styles */
+.cv-modal {
+  background: white;
+  border-radius: 20px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: cvModalSlideIn 0.3s ease;
+}
+
+@keyframes cvModalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cv-add-modal {
+  width: 700px;
+}
+
+.cv-details-modal {
+  width: 600px;
+}
+
+.cv-renewal-modal {
+  width: 550px;
+}
+
+.cv-po-modal {
+  width: 650px;
+}
+
+/* Modal Header */
+.cv-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  border-bottom: 2px solid #e9ecef;
+  background: linear-gradient(135deg, #e66d33 0%, #e66d33 100%);
+  color: white;
+  border-radius: 20px 20px 0 0;
+}
+
+.cv-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.cv-modal-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.cv-modal-close:hover {
+  transform: scale(1.1);
+}
+
+/* Modal Body */
+.cv-modal-body {
+  padding: 25px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* Modal Footer */
+.cv-modal-footer {
+  padding: 15px 25px;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Form Styles */
+.cv-form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.cv-form-group {
+  flex: 1;
+  margin-bottom: 15px;
+}
+
+.cv-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #e66d33;
+  font-size: 13px;
+}
+
+.cv-form-group input,
+.cv-form-group textarea,
+.cv-form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.cv-form-group input:focus,
+.cv-form-group textarea:focus,
+.cv-form-group select:focus {
+  outline: none;
+  border-color: #e66d33;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+.cv-readonly-field {
+  background: #e9ecef;
+  cursor: not-allowed;
+  color: #6c757d;
+}
+
+.cv-disabled-input {
+  background: #e9ecef;
+  cursor: not-allowed;
+  color: #6c757d;
+}
+
+.cv-required {
+  color: #dc3545;
+  margin-left: 4px;
+}
+
+/* Details Grid */
+.cv-details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cv-detail-row {
+  display: flex;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 10px 0;
+}
+
+.cv-detail-label {
+  width: 140px;
+  font-weight: 600;
+  color: #6c757d;
+  font-size: 13px;
+}
+
+.cv-detail-value {
+  flex: 1;
+  color: #e66d33;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.cv-detail-value a {
+  color: #4a90e2;
+  text-decoration: none;
+}
+
+.cv-detail-value a:hover {
+  text-decoration: underline;
+}
+
+/* Download Button */
+.cv-download-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.2s;
+}
+
+.cv-download-btn:hover {
+  background: #218838;
+}
+
+/* Info Box */
+.cv-info-box {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border-left: 4px solid #e66d33;
+}
+
+.cv-info-box p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* Warning Box */
+.cv-warning-box {
+  background: #fff3cd;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  border-left: 4px solid #ffc107;
+}
+
+.cv-warning-box p {
+  margin: 0;
+  font-size: 12px;
+  color: #856404;
+}
+
+/* Button Styles in Modals */
+.cv-cancel-button {
+  padding: 10px 24px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.cv-cancel-button:hover {
+  background: #5a6268;
+}
+
+.cv-save-button {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.cv-save-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(40,167,69,0.3);
+}
+
+.cv-renewal-modal-btn,
+.cv-po-modal-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.cv-renewal-modal-btn {
+  background: #ffc107;
+  color: #856404;
+}
+
+.cv-renewal-modal-btn:hover {
+  background: #e0a800;
+}
+
+.cv-po-modal-btn {
+  background: #28a745;
+  color: white;
+}
+
+.cv-po-modal-btn:hover {
+  background: #5a32a3;
+}
+
+.cv-renewal-submit-btn {
+  padding: 10px 24px;
+  background: #ffc107;
+  color: #856404;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.cv-renewal-submit-btn:hover {
+  background: #e0a800;
+  transform: translateY(-1px);
+}
+
+.cv-po-submit-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #28a745 0%, #28a745 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.cv-po-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(111,66,193,0.3);
+}
+
+/* File input styling */
+input[type="file"] {
+  padding: 8px;
+  background: #f8f9fa;
+  border: 1px dashed #dee2e6;
+}
+
+input[type="file"]:hover {
+  background: #e9ecef;
+}
+
+/* Scrollbar Styling */
+.cv-modal-body::-webkit-scrollbar,
+.cv-table-responsive::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.cv-modal-body::-webkit-scrollbar-track,
+.cv-table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.cv-modal-body::-webkit-scrollbar-thumb,
+.cv-table-responsive::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.cv-modal-body::-webkit-scrollbar-thumb:hover,
+.cv-table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .cv-wrapper {
+    padding: 20px;
+  }
+  
+  .cv-table th,
+  .cv-table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  
+  .cv-action-buttons {
+    flex-direction: column;
+  }
+  
+  .cv-action-buttons button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .cv-wrapper {
+    padding: 15px;
+  }
+  
+  .cv-header-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .cv-header-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .cv-title {
+    font-size: 24px;
+  }
+  
+  .cv-add-btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .cv-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .cv-stat-card {
+    padding: 15px;
+  }
+  
+  .cv-stat-value {
+    font-size: 24px;
+  }
+  
+  .cv-form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .cv-detail-row {
+    flex-direction: column;
+  }
+  
+  .cv-detail-label {
+    width: auto;
+    margin-bottom: 5px;
+  }
+  
+  .cv-modal {
+    width: 95%;
+    max-height: 95%;
+  }
+  
+  .cv-modal-body {
+    padding: 15px;
+  }
+  
+  .cv-modal-footer {
+    flex-direction: column;
+  }
+  
+  .cv-modal-footer button {
+    width: 100%;
+  }
+  
+  .cv-table th,
+  .cv-table td {
+    font-size: 11px;
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+  
+  .cv-renewal-badge {
+    display: block;
+    margin-top: 4px;
+    margin-left: 0;
+    text-align: center;
+  }
+  
+  .cv-expiring-soon {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .cv-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .cv-table-responsive {
+    overflow-x: scroll;
+  }
+  
+  .cv-table {
+    min-width: 600px;
+  }
+  
+  .cv-modal-header h3 {
+    font-size: 16px;
+  }
+  
+  .cv-info-box p,
+  .cv-detail-value {
+    font-size: 12px;
+  }
+  
+  .cv-form-group label {
+    font-size: 12px;
+  }
+  
+  .cv-form-group input,
+  .cv-form-group textarea,
+  .cv-form-group select {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+
+/* Animation for buttons */
+.cv-view-btn,
+.cv-renewal-btn,
+.cv-po-btn,
+.cv-add-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.cv-view-btn:active,
+.cv-renewal-btn:active,
+.cv-po-btn:active,
+.cv-add-btn:active {
+  transform: scale(0.98);
+}
+
+/* Loading state (optional) */
+.cv-loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #e66d33;
+  border-radius: 50%;
+  animation: cvSpin 1s linear infinite;
+}
+
+@keyframes cvSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Tooltip styles */
+[title] {
+  position: relative;
+}
+
+/* Print styles (for PO and Renewal documents) */
+@media print {
+  .cv-container {
+    background: white;
+    padding: 0;
+  }
+  
+  .cv-wrapper {
+    box-shadow: none;
+    padding: 0;
+  }
+  
+  .cv-add-btn,
+  .cv-action-buttons,
+  .cv-modal-footer button,
+  .cv-stats {
+    display: none;
+  }
+  
+  .cv-table {
+    font-size: 10px;
+  }
+}
+
+/* Success animation for save */
+@keyframes cvSuccessPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(40,167,69,0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(40,167,69,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(40,167,69,0);
+  }
+}
+
+.cv-save-button:active,
+.cv-renewal-submit-btn:active,
+.cv-po-submit-btn:active {
+  animation: cvSuccessPulse 0.5s ease;
+}
+
+
+/* Add these to your existing SalseClients.css */
+
+/* Website Link */
+.cv-cell-website {
+  text-align: center;
+}
+
+.cv-website-link {
+  color: #4a90e2;
+  text-decoration: none;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cv-website-link:hover {
+  text-decoration: underline;
+}
+
+/* Agreement Download Small Button */
+.cv-download-small-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 10px;
+  transition: all 0.2s;
+}
+
+.cv-download-small-btn:hover {
+  background: #5a32a3;
+}
+
+/* PO Status Badges */
+.cv-po-success-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #d4edda;
+  color: #155724;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cv-po-pending-badge {
+  display: inline-block;
+  background: #fff3cd;
+  color: #856404;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* PO Button Success State */
+.cv-po-btn.cv-po-success {
+  background: #28a745;
+  color: white;
+  animation: cvPulse 0.5s ease;
+}
+
+.cv-po-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes cvPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+    background: #20c997;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Renewal Badge */
+.cv-renewal-badge {
+  display: inline-block;
+  background: #ffc107;
+  color: #856404;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+/* Table Column Widths for better display */
+.cv-table th:nth-child(1) { width: 90px; }
+.cv-table th:nth-child(2) { width: 140px; }
+.cv-table th:nth-child(3) { width: 120px; }
+.cv-table th:nth-child(4) { width: 150px; }
+.cv-table th:nth-child(5) { width: 110px; }
+.cv-table th:nth-child(6) { width: 80px; }
+.cv-table th:nth-child(7) { width: 80px; }
+.cv-table th:nth-child(8) { width: 90px; }
+.cv-table th:nth-child(9) { width: 90px; }
+.cv-table th:nth-child(10) { width: 95px; }
+.cv-table th:nth-child(11) { width: 95px; }
+.cv-table th:nth-child(12) { width: 100px; }
+.cv-table th:nth-child(13) { width: 130px; }
+
+/* Responsive adjustments for new columns */
+@media (max-width: 1200px) {
+  .cv-table-responsive {
+    overflow-x: auto;
+  }
+  .cv-table {
+    min-width: 1300px;
+  }
+}
+
+/* Tooltip for PO Status */
+.cv-po-success-badge[title],
+.cv-po-pending-badge[title] {
+  cursor: help;
+}
+
+/* Renewal Small Button in Table */
+.cv-renewal-cell {
+  text-align: center;
+}
+
+.cv-renewal-small-btn {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+  color: #856404;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cv-renewal-small-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(255,193,7,0.3);
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+}
+
+.cv-renewal-small-btn.cv-renewal-success {
+  background: #28a745;
+  color: white;
+  animation: cvPulse 0.5s ease;
+}
+
+/* Renewal Modal specific styles */
+.cv-renewal-modal {
+  width: 550px;
+}
+
+.cv-renewal-submit-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.cv-renewal-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(40,167,69,0.3);
+}
+
+/* Table column width adjustments */
+.cv-table th:nth-child(10) {
+  min-width: 140px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .cv-renewal-small-btn {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cv-renewal-small-btn {
+    white-space: normal;
+    font-size: 8px;
+  }
+}

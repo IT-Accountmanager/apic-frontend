@@ -1,0 +1,482 @@
+/* PromotionPricingSection.css */
+
+.maamaasPricingWrapper {
+  width: 100%;
+  padding: 0px 10px;
+
+}
+
+.maamaasPricingContainer {
+  max-width: 1500px;
+  margin: auto;
+}
+
+.maamaasPricingHeader {
+  margin-bottom: 35px;
+}
+
+.maamaasPricingLabel {
+  display: inline-flex;
+  align-items: center;
+  background: #fff3e6;
+  color: #f97316;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.maamaasPricingTitle {
+  margin-top: 8px;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+.maamaasPricingDesc {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #64748b;
+  max-width: 850px;
+  line-height: 1.6;
+}
+
+.maamaasPricingDivider {
+  width: 100%;
+  height: 1px;
+  /* background: #e2e8f0; */
+  /* margin: 40px 0; */
+}
+
+.maamaasPricingSubHeader {
+  margin-bottom: 20px;
+}
+
+.maamaasPricingSubTitle {
+  margin-top: 8px;
+  font-size: 25px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+.maamaasPricingSubDesc {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.maamaasPricingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.maamaasPricingCard {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e7edf5;
+  border-radius: 24px;
+  padding: 26px 24px;
+  transition: all 0.35s ease;
+}
+
+.maamaasPricingCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+.maamaasPricingCardFeatured {
+  border: 2px solid #f97316;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
+}
+
+.maamaasPricingPopularTag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f97316;
+  color: white;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.maamaasPricingCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.maamaasPricingIconBox {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: #fff5ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maamaasPricingIconBox svg {
+  font-size: 24px;
+  color: #f97316;
+}
+
+.maamaasPricingType {
+  padding: 5px 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.maamaasPricingPlanName {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.maamaasPricingAmountRow {
+  display: flex;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+
+.maamaasPricingCurrency {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.maamaasPricingAmount {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  color: #0f172a;
+  letter-spacing: -1px;
+}
+
+.maamaasPricingMonth {
+  margin-left: 6px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.maamaasPricingReach {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.maamaasPricingFeatureList {
+  margin-top: 24px;
+  list-style: none;
+  padding: 0;
+}
+
+.maamaasPricingFeatureList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.maamaasPricingFeatureList svg {
+  color: #22c55e;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.maamaasPricingButton {
+  width: 100%;
+  height: 48px;
+  margin-top: 22px;
+  border: 1.5px solid #dbe2ea;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+.maamaasPricingButton:hover {
+  background: #f97316;
+  color: #ffffff;
+  border-color: #f97316;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(249, 115, 22, 0.25);
+}
+
+.maamaasPricingCardFeatured .maamaasPricingButton {
+  background: #f97316;
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 25px rgba(249, 115, 22, 0.3);
+}
+
+.maamaasPricingCardFeatured .maamaasPricingButton:hover {
+  background: #ea580c;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+  .maamaasPricingGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .maamaasPricingTitle {
+    font-size: 30px;
+  }
+
+  .maamaasPricingSubTitle {
+    font-size: 26px;
+  }
+
+  .maamaasPricingAmount {
+    font-size: 38px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .maamaasPricingWrapper {
+    padding: 50px 15px;
+  }
+
+  .maamaasPricingGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .maamaasPricingTitle {
+    font-size: 24px;
+  }
+
+  .maamaasPricingSubTitle {
+    font-size: 22px;
+  }
+
+  .maamaasPricingDesc,
+  .maamaasPricingSubDesc {
+    font-size: 14px;
+  }
+
+  .maamaasPricingCard {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+
+  .maamaasPricingAmount {
+    font-size: 36px;
+  }
+
+  .maamaasPricingCurrency {
+    font-size: 20px;
+  }
+
+  .maamaasPricingPlanName {
+    font-size: 16px;
+  }
+
+  .maamaasPricingFeatureList li {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .maamaasPricingFeatureList svg {
+    font-size: 16px;
+  }
+
+  .maamaasPricingButton {
+    height: 44px;
+    font-size: 12px;
+  }
+
+  .maamaasPricingIconBox {
+    width: 44px;
+    height: 44px;
+  }
+
+  .maamaasPricingIconBox svg {
+    font-size: 20px;
+  }
+
+  .maamaasPricingType {
+    font-size: 9px;
+    padding: 4px 12px;
+  }
+
+  .maamaasPricingReach {
+    font-size: 12px;
+  }
+
+  .maamaasPricingMonth {
+    font-size: 12px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .maamaasPricingWrapper {
+    padding: 40px 12px;
+  }
+
+  .maamaasPricingTitle {
+    font-size: 20px;
+  }
+
+  .maamaasPricingSubTitle {
+    font-size: 18px;
+  }
+
+  .maamaasPricingAmount {
+    font-size: 30px;
+  }
+
+  .maamaasPricingCard {
+    padding: 16px 14px;
+  }
+
+  .maamaasPricingLabel {
+    font-size: 9px;
+    padding: 4px 12px;
+  }
+}
+
+.mediaToggle {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.mediaToggle button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #f5f5f5;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.activeMedia {
+  background: #e66d33 !important;
+  color: #fff;
+}
+
+.mediaDetails {
+  background: #fff8f3;
+  border: 1px solid #ffd3b4;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.mediaDetails p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.mediaToggleSmall {
+  display: flex;
+  width: 170px;
+  margin: 12px auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #f8f8f8;
+}
+
+.mediaToggleSmall button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.activeMediaSmall {
+  background: #e66d33 !important;
+  color: #fff;
+}
+
+.mediaSpecs {
+  margin: 10px 0 15px;
+  text-align: left;
+}
+
+.mediaSpecs p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.mediaToggleSmall {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 180px;
+  margin: 15px auto 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+.mediaToggleSmall button {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.activeMediaSmall {
+  background: #e66d33 !important;
+  color: #fff;
+}
+
+.mediaSpecs {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.mediaSpecs p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #666;
+}

@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.leadDashRoot {
+    width: 100%;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+.leadDashHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.leadDashBadge {
+    display: inline-block;
+    background: #fff3e6;
+    color: #f97316;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+}
+
+.leadDashTitle {
+    margin-top: 0.7rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.leadDashSubTitle {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.leadDashAddBtn {
+    border: none;
+    background: #e66d33;
+    color: #fff;
+    min-height: 2.8rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* STATS */
+
+.leadDashStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.leadDashCard {
+    background: #fff;
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    padding: 1rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.leadDashCardTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.leadDashCard h5 {
+    font-size: 0.72rem;
+    color: #64748b;
+    letter-spacing: 0.05rem;
+}
+
+.leadDashCard h2 {
+    margin-top: 0.4rem;
+    font-size: 1.9rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.leadDashIcon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orange {
+    background: #fff3e6;
+    color: #f97316;
+}
+
+.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.blue {
+    background: #dbeafe;
+    color: #0284c7;
+}
+
+.gray {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.leadDashGrowth,
+.leadDashLoss {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.leadDashGrowth {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.leadDashLoss {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* TABLE CARD */
+
+.leadDashTableCard {
+    background: #fff;
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.leadDashTableHeader {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.leadDashTableHeader h3 {
+    font-size: 1.1rem;
+    color: #0f172a;
+}
+
+.leadDashActions {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.leadDashSearch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #dbe2ea;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.75rem;
+    min-width: 16rem;
+}
+
+.leadDashSearch input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.85rem;
+}
+
+.leadDashExportBtn {
+    border: 1px solid #dbe2ea;
+    background: #fff;
+    padding: 0.6rem 1rem;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+}
+
+/* TABLE */
+
+.leadDashTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.leadDashTable {
+    width: 100%;
+    min-width: 70rem;
+    border-collapse: collapse;
+}
+
+.leadDashTable th {
+    background: #f8fafc;
+    padding: 0.9rem;
+    text-align: left;
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.leadDashTable td {
+    padding: 0.9rem;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.82rem;
+}
+
+/* USER */
+
+.leadDashUser {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.leadDashAvatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #fff3e6;
+    color: #f97316;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.leadDashUser h4 {
+    font-size: 0.9rem;
+    color: #0f172a;
+}
+
+.leadDashUser p {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* TAGS */
+
+.leadDashSourceTag,
+.leadDashStatus {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.leadDashSourceTag {
+    border: 1px solid #dbe2ea;
+}
+
+.hot {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.warm {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.cold {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.leadDashActionIcons {
+    display: flex;
+    gap: 0.8rem;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 64rem) {
+    .leadDashTitle {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 48rem) {
+    .leadDashTitle {
+        font-size: 1.45rem;
+    }
+
+    .leadDashActions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .leadDashSearch {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .leadDashAddBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 30rem) {
+    .leadDashRoot {
+        padding: 0.75rem;
+    }
+
+    .leadDashTitle {
+        font-size: 1.25rem;
+    }
+
+    .leadDashCard h2 {
+        font-size: 1.5rem;
+    }
+
+    .leadDashTable th,
+    .leadDashTable td {
+        font-size: 0.75rem;
+    }
+}
+
+.leadDashTable thead th {
+    background: #e66d33;
+    color: #ffffff;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    border: none;
+}
