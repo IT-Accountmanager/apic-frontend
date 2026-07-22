@@ -18,7 +18,7 @@ import Navbar from './Navbar';
 import FacilityInfo from './FacilityInfo';
 import  CTA from './CTA';
 import Footer from'./Footer';
-
+import Facilities from '../../pages/Facilities.jsx'
 const GatewayBanner = () => {
   const stats = [
     { value: "50+", label: "Facilities" },
@@ -197,6 +197,7 @@ const GatewayBanner = () => {
       </div>
     </section>
     <FacilityInfo/>
+    <Facilities/>
       <CTA />
      <Footer />
     </>

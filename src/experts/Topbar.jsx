@@ -26,6 +26,7 @@ export default function Topbar() {
         setMenuOpen(false);
         // clear any stored auth/session data here if needed
         // e.g. localStorage.removeItem("token");
+         localStorage.clear();
         navigate("/");
     };
 

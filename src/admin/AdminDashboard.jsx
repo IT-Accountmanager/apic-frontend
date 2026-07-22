@@ -12,6 +12,8 @@ import Supportdashboard from "./Supportdashboard";
 import Ordermanagment from "./Ordermanagment";
 import ExpertsManagement from "./ExpertsManagement";
 import PromotionsDashboard from "./PromotionsDashboard";
+import CentresAnalytics from "./CentresAnalytics";
+import Vendordata from "./Vendordata";
 // import Quotations from "./Quotations";
 // import Orders from "./Orders";
 // import Billing from "./Billing";
@@ -55,7 +57,8 @@ export default function AdminDashboard() {
                     <Route path="userdata" element={<Userdata />} />
                     <Route path="expertsmanagement" element={<ExpertsManagement />} />
                     <Route path="promotionsdashboard" element={<PromotionsDashboard />} />
-
+                    <Route path="centresanalytics" element={<CentresAnalytics />} />
+                    <Route path="vendordata" element={<Vendordata />} />
                 </Routes>
             </div>
         </div>

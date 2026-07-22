@@ -7,7 +7,8 @@ import ExploreCentres from "../components/landingPage/ExploreCentres";
 import BuiltFor from "../components/landingPage/BuiltFor";
 import CTA from "../components/landingPage/CTA";
 import Footer from "../components/landingPage/Footer";
-
+import MachineCategories from '../components/landingPage/MachineCategories.jsx'
+import Expertsdata from '../components/landingPage/Expertsdata';
 export default function Landing() {
   return (
     <div>
@@ -15,9 +16,13 @@ export default function Landing() {
       <Hero />
       <Stats />
       <Features />
-      <HowItWorks />
+      {/* <HowItWorks /> */}
+      <MachineCategories />
       <ExploreCentres />
-      <BuiltFor />
+       <Expertsdata />
+      
+            
+      {/* <BuiltFor /> */}
       <CTA />
       <Footer />
     </div>

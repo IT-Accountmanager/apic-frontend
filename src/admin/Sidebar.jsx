@@ -8,6 +8,7 @@ import {
     ShoppingCart,
     Megaphone,
     LifeBuoy,
+    Store,
     Layers,
     Menu
 } from "lucide-react";
@@ -30,10 +31,16 @@ export default function Sidebar({ collapsed, setCollapsed }) {
                     label: "Centres",
                     path: "/admin/centres",
                 },
+
                 {
-                    icon: Lightbulb,
+                    icon: Lightbulb, // Best for ideas/innovation
                     label: "Innovators",
                     path: "/admin/userdata",
+                },
+                {
+                    icon: Store, // Best for vendors/businesses
+                    label: "Vendors",
+                    path: "/admin/vendordata",
                 },
                 {
                     icon: GraduationCap,
@@ -55,11 +62,11 @@ export default function Sidebar({ collapsed, setCollapsed }) {
                     label: "Orders",
                     path: "/admin/orders",
                 },
-                {
-                    icon: Megaphone,
-                    label: "Promotions",
-                    path: "/admin/promotionsdashboard",
-                },
+                // {
+                //     icon: Megaphone,
+                //     label: "Promotions",
+                //     path: "/admin/promotionsdashboard",
+                // },
                 {
                     icon: LifeBuoy,
                     label: "Support",
@@ -97,6 +104,12 @@ export default function Sidebar({ collapsed, setCollapsed }) {
                     className={`flex items-center ${collapsed ? "justify-center" : "justify-between"
                         }`}
                 >
+                    <button
+                        onClick={() => setCollapsed(!collapsed)}
+                        className="p-2 rounded-lg hover:bg-white/10 transition"
+                    >
+                        <Menu size={22} />
+                    </button>
                     {!collapsed && (
                         <Link
                             to="/"
@@ -121,12 +134,7 @@ export default function Sidebar({ collapsed, setCollapsed }) {
                         </Link>
                     )}
 
-                    <button
-                        onClick={() => setCollapsed(!collapsed)}
-                        className="p-2 rounded-lg hover:bg-white/10 transition"
-                    >
-                        <Menu size={22} />
-                    </button>
+
                 </div>
             </div>
 

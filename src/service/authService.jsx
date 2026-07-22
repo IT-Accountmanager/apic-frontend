@@ -1,9 +1,14 @@
-// src/services/authService.js
+// src/service/authService.js
 import { MAIN_API } from "../config/api";
+console.log('MAIN_API URL:', MAIN_API);
+
 const authService = {
   // Login user with role-based endpoint
   login: async (identifier, password, role) => {
-   
+    console.log('=== LOGIN ATTEMPT ===');
+    console.log('Role selected:', role);
+    console.log('Identifier:', identifier);
+    console.log('Password:', password ? '****' : 'empty');
 
     try {
       // Map role to endpoint
@@ -18,6 +23,7 @@ const authService = {
         throw new Error('Invalid role selected');
       }
 
+      console.log('Endpoint:', endpoint);
 
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -38,19 +44,36 @@ const authService = {
       // Check if login was successful
       if (data.success) {
         console.log('Login successful!');
-        // Store user data in localStorage
+        
+        const userData = data.data;
+
+        // ✅ Store all user data directly from response
         localStorage.setItem('user', JSON.stringify({
-          id: data.data.id,
-          name: data.data.name,
-          email: data.data.email,
-          mobileNumber: data.data.mobileNumber,
-          role: data.data.role,
+          userId: userData.userId,
+          adminId: userData.adminId,
+          vendorId: userData.vendorId,
+          name: userData.name,
+          email: userData.email,
+          mobileNumber: userData.mobileNumber,
+          role: userData.role,
         }));
+
+        // ✅ Store individual IDs for easy access
+        if (userData.userId) localStorage.setItem('userId', userData.userId);
+        if (userData.adminId) localStorage.setItem('adminId', userData.adminId);
+        if (userData.vendorId) localStorage.setItem('vendorId', userData.vendorId);
+        
         localStorage.setItem('role', role);
+        localStorage.setItem('accessToken', userData.accessToken);
+        localStorage.setItem('refreshToken', userData.refreshToken);
+        localStorage.setItem('tokenType', userData.tokenType);
+        localStorage.setItem('accessTokenExpiresInMs', userData.accessTokenExpiresInMs);
 
         console.log('Stored in localStorage:', {
-          user: localStorage.getItem('user'),
-          role: localStorage.getItem('role')
+          userId: localStorage.getItem('userId'),
+          adminId: localStorage.getItem('adminId'),
+          vendorId: localStorage.getItem('vendorId'),
+          role: localStorage.getItem('role'),
         });
       } else {
         console.log('Login failed:', data.message);
@@ -102,6 +125,13 @@ const authService = {
   logout: () => {
     localStorage.removeItem('user');
     localStorage.removeItem('role');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('adminId');
+    localStorage.removeItem('vendorId');
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    localStorage.removeItem('tokenType');
+    localStorage.removeItem('accessTokenExpiresInMs');
   },
 
   // Get current user
@@ -115,9 +145,31 @@ const authService = {
     return localStorage.getItem('role');
   },
 
+  // ✅ Get role-specific IDs (already stored in localStorage)
+  getUserId: () => {
+    return localStorage.getItem('userId');
+  },
+
+  getAdminId: () => {
+    return localStorage.getItem('adminId');
+  },
+
+  getVendorId: () => {
+    return localStorage.getItem('vendorId');
+  },
+
+  // Get tokens
+  getAccessToken: () => {
+    return localStorage.getItem('accessToken');
+  },
+
+  getRefreshToken: () => {
+    return localStorage.getItem('refreshToken');
+  },
+
   // Check if user is authenticated
   isAuthenticated: () => {
-    return !!localStorage.getItem('user');
+    return !!localStorage.getItem('accessToken');
   },
 };
 

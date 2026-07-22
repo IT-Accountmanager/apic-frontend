@@ -447,10 +447,24 @@ export default function UserLayout() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleLogout = () => {
-    closeProfile();
-    navigate("/");
-  };
+ const handleLogout = () => {
+  // Clear all localStorage items
+  localStorage.clear();
+  // Or if you want to be more specific:
+  // localStorage.removeItem('user');
+  // localStorage.removeItem('role');
+  // localStorage.removeItem('userId');
+  // localStorage.removeItem('adminId');
+  // localStorage.removeItem('vendorId');
+  // localStorage.removeItem('expertId');
+  // localStorage.removeItem('accessToken');
+  // localStorage.removeItem('refreshToken');
+  // localStorage.removeItem('tokenType');
+  // localStorage.removeItem('accessTokenExpiresInMs');
+  
+  closeProfile();
+  navigate("/");
+};
 
   return (
     <div className="flex min-h-screen bg-gray-50">

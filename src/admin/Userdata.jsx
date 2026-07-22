@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
     Search,
     ChevronDown,
@@ -10,70 +10,9 @@ import {
     Phone,
     MapPin,
     Calendar,
+    Loader2,
 } from "lucide-react";
-
-const USERS = [
-    {
-        id: "USR-2101",
-        name: "Ravi Teja",
-        email: "ravi.teja@example.com",
-        phone: "+91 98480 12345",
-        role: "Operator",
-        centre: "Vizag",
-        registeredOn: "12 Jul 2026",
-        status: "Active",
-    },
-    {
-        id: "USR-2098",
-        name: "Lakshmi Devi",
-        email: "lakshmi.devi@example.com",
-        phone: "+91 90140 55231",
-        role: "Designer",
-        centre: "Vijayawada",
-        registeredOn: "10 Jul 2026",
-        status: "Active",
-    },
-    {
-        id: "USR-2094",
-        name: "Sandeep Reddy",
-        email: "sandeep.reddy@example.com",
-        phone: "+91 91821 77654",
-        role: "Student",
-        centre: "Tirupati",
-        registeredOn: "08 Jul 2026",
-        status: "Pending",
-    },
-    {
-        id: "USR-2089",
-        name: "Meera Iyer",
-        email: "meera.iyer@example.com",
-        phone: "+91 89197 33421",
-        role: "Entrepreneur",
-        centre: "Kurnool",
-        registeredOn: "05 Jul 2026",
-        status: "Active",
-    },
-    {
-        id: "USR-2083",
-        name: "Kiran Babu",
-        email: "kiran.babu@example.com",
-        phone: "+91 93910 44982",
-        role: "Operator",
-        centre: "Guntur",
-        registeredOn: "02 Jul 2026",
-        status: "Suspended",
-    },
-    {
-        id: "USR-2077",
-        name: "Divya Sri",
-        email: "divya.sri@example.com",
-        phone: "+91 96760 22187",
-        role: "Admin",
-        centre: "Nellore",
-        registeredOn: "28 Jun 2026",
-        status: "Active",
-    },
-];
+import { getUsers } from "../service/userService";
 
 const STATUS_STYLES = {
     Active: "bg-green-100 text-green-700",
@@ -107,35 +46,77 @@ export default function Userdata() {
     const [query, setQuery] = useState("");
     const [roleFilter, setRoleFilter] = useState("All Roles");
     const [statusFilter, setStatusFilter] = useState("All Status");
+    const [users, setUsers] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        fetchUsers();
+    }, []);
+
+    const fetchUsers = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await getUsers();
+
+            if (response.success) {
+                const formattedUsers = response.data.map((user) => ({
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    phone: user.mobileNumber,
+                    role: user.role.replace("ROLE_", ""),
+                    centre: "-",
+                    registeredOn: new Date(user.createdAt).toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                    }),
+                    status: user.enabled ? "Active" : "Suspended",
+                }));
+
+                setUsers(formattedUsers);
+            } else {
+                setError("Couldn't load users right now.");
+            }
+        } catch (err) {
+            console.error(err);
+            setError("Couldn't load users right now.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
     const roles = useMemo(
-        () => ["All Roles", ...new Set(USERS.map((u) => u.role))],
-        []
+        () => ["All Roles", ...new Set(users.map((u) => u.role))],
+        [users]
     );
     const statuses = useMemo(
-        () => ["All Status", ...new Set(USERS.map((u) => u.status))],
-        []
+        () => ["All Status", ...new Set(users.map((u) => u.status))],
+        [users]
     );
 
     const counts = useMemo(() => {
-        const active = USERS.filter((u) => u.status === "Active").length;
-        const pending = USERS.filter((u) => u.status === "Pending").length;
-        const suspended = USERS.filter((u) => u.status === "Suspended").length;
-        return { total: USERS.length, active, pending, suspended };
-    }, []);
+        const active = users.filter((u) => u.status === "Active").length;
+        const pending = users.filter((u) => u.status === "Pending").length;
+        const suspended = users.filter((u) => u.status === "Suspended").length;
+        return { total: users.length, active, pending, suspended };
+    }, [users]);
 
     const filtered = useMemo(() => {
-        return USERS.filter((u) => {
+        return users.filter((u) => {
             const matchesQuery =
                 query.trim() === "" ||
                 [u.name, u.email, u.phone, u.centre].some((field) =>
-                    field.toLowerCase().includes(query.trim().toLowerCase())
+                    (field || "").toLowerCase().includes(query.trim().toLowerCase())
                 );
             const matchesRole = roleFilter === "All Roles" || u.role === roleFilter;
             const matchesStatus = statusFilter === "All Status" || u.status === statusFilter;
             return matchesQuery && matchesRole && matchesStatus;
         });
-    }, [query, roleFilter, statusFilter]);
+    }, [users, query, roleFilter, statusFilter]);
 
     return (
         <div className="h-screen w-full overflow-y-auto bg-gray-50 scrollbar-hide">
@@ -173,7 +154,7 @@ export default function Userdata() {
                         <div>
                             <h2 className="text-lg font-bold text-gray-900">Registered users</h2>
                             <p className="mt-1 text-sm text-gray-500">
-                                {filtered.length} of {USERS.length} users
+                                {loading ? "Loading users..." : `${filtered.length} of ${users.length} users`}
                             </p>
                         </div>
 
@@ -230,71 +211,91 @@ export default function Userdata() {
                                     <th className="w-[20%] px-6 py-3 font-medium">Email</th>
                                     <th className="w-[15%] px-6 py-3 font-medium">Phone</th>
                                     <th className="w-[12%] px-6 py-3 font-medium">Role</th>
-                                    <th className="w-[12%] px-6 py-3 font-medium">Centre</th>
+                                    {/* <th className="w-[12%] px-6 py-3 font-medium">Centre</th> */}
                                     <th className="w-[13%] px-6 py-3 font-medium">Registered on</th>
                                     <th className="w-[8%] px-6 py-3 font-medium">Status</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                {filtered.map((u, idx) => (
-                                    <tr
-                                        key={u.id}
-                                        className={`text-sm ${idx !== filtered.length - 1 ? "border-b border-gray-100" : ""}`}
-                                    >
-                                        <td className="px-6 py-4">
-                                            <div className="flex items-center gap-3">
-                                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-indigo-600">
-                                                    {u.name
-                                                        .split(" ")
-                                                        .map((n) => n[0])
-                                                        .join("")
-                                                        .slice(0, 2)
-                                                        .toUpperCase()}
-                                                </span>
-                                                <div>
-                                                    <p className="font-semibold text-gray-900">{u.name}</p>
-                                                    <p className="text-xs text-gray-400">{u.id}</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td className="px-6 py-4 text-gray-500">
-                                            <div className="flex items-center gap-2">
-                                                <Mail className="h-4 w-4 shrink-0 text-gray-400" />
-                                                <span className="truncate">{u.email}</span>
-                                            </div>
-                                        </td>
-                                        <td className="px-6 py-4 text-gray-600">
-                                            <div className="flex items-center gap-2">
-                                                <Phone className="h-4 w-4 shrink-0 text-gray-400" />
-                                                {u.phone}
-                                            </div>
-                                        </td>
-                                        <td className="px-6 py-4">
-                                            <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${ROLE_STYLES[u.role] || "bg-gray-50 text-gray-600 border border-gray-200"}`}>
-                                                {u.role}
-                                            </span>
-                                        </td>
-                                        <td className="px-6 py-4 text-gray-600">
-                                            <div className="flex items-center gap-1.5">
-                                                <MapPin className="h-4 w-4 shrink-0 text-gray-400" />
-                                                {u.centre}
-                                            </div>
-                                        </td>
-                                        <td className="px-6 py-4 text-gray-500">
-                                            <div className="flex items-center gap-1.5">
-                                                <Calendar className="h-4 w-4 shrink-0 text-gray-400" />
-                                                {u.registeredOn}
-                                            </div>
-                                        </td>
-                                        <td className="px-6 py-4">
-                                            <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${STATUS_STYLES[u.status]}`}>
-                                                {u.status}
+                                {loading && (
+                                    <tr>
+                                        <td colSpan={7} className="px-6 py-14 text-center text-sm text-gray-400">
+                                            <span className="inline-flex items-center gap-2">
+                                                <Loader2 className="h-4 w-4 animate-spin" />
+                                                Loading users...
                                             </span>
                                         </td>
                                     </tr>
-                                ))}
+                                )}
 
-                                {filtered.length === 0 && (
+                                {!loading && error && (
+                                    <tr>
+                                        <td colSpan={7} className="px-6 py-14 text-center text-sm text-red-500">
+                                            {error}
+                                        </td>
+                                    </tr>
+                                )}
+
+                                {!loading && !error &&
+                                    filtered.map((u, idx) => (
+                                        <tr
+                                            key={u.id}
+                                            className={`text-sm ${idx !== filtered.length - 1 ? "border-b border-gray-100" : ""}`}
+                                        >
+                                            <td className="px-6 py-4">
+                                                <div className="flex items-center gap-3">
+                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-indigo-600">
+                                                        {u.name
+                                                            .split(" ")
+                                                            .map((n) => n[0])
+                                                            .join("")
+                                                            .slice(0, 2)
+                                                            .toUpperCase()}
+                                                    </span>
+                                                    <div>
+                                                        <p className="font-semibold text-gray-900">{u.name}</p>
+                                                        <p className="text-xs text-gray-400">{u.id}</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td className="px-6 py-4 text-gray-500">
+                                                <div className="flex items-center gap-2">
+                                                    <Mail className="h-4 w-4 shrink-0 text-gray-400" />
+                                                    <span className="truncate">{u.email}</span>
+                                                </div>
+                                            </td>
+                                            <td className="px-6 py-4 text-gray-600">
+                                                <div className="flex items-center gap-2">
+                                                    <Phone className="h-4 w-4 shrink-0 text-gray-400" />
+                                                    {u.phone}
+                                                </div>
+                                            </td>
+                                            <td className="px-6 py-4">
+                                                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${ROLE_STYLES[u.role] || "bg-gray-50 text-gray-600 border border-gray-200"}`}>
+                                                    {u.role}
+                                                </span>
+                                            </td>
+                                            {/* <td className="px-6 py-4 text-gray-600">
+                                                <div className="flex items-center gap-1.5">
+                                                    <MapPin className="h-4 w-4 shrink-0 text-gray-400" />
+                                                    {u.centre}
+                                                </div>
+                                            </td> */}
+                                            <td className="px-6 py-4 text-gray-500">
+                                                <div className="flex items-center gap-1.5">
+                                                    <Calendar className="h-4 w-4 shrink-0 text-gray-400" />
+                                                    {u.registeredOn}
+                                                </div>
+                                            </td>
+                                            <td className="px-6 py-4">
+                                                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${STATUS_STYLES[u.status]}`}>
+                                                    {u.status}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    ))}
+
+                                {!loading && !error && filtered.length === 0 && (
                                     <tr>
                                         <td colSpan={7} className="px-6 py-10 text-center text-sm text-gray-400">
                                             No users match your filters.

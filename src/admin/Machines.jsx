@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
     Cpu,
     MapPin,
@@ -8,74 +8,10 @@ import {
     Wrench,
     Activity,
     BarChart3,
+    Loader2,
+    AlertCircle,
 } from "lucide-react";
-
-const machines = [
-    {
-        name: "5-Axis CNC Mill",
-        type: "CNC",
-        centre: "Vizag",
-        status: "In Use",
-        utilization: 82,
-        lastServiced: "12 Jun 2026",
-    },
-    {
-        name: "SLA 3D Printer Pro",
-        type: "3D Printing",
-        centre: "Vijayawada",
-        status: "Available",
-        utilization: 41,
-        lastServiced: "28 Jun 2026",
-    },
-    {
-        name: "PCB Prototyping Machine",
-        type: "Electronics",
-        centre: "Tirupati",
-        status: "Maintenance",
-        utilization: 0,
-        lastServiced: "02 Jul 2026",
-    },
-    {
-        name: "Fiber Laser Cutter",
-        type: "Laser Cutting",
-        centre: "Kurnool",
-        status: "In Use",
-        utilization: 76,
-        lastServiced: "15 Jun 2026",
-    },
-    {
-        name: "Industrial Robotic Arm",
-        type: "Robotics",
-        centre: "Guntur",
-        status: "Available",
-        utilization: 58,
-        lastServiced: "20 Jun 2026",
-    },
-    {
-        name: "Injection Molding Unit",
-        type: "Molding",
-        centre: "Nellore",
-        status: "In Use",
-        utilization: 69,
-        lastServiced: "08 Jun 2026",
-    },
-    {
-        name: "FDM 3D Printer Farm",
-        type: "3D Printing",
-        centre: "Vizag",
-        status: "Available",
-        utilization: 34,
-        lastServiced: "01 Jul 2026",
-    },
-    {
-        name: "CO2 Laser Engraver",
-        type: "Laser Cutting",
-        centre: "Vijayawada",
-        status: "Maintenance",
-        utilization: 0,
-        lastServiced: "30 Jun 2026",
-    },
-];
+import { getAvailableMachines } from "../service/userService";
 
 const statusStyle = {
     Available: "bg-green-100 text-green-600",
@@ -85,36 +21,90 @@ const statusStyle = {
 
 const statusOptions = ["All Status", "Available", "In Use", "Maintenance"];
 
+// API returns status as "AVAILABLE" / "IN_USE" / "MAINTENANCE" (uppercase, underscored)
+// This maps it to the display-friendly labels used by statusStyle/statusOptions above.
+function normalizeStatus(rawStatus) {
+    switch (rawStatus) {
+        case "AVAILABLE":
+            return "Available";
+        case "IN_USE":
+            return "In Use";
+        case "MAINTENANCE":
+            return "Maintenance";
+        default:
+            return rawStatus || "Available";
+    }
+}
+
+// Transforms a raw machine record from the API into the shape the table expects.
+// NOTE: the API doesn't return `utilization` or `lastServiced` — defaulted below
+// since the backend has no equivalent fields yet.
+function mapApiMachine(m) {
+    return {
+        id: m.id,
+        name: m.machineName || "Unnamed Machine",
+        type: m.categoryName?.trim() || "Uncategorized",
+        centre: m.facilityName || "—",
+        status: normalizeStatus(m.status),
+        utilization: 0,          // not provided by API
+        lastServiced: "—",       // not provided by API
+    };
+}
+
 export default function Machines() {
+    const [machines, setMachines] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
     const [query, setQuery] = useState("");
     const [status, setStatus] = useState("All Status");
     const [centre, setCentre] = useState("All Centres");
     const [type, setType] = useState("All Types");
+
+    // ===== Fetch machines on mount =====
+    useEffect(() => {
+        const fetchMachines = async () => {
+            try {
+                setLoading(true);
+                setError(null);
+
+                const response = await getAvailableMachines();
+                const rawList = Array.isArray(response) ? response : response?.data || [];
+
+                setMachines(rawList.map(mapApiMachine));
+            } catch (err) {
+                console.error("Failed to fetch machines:", err);
+                setError(
+                    err.response?.data?.message ||
+                    err.message ||
+                    "Failed to load machines. Please try again."
+                );
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchMachines();
+    }, []);
+
     const totalMachines = machines.length;
 
-    const availableMachines = machines.filter(
-        (m) => m.status === "Available"
-    ).length;
+    const availableMachines = machines.filter((m) => m.status === "Available").length;
+    const inUseMachines = machines.filter((m) => m.status === "In Use").length;
+    const maintenanceMachines = machines.filter((m) => m.status === "Maintenance").length;
 
-    const inUseMachines = machines.filter(
-        (m) => m.status === "In Use"
-    ).length;
+    const avgUtilization = machines.length
+        ? Math.round(machines.reduce((sum, m) => sum + m.utilization, 0) / machines.length)
+        : 0;
 
-    const maintenanceMachines = machines.filter(
-        (m) => m.status === "Maintenance"
-    ).length;
-
-    const avgUtilization = Math.round(
-        machines.reduce((sum, m) => sum + m.utilization, 0) / machines.length
-    );
     const centreOptions = useMemo(
         () => ["All Centres", ...new Set(machines.map((m) => m.centre))],
-        []
+        [machines]
     );
 
     const typeOptions = useMemo(
         () => ["All Types", ...new Set(machines.map((m) => m.type))],
-        []
+        [machines]
     );
 
     const filtered = useMemo(() => {
@@ -130,13 +120,21 @@ export default function Machines() {
 
             return matchesQuery && matchesStatus && matchesCentre && matchesType;
         });
-    }, [query, status, centre, type]);
+    }, [machines, query, status, centre, type]);
 
     const hasActiveFilters =
         query || status !== "All Status" || centre !== "All Centres" || type !== "All Types";
 
     return (
         <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+            {error && (
+                <div className="m-6 mb-0 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+                    <AlertCircle size={20} />
+                    <span>{error}</span>
+                </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-5 p-6 border-b border-slate-100 bg-slate-50">
 
                 <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
@@ -144,7 +142,7 @@ export default function Machines() {
                         <div>
                             <p className="text-sm text-slate-500">Total Machines</p>
                             <h2 className="text-3xl font-bold mt-2 text-slate-900">
-                                {totalMachines}
+                                {loading ? "—" : totalMachines}
                             </h2>
                         </div>
 
@@ -159,7 +157,7 @@ export default function Machines() {
                         <div>
                             <p className="text-sm text-slate-500">Available</p>
                             <h2 className="text-3xl font-bold mt-2 text-green-600">
-                                {availableMachines}
+                                {loading ? "—" : availableMachines}
                             </h2>
                         </div>
 
@@ -174,7 +172,7 @@ export default function Machines() {
                         <div>
                             <p className="text-sm text-slate-500">In Use</p>
                             <h2 className="text-3xl font-bold mt-2 text-blue-600">
-                                {inUseMachines}
+                                {loading ? "—" : inUseMachines}
                             </h2>
                         </div>
 
@@ -189,7 +187,7 @@ export default function Machines() {
                         <div>
                             <p className="text-sm text-slate-500">Maintenance</p>
                             <h2 className="text-3xl font-bold mt-2 text-orange-600">
-                                {maintenanceMachines}
+                                {loading ? "—" : maintenanceMachines}
                             </h2>
                         </div>
 
@@ -204,7 +202,7 @@ export default function Machines() {
                         <div>
                             <p className="text-sm text-slate-500">Avg Utilization</p>
                             <h2 className="text-3xl font-bold mt-2 text-indigo-600">
-                                {avgUtilization}%
+                                {loading ? "—" : `${avgUtilization}%`}
                             </h2>
                         </div>
 
@@ -225,7 +223,6 @@ export default function Machines() {
             {/* Header */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-6 border-b border-slate-100">
 
-
                 {/* Filters */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-wrap">
                     <div className="relative">
@@ -238,14 +235,16 @@ export default function Machines() {
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="Search machine, type..."
-                            className="pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition w-full sm:w-56"
+                            disabled={loading}
+                            className="pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition w-full sm:w-56 disabled:opacity-50"
                         />
                     </div>
 
                     <select
                         value={centre}
                         onChange={(e) => setCentre(e.target.value)}
-                        className="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition"
+                        disabled={loading}
+                        className="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition disabled:opacity-50"
                     >
                         {centreOptions.map((c) => (
                             <option key={c} value={c}>
@@ -257,7 +256,8 @@ export default function Machines() {
                     <select
                         value={type}
                         onChange={(e) => setType(e.target.value)}
-                        className="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition"
+                        disabled={loading}
+                        className="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition disabled:opacity-50"
                     >
                         {typeOptions.map((t) => (
                             <option key={t} value={t}>
@@ -269,7 +269,8 @@ export default function Machines() {
                     <select
                         value={status}
                         onChange={(e) => setStatus(e.target.value)}
-                        className="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition"
+                        disabled={loading}
+                        className="text-sm rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition disabled:opacity-50"
                     >
                         {statusOptions.map((s) => (
                             <option key={s} value={s}>
@@ -294,38 +295,36 @@ export default function Machines() {
                     )}
                 </div>
             </div>
-            {/* Dashboard Cards */}
 
             {/* Table */}
             <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
                 <table className="w-full min-w-[860px] text-sm">
                     <thead>
                         <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 bg-slate-50">
-                            <th className="px-6 py-3 font-semibold">
-                                Machine
-                            </th>
-                            <th className="px-6 py-3 font-semibold">
-                                Type
-                            </th>
-                            <th className="px-6 py-3 font-semibold">
-                                Centre
-                            </th>
-                            <th className="px-6 py-3 font-semibold">
-                                Utilization
-                            </th>
-                            <th className="px-6 py-3 font-semibold">
-                                Last Serviced
-                            </th>
-                            <th className="px-6 py-3 font-semibold">
-                                Status
-                            </th>
+                            <th className="px-6 py-3 font-semibold">Machine</th>
+                            <th className="px-6 py-3 font-semibold">Type</th>
+                            <th className="px-6 py-3 font-semibold">Centre</th>
+                            <th className="px-6 py-3 font-semibold">Utilization</th>
+                            <th className="px-6 py-3 font-semibold">Last Serviced</th>
+                            <th className="px-6 py-3 font-semibold">Status</th>
                         </tr>
                     </thead>
 
                     <tbody className="divide-y divide-slate-100">
-                        {filtered.map((machine, index) => (
+                        {loading && (
+                            <tr>
+                                <td colSpan={6} className="px-6 py-12 text-center text-slate-400">
+                                    <div className="flex items-center justify-center gap-2">
+                                        <Loader2 size={18} className="animate-spin" />
+                                        Loading machines...
+                                    </div>
+                                </td>
+                            </tr>
+                        )}
+
+                        {!loading && filtered.map((machine) => (
                             <tr
-                                key={index}
+                                key={machine.id}
                                 className="hover:bg-slate-50 transition-colors"
                             >
                                 <td className="px-6 py-4">
@@ -375,7 +374,7 @@ export default function Machines() {
 
                                 <td className="px-6 py-4">
                                     <span
-                                        className={`text-xs font-semibold px-2.5 py-1 rounded-full ${statusStyle[machine.status]}`}
+                                        className={`text-xs font-semibold px-2.5 py-1 rounded-full ${statusStyle[machine.status] || "bg-slate-100 text-slate-500"}`}
                                     >
                                         {machine.status}
                                     </span>
@@ -383,7 +382,7 @@ export default function Machines() {
                             </tr>
                         ))}
 
-                        {filtered.length === 0 && (
+                        {!loading && !error && filtered.length === 0 && (
                             <tr>
                                 <td
                                     colSpan={6}

@@ -34,6 +34,7 @@ import Facilitieshomepage from './components/landingPage/Facilitieshomepage';
 import ExpertConnect from './components/landingPage/ExpertConnect';
 import AboutAPIC from './components/landingPage/AboutAPIC'
 import ExploreCentresdetals from './components/landingPage/ExploreCentresdetals';
+import FacilityDetails from './pages/FacilityDetails.jsx'
 
 
 
@@ -66,7 +67,8 @@ function App() {
           <Route path="new-prototype" element={<NewPrototype />} />
           <Route path="facilities" element={<UserFacilities />} /> {/* Added this line */}
           <Route path="machines" element={<Machines />} />
-          <Route path="facilities/:city/machines" element={<Machines />} />
+          {/* <Route path="facilities/:city/machines" element={<Machines />} /> */}
+           <Route path="facilities/:facilityId/machines" element={<Machines />} />
           <Route path="experts" element={<Experts />} />
           <Route path="quotations" element={<Quotations />} />
           <Route path="quotations/:id" element={<QuotationDetail />} />  {/* ✅ Uncomment and fix path */}
@@ -86,6 +88,7 @@ function App() {
         <Route path="/AboutAPIC" element={<AboutAPIC />} />
         <Route path="/centre/:id" element={<ExploreCentresdetals />} />
         <Route path="/machineMarketplace" element={<MachineMarketplace />} />
+        <Route path="/facility/:id" element={<FacilityDetails/>}/>
 
 
         <Route path="/admin/*" element={<AdminDashboard />} />

@@ -26,6 +26,7 @@ export default function Topbar() {
         setMenuOpen(false);
         // clear any stored auth/session data here if needed
         // e.g. localStorage.removeItem("token");
+        localStorage.clear();
         navigate("/");
     };
 
@@ -40,7 +41,7 @@ export default function Topbar() {
                 <input
                     className="w-full pl-12 pr-4 py-3 rounded-xl bg-gray-100 outline-none"
                     placeholder="Search projects, machines, centres..."
-                     style={{margin:"10px"}}
+                    style={{ margin: "10px" }}
                 />
             </div>
 

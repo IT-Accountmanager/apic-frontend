@@ -183,6 +183,9 @@
 
 
 
+
+
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Layers, Mail, User, Building2, Shield, Eye, EyeOff, Briefcase, Phone } from "lucide-react";
@@ -219,67 +222,67 @@ export default function Login() {
         }
     };
 
-    // const handleSubmit = async (e) => {
-    //     e.preventDefault();
-    //     setError("");
-    //     setLoading(true);
-
-    //     console.log('=== FORM SUBMITTED ===');
-    //     console.log('Selected Role:', selectedRole);
-    //     console.log('Identifier:', identifier);
-    //     console.log('Password:', password ? '****' : 'empty');
-
-    //     try {
-    //         const response = await authService.login(identifier, password, selectedRole);
-    //         console.log('Response from authService:', response);
-
-    //         if (response.success) {
-    //             console.log('Redirecting based on role:', selectedRole);
-                
-
-    //             // ✅ Updated redirect logic
-    //             if (selectedRole === "user" || selectedRole === "Innovator") {
-    //                 navigate("/app/dashboard");
-    //             } else if (selectedRole === "expert") {
-    //                 navigate("/experts");
-    //             } else if (selectedRole === "admin") {
-    //                 navigate("/admin");
-    //             } else if (selectedRole === "vendor") {
-    //                 navigate("/vendor");  // ✅ Redirect to vendor dashboard
-    //             } else {
-    //                 // Fallback
-    //                 navigate("/app/dashboard");
-    //             }
-    //         } else {
-    //             console.log('Login failed:', response.message);
-    //             setError(response.message || "Login failed. Please try again.");
-    //         }
-    //     } catch (err) {
-    //         console.error('Error in handleSubmit:', err);
-    //         setError(err.message || "Login failed. Please check your credentials and try again.");
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // };
-
-
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setError("");
+        setLoading(true);
 
         console.log('=== FORM SUBMITTED ===');
         console.log('Selected Role:', selectedRole);
+        console.log('Identifier:', identifier);
+        console.log('Password:', password ? '****' : 'empty');
 
-        // ✅ Just navigate directly without any API call
-        if (selectedRole === "user") {
-            navigate("/app/dashboard");
-        } else if (selectedRole === "expert") {
-            navigate("/experts");
-        } else if (selectedRole === "admin") {
-            navigate("/admin");
-        } else if (selectedRole === "vendor") {
-            navigate("/vendor");  // ✅ Test if vendor path works
+        try {
+            const response = await authService.login(identifier, password, selectedRole);
+            console.log('Response from authService:', response);
+
+            if (response.success) {
+                console.log('Redirecting based on role:', selectedRole);
+                
+
+                // ✅ Updated redirect logic
+                if (selectedRole === "user" || selectedRole === "Innovator") {
+                    navigate("/app/dashboard");
+                } else if (selectedRole === "expert") {
+                    navigate("/experts");
+                } else if (selectedRole === "admin") {
+                    navigate("/admin");
+                } else if (selectedRole === "vendor") {
+                    navigate("/vendor");  // ✅ Redirect to vendor dashboard
+                } else {
+                    // Fallback
+                    navigate("/app/dashboard");
+                }
+            } else {
+                console.log('Login failed:', response.message);
+                setError(response.message || "Login failed. Please try again.");
+            }
+        } catch (err) {
+            console.error('Error in handleSubmit:', err);
+            setError(err.message || "Login failed. Please check your credentials and try again.");
+        } finally {
+            setLoading(false);
         }
     };
+
+
+    // const handleSubmit = (e) => {
+    //     e.preventDefault();
+
+    //     console.log('=== FORM SUBMITTED ===');
+    //     console.log('Selected Role:', selectedRole);
+
+    //     // ✅ Just navigate directly without any API call
+    //     if (selectedRole === "user") {
+    //         navigate("/app/dashboard");
+    //     } else if (selectedRole === "expert") {
+    //         navigate("/experts");
+    //     } else if (selectedRole === "admin") {
+    //         navigate("/admin");
+    //     } else if (selectedRole === "vendor") {
+    //         navigate("/vendor");  // ✅ Test if vendor path works
+    //     }
+    // };
     
     
     return (
