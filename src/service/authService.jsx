@@ -19,6 +19,8 @@ const authService = {
         endpoint = `${MAIN_API}/admin/login`;
       } else if (role === 'vendor') {
         endpoint = `${MAIN_API}/vendor/login`;
+      } else if (role === 'expert') {
+        endpoint = `${MAIN_API}/expert/login`; // ✅ Expert login endpoint
       } else {
         throw new Error('Invalid role selected');
       }
@@ -44,7 +46,7 @@ const authService = {
       // Check if login was successful
       if (data.success) {
         console.log('Login successful!');
-        
+
         const userData = data.data;
 
         // ✅ Store all user data directly from response
@@ -62,7 +64,7 @@ const authService = {
         if (userData.userId) localStorage.setItem('userId', userData.userId);
         if (userData.adminId) localStorage.setItem('adminId', userData.adminId);
         if (userData.vendorId) localStorage.setItem('vendorId', userData.vendorId);
-        
+
         localStorage.setItem('role', role);
         localStorage.setItem('accessToken', userData.accessToken);
         localStorage.setItem('refreshToken', userData.refreshToken);
@@ -87,6 +89,7 @@ const authService = {
   },
 
   // Register user with role-based endpoint
+  // src/service/authService.js - Update register method
   register: async (userData, role) => {
     try {
       let endpoint = '';
@@ -95,8 +98,7 @@ const authService = {
       } else if (role === 'vendor') {
         endpoint = `${MAIN_API}/vendor/register`;
       } else if (role === 'expert') {
-        endpoint = `${MAIN_API}/expert/register`;
-        console.warn('Expert registration - update when API is available');
+        endpoint = `${MAIN_API}/vendor/experts`; // ✅ Expert registration endpoint
       } else {
         throw new Error('Invalid role selected');
       }

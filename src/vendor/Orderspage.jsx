@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
     Search,
     FileText,
@@ -6,801 +6,969 @@ import {
     Package,
     Truck,
     Clock,
-    ChevronRight,
     X,
-    MapPin,
     Calendar,
     IndianRupee,
     Building2,
-    Star,
+    RefreshCw,
+    User,
+    AlertCircle,
+    Check,
+    XCircle,
+    Loader2,
+    Eye,
+    CheckCheck,
+    PackageCheck,
+    ShieldCheck,
+    Truck as TruckIcon,
+    ChevronDown,
 } from "lucide-react";
-
-// ---- Sample data (swap for real API data) ----------------------------------
-const initialOrders = [
-    {
-        id: "APIC-ORD-00081",
-        enquiryId: "APIC-ENQ-00123",
-        item: "Smart IoT Water Sensor",
-        category: "IoT / PCB",
-        vendor: "Veltrix Electronics Pvt Ltd",
-        vendorRating: 4.8,
-        quotedAmount: 178000,
-        qty: 250,
-        unit: "units",
-        deliveryDate: "2026-08-30",
-        location: "Pune, MH",
-        status: "pending_acceptance",
-    },
-    {
-        id: "APIC-ORD-00080",
-        enquiryId: "APIC-ENQ-00119",
-        item: "Precision Steel Brackets",
-        category: "Industrial",
-        vendor: "Sharma Fabrication Works",
-        vendorRating: 4.5,
-        quotedAmount: 62000,
-        qty: 600,
-        unit: "pcs",
-        deliveryDate: "2026-08-10",
-        location: "Ludhiana, PB",
-        status: "accepted",
-    },
-    {
-        id: "APIC-ORD-00079",
-        enquiryId: "APIC-ENQ-00115",
-        item: "ABS Enclosure Set (Grey)",
-        category: "3D Printing",
-        vendor: "PrintForm Industries",
-        vendorRating: 4.2,
-        quotedAmount: 41500,
-        qty: 300,
-        unit: "units",
-        deliveryDate: "2026-07-28",
-        location: "Coimbatore, TN",
-        status: "in_production",
-    },
-    {
-        id: "APIC-ORD-00076",
-        enquiryId: "APIC-ENQ-00108",
-        item: "Custom Wiring Harness",
-        category: "Electrical",
-        vendor: "Anand Cable Solutions",
-        vendorRating: 4.6,
-        quotedAmount: 95000,
-        qty: 150,
-        unit: "sets",
-        deliveryDate: "2026-07-18",
-        location: "Nashik, MH",
-        status: "shipped",
-    },
-    {
-        id: "APIC-ORD-00071",
-        enquiryId: "APIC-ENQ-00099",
-        item: "Aluminium Heat Sinks",
-        category: "Industrial",
-        vendor: "Metro Metal Works",
-        vendorRating: 4.4,
-        quotedAmount: 53200,
-        qty: 400,
-        unit: "pcs",
-        deliveryDate: "2026-06-30",
-        location: "Aurangabad, MH",
-        status: "delivered",
-        deliveredDate: "2026-06-28",
-        invoiceId: "INV-2026-0071",
-    },
-    {
-        id: "APIC-ORD-00065",
-        enquiryId: "APIC-ENQ-00090",
-        item: "PCB Assembly Batch (2-layer)",
-        category: "IoT / PCB",
-        vendor: "Veltrix Electronics Pvt Ltd",
-        vendorRating: 4.8,
-        quotedAmount: 132500,
-        qty: 500,
-        unit: "units",
-        deliveryDate: "2026-06-10",
-        location: "Pune, MH",
-        status: "delivered",
-        deliveredDate: "2026-06-08",
-        invoiceId: "INV-2026-0065",
-    },
-    {
-        id: "APIC-ORD-00058",
-        enquiryId: "APIC-ENQ-00082",
-        item: "Injection Moulded Enclosures",
-        category: "3D Printing",
-        vendor: "PrintForm Industries",
-        vendorRating: 4.2,
-        quotedAmount: 38900,
-        qty: 350,
-        unit: "units",
-        deliveryDate: "2026-05-22",
-        location: "Coimbatore, TN",
-        status: "delivered",
-        deliveredDate: "2026-05-20",
-        invoiceId: "INV-2026-0058",
-    },
-];
-
-// ---- Status configuration ---------------------------------------------------
-const STATUS_CONFIG = {
-    pending_acceptance: {
-        label: "Awaiting Your Acceptance",
-        dot: "#4f46e5",
-        bg: "#FFF7E6",
-        text: "#B45309",
-    },
-    accepted: {
-        label: "Order Placed",
-        dot: "#6366F1",
-        bg: "#EEF0FF",
-        text: "#4338CA",
-    },
-    in_production: {
-        label: "In Production",
-        dot: "#0EA5E9",
-        bg: "#E9F7FE",
-        text: "#0369A1",
-    },
-    shipped: {
-        label: "Shipped",
-        dot: "#8B5CF6",
-        bg: "#F3EEFE",
-        text: "#6D28D9",
-    },
-    delivered: {
-        label: "Delivered",
-        dot: "#22C55E",
-        bg: "#EAFBF1",
-        text: "#15803D",
-    },
-};
+import { bookingService } from "../service/Vendorservisefile/bookingService.jsx";
 
 // ---- Custom scrollbar styling ------------------------------------------------
 function ScrollbarStyles() {
     return (
         <style>{`
-      .custom-scrollbar::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-      }
-      .custom-scrollbar::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      .custom-scrollbar::-webkit-scrollbar-thumb {
-        background-color: #CBD5E1;
-        border-radius: 9999px;
-        border: 2px solid transparent;
-        background-clip: padding-box;
-      }
-      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-        background-color: #94A3B8;
-      }
-      .custom-scrollbar {
-        scrollbar-width: thin;
-        scrollbar-color: #CBD5E1 transparent;
-      }
-    `}</style>
+            .custom-scrollbar::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb {
+                background-color: #CBD5E1;
+                border-radius: 9999px;
+                border: 2px solid transparent;
+                background-clip: padding-box;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+                background-color: #94A3B8;
+            }
+            .custom-scrollbar {
+                scrollbar-width: thin;
+                scrollbar-color: #CBD5E1 transparent;
+            }
+            @media (max-width: 640px) {
+                .mobile-table {
+                    display: block;
+                }
+                .mobile-table thead {
+                    display: none;
+                }
+                .mobile-table tbody {
+                    display: block;
+                }
+                .mobile-table tbody tr {
+                    display: block;
+                    padding: 16px;
+                    margin-bottom: 12px;
+                    border: 1px solid #E2E8F0;
+                    border-radius: 12px;
+                    background: white;
+                }
+                .mobile-table tbody td {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 6px 0;
+                    border: none;
+                }
+                .mobile-table tbody td::before {
+                    content: attr(data-label);
+                    font-weight: 600;
+                    color: #64748B;
+                    font-size: 11px;
+                    text-transform: uppercase;
+                }
+                .mobile-table tbody td:last-child {
+                    border-bottom: none;
+                }
+                .mobile-table tbody td .mobile-label {
+                    display: inline;
+                }
+            }
+        `}</style>
     );
 }
 
-const currency = (n) =>
-    "\u20B9" + n.toLocaleString("en-IN");
+const currency = (n) => "\u20B9" + n.toLocaleString("en-IN");
 
-const formatDate = (d) =>
-    new Date(d).toLocaleDateString("en-IN", {
+const formatDate = (d) => {
+    if (!d) return "-";
+    const date = new Date(d);
+    return date.toLocaleDateString("en-IN", {
         day: "2-digit",
         month: "short",
         year: "numeric",
     });
+};
+
+const formatTime = (time) => {
+    if (!time) return "-";
+    if (time.includes(':')) {
+        const [hours, minutes] = time.split(':');
+        const h = parseInt(hours);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const h12 = h % 12 || 12;
+        return `${h12}:${minutes} ${ampm}`;
+    }
+    return time;
+};
+
+// ---- Status configuration with flow -------------------------------------------
+const STATUS_FLOW = {
+    CREATED: {
+        label: "Created",
+        order: 1,
+        icon: Clock,
+        color: "#F59E0B",
+        bg: "#FEF3C7",
+        text: "#B45309",
+        nextActions: ["ACCEPTED", "CANCELLED"]
+    },
+    ACCEPTED: {
+        label: "Accepted",
+        order: 2,
+        icon: CheckCircle2,
+        color: "#6366F1",
+        bg: "#EEF0FF",
+        text: "#4338CA",
+        nextActions: ["IN_PROGRESS", "CANCELLED"]
+    },
+    IN_PROGRESS: {
+        label: "In Progress",
+        order: 3,
+        icon: Truck,
+        color: "#0EA5E9",
+        bg: "#E9F7FE",
+        text: "#0369A1",
+        nextActions: ["QUALITY_CHECK", "CANCELLED"]
+    },
+    QUALITY_CHECK: {
+        label: "Quality Check",
+        order: 4,
+        icon: ShieldCheck,
+        color: "#8B5CF6",
+        bg: "#F3EEFE",
+        text: "#6D28D9",
+        nextActions: ["READY_FOR_DELIVERY", "CANCELLED"]
+    },
+    READY_FOR_DELIVERY: {
+        label: "Ready for Delivery",
+        order: 5,
+        icon: PackageCheck,
+        color: "#F59E0B",
+        bg: "#FEF3C7",
+        text: "#B45309",
+        nextActions: ["DELIVERED", "CANCELLED"]
+    },
+    DELIVERED: {
+        label: "Delivered",
+        order: 6,
+        icon: TruckIcon,
+        color: "#22C55E",
+        bg: "#D1FAE5",
+        text: "#065F46",
+        nextActions: ["COMPLETED"]
+    },
+    COMPLETED: {
+        label: "Completed",
+        order: 7,
+        icon: CheckCheck,
+        color: "#22C55E",
+        bg: "#D1FAE5",
+        text: "#065F46",
+        nextActions: []
+    },
+    CANCELLED: {
+        label: "Cancelled",
+        order: 8,
+        icon: XCircle,
+        color: "#EF4444",
+        bg: "#FEE2E2",
+        text: "#991B1B",
+        nextActions: []
+    },
+};
+
+// Get status by key with fallback
+const getStatusConfig = (status) => {
+    return STATUS_FLOW[status] || {
+        label: status || "Unknown",
+        order: 99,
+        icon: Clock,
+        color: "#94A3B8",
+        bg: "#F1F5F9",
+        text: "#475569",
+        nextActions: []
+    };
+};
 
 // ---- Stat card ---------------------------------------------------------------
-function StatCard({ label, value, icon: Icon, accent }) {
+function StatCard({ label, value, icon: Icon, accent, onClick, active }) {
     return (
-        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-5 flex flex-col gap-3">
+        <div
+            onClick={onClick}
+            className={`rounded-2xl border ${active ? 'border-indigo-500 ring-2 ring-indigo-200' : 'border-slate-200'} bg-white px-4 py-4 sm:px-6 sm:py-5 flex flex-col gap-2 sm:gap-3 cursor-pointer transition-all hover:shadow-md`}
+        >
             <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                <span className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                     {label}
                 </span>
                 <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: accent + "15" }}
                 >
-                    <Icon size={16} style={{ color: accent }} />
+                   <Icon size={14} style={{ color: accent }} />
                 </div>
             </div>
-            <span className="text-2xl font-bold text-slate-900">{value}</span>
+            <span className="text-xl sm:text-2xl font-bold text-slate-900">{value}</span>
         </div>
     );
 }
 
-// ---- Confirm & place order modal ---------------------------------------------
-function AcceptOrderModal({ order, onClose, onConfirm }) {
-    const [address, setAddress] = useState("");
-    const [note, setNote] = useState("");
-    const canSubmit = address.trim().length > 3;
+// ---- Status Dropdown Component -----------------------------------------------
+function StatusDropdown({ currentStatus, bookingId, onStatusUpdate }) {
+    const [isOpen, setIsOpen] = useState(false);
+    const [updating, setUpdating] = useState(false);
+    const [selectedStatus, setSelectedStatus] = useState(currentStatus);
+
+    const config = getStatusConfig(currentStatus);
+    const StatusIcon = config.icon;
+
+    // Get all available statuses
+    const allStatuses = ["CREATED", "ACCEPTED", "IN_PROGRESS", "QUALITY_CHECK", "READY_FOR_DELIVERY", "DELIVERED", "COMPLETED", "CANCELLED"];
+    
+    // Filter statuses that are allowed from current status
+    const availableStatuses = allStatuses.filter(status => {
+        if (status === currentStatus) return true;
+        return config.nextActions.includes(status);
+    });
+
+    const handleStatusChange = async (status) => {
+        if (status === currentStatus) {
+            setIsOpen(false);
+            return;
+        }
+
+        setUpdating(true);
+        try {
+            await bookingService.updateWorkOrderStatus(bookingId, status);
+            setSelectedStatus(status);
+            if (onStatusUpdate) {
+                onStatusUpdate(bookingId, status);
+            }
+            setIsOpen(false);
+        } catch (error) {
+            console.error("Error updating status:", error);
+            alert("Failed to update status. Please try again.");
+        } finally {
+            setUpdating(false);
+        }
+    };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="relative inline-block">
+            <button
+                onClick={() => setIsOpen(!isOpen)}
+                disabled={updating}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all hover:shadow-md"
+                style={{ 
+                    backgroundColor: config.bg, 
+                    color: config.text,
+                    opacity: updating ? 0.6 : 1
+                }}
+            >
+                {updating ? (
+                    <Loader2 size={12} className="animate-spin" />
+                ) : (
+                    <StatusIcon size={12} />
+                )}
+                <span>{updating ? "Updating..." : config.label}</span>
+                <ChevronDown size={12} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {isOpen && (
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-slate-200 py-1 z-50 min-w-[160px]">
+                    {availableStatuses.map((status) => {
+                        const statusConfig = getStatusConfig(status);
+                        const StatusIconComp = statusConfig.icon;
+                        const isActive = status === currentStatus;
+                        
+                        return (
+                            <button
+                                key={status}
+                                onClick={() => handleStatusChange(status)}
+                                disabled={updating || isActive}
+                                className={`w-full px-4 py-2 text-left text-xs font-medium transition-colors flex items-center gap-2 hover:bg-slate-50 ${
+                                    isActive ? 'bg-slate-100 cursor-default' : ''
+                                }`}
+                                style={{ 
+                                    color: isActive ? statusConfig.text : '#475569'
+                                }}
+                            >
+                                <StatusIconComp size={12} style={{ color: statusConfig.color }} />
+                                <span>{statusConfig.label}</span>
+                                {isActive && (
+                                    <Check size={12} className="ml-auto text-emerald-500" />
+                                )}
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+    );
+}
+
+// ---- Booking Details Modal (View Only) ---------------------------------------
+function BookingDetailsModal({ booking, onClose }) {
+    if (!booking) return null;
+
+    const currentConfig = getStatusConfig(booking.bookingStatus);
+    const StatusIcon = currentConfig.icon || Clock;
+
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
             <div
                 className="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px]"
                 onClick={onClose}
             />
-            <div className="relative w-full max-w-lg rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden">
-                <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-slate-100">
-                    <div>
-                        <h2 className="text-lg font-bold text-slate-900">
-                            Accept quotation & place order
-                        </h2>
-                        <p className="text-sm text-slate-500 mt-1">
-                            {order.enquiryId} &middot; {order.item}
+            <div className="relative w-full max-w-lg rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden max-h-[95vh] flex flex-col">
+                <div className="flex items-start justify-between px-4 sm:px-6 pt-4 sm:pt-6 pb-3 sm:pb-4 border-b border-slate-100 flex-shrink-0">
+                    <div className="min-w-0">
+                        <h2 className="text-base sm:text-lg font-bold text-slate-900 truncate">Order Details</h2>
+                        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                            Order #{booking.bookingId}
                         </p>
                     </div>
                     <button
                         onClick={onClose}
-                        className="text-slate-400 hover:text-slate-600 rounded-lg p-1"
+                        className="text-slate-400 hover:text-slate-600 rounded-lg p-1 flex-shrink-0"
                     >
                         <X size={18} />
                     </button>
                 </div>
 
-                <div className="px-6 py-5 space-y-4 max-h-[60vh] overflow-y-auto custom-scrollbar">
-                    <div className="rounded-xl bg-slate-50 border border-slate-100 p-4 space-y-3">
-                        <div className="flex items-center justify-between text-sm">
+                <div className="px-4 sm:px-6 py-4 sm:py-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
+                    {/* Status Timeline */}
+                    <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                        <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Order Progress</h3>
+                        <StatusTimeline currentStatus={booking.bookingStatus} />
+                    </div>
+
+                    <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 sm:p-4 space-y-2 sm:space-y-3">
+                        <div className="flex items-center justify-between text-xs sm:text-sm">
                             <span className="text-slate-500 flex items-center gap-1.5">
-                                <Building2 size={14} /> Vendor
+                                <User size={14} /> Customer
                             </span>
-                            <span className="font-medium text-slate-800">{order.vendor}</span>
+                            <span className="font-medium text-slate-800 text-right truncate ml-2">{booking.userName}</span>
                         </div>
-                        <div className="flex items-center justify-between text-sm">
+                        <div className="flex items-center justify-between text-xs sm:text-sm">
                             <span className="text-slate-500 flex items-center gap-1.5">
-                                <IndianRupee size={14} /> Quoted amount
+                                <Building2 size={14} /> Facility
+                            </span>
+                            <span className="font-medium text-slate-800 text-right truncate ml-2">{booking.facilityName}</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs sm:text-sm">
+                            <span className="text-slate-500 flex items-center gap-1.5">
+                                <Package size={14} /> Machine
+                            </span>
+                            <span className="font-medium text-slate-800 text-right truncate ml-2">{booking.machineName}</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs sm:text-sm">
+                            <span className="text-slate-500 flex items-center gap-1.5">
+                                <Calendar size={14} /> Date
+                            </span>
+                            <span className="font-medium text-slate-800">{formatDate(booking.bookingDate)}</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs sm:text-sm">
+                            <span className="text-slate-500 flex items-center gap-1.5">
+                                <Clock size={14} /> Time
+                            </span>
+                            <span className="font-medium text-slate-800 text-right">
+                                {formatTime(booking.startTime)} - {formatTime(booking.endTime?.split('T')[1] || booking.endTime)}
+                            </span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs sm:text-sm">
+                            <span className="text-slate-500 flex items-center gap-1.5">
+                                <Clock size={14} /> Duration
+                            </span>
+                            <span className="font-medium text-slate-800">{booking.durationHours} hours</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs sm:text-sm">
+                            <span className="text-slate-500 flex items-center gap-1.5">
+                                <IndianRupee size={14} /> Total Amount
                             </span>
                             <span className="font-semibold text-slate-900">
-                                {currency(order.quotedAmount)}
-                            </span>
-                        </div>
-                        <div className="flex items-center justify-between text-sm">
-                            <span className="text-slate-500 flex items-center gap-1.5">
-                                <Calendar size={14} /> Delivery by
-                            </span>
-                            <span className="font-medium text-slate-800">
-                                {formatDate(order.deliveryDate)}
-                            </span>
-                        </div>
-                        <div className="flex items-center justify-between text-sm">
-                            <span className="text-slate-500 flex items-center gap-1.5">
-                                <Package size={14} /> Quantity
-                            </span>
-                            <span className="font-medium text-slate-800">
-                                {order.qty} {order.unit}
+                                {currency(booking.totalAmount)}
                             </span>
                         </div>
                     </div>
 
                     <div>
-                        <label className="text-sm font-medium text-slate-700 block mb-1.5">
-                            Delivery address
-                        </label>
-                        <textarea
-                            value={address}
-                            onChange={(e) => setAddress(e.target.value)}
-                            rows={2}
-                            placeholder="Enter the address this order should be delivered to"
-                            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 resize-none"
-                        />
+                        <div className="text-xs sm:text-sm font-medium text-slate-700 block mb-1.5">Purpose</div>
+                        <div className="rounded-xl border border-slate-100 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-slate-600 bg-slate-50 break-words">
+                            {booking.purpose || "No purpose specified"}
+                        </div>
                     </div>
 
+                    {/* Current Status Display */}
                     <div>
-                        <label className="text-sm font-medium text-slate-700 block mb-1.5">
-                            Note to vendor <span className="text-slate-400 font-normal">(optional)</span>
-                        </label>
-                        <textarea
-                            value={note}
-                            onChange={(e) => setNote(e.target.value)}
-                            rows={2}
-                            placeholder="Any instructions for packaging, labeling, or handling"
-                            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 resize-none"
-                        />
+                        <div className="text-xs sm:text-sm font-medium text-slate-700 block mb-1.5">Current Status</div>
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
+                            style={{
+                                backgroundColor: currentConfig.bg,
+                                color: currentConfig.text
+                            }}
+                        >
+                            <StatusIcon size={16} />
+                            {currentConfig.label}
+                        </div>
                     </div>
                 </div>
 
-                <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-end gap-3 bg-slate-50">
+                <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-slate-100 flex items-center justify-end bg-slate-50 flex-shrink-0">
                     <button
                         onClick={onClose}
-                        className="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100"
-                    >
-                        Cancel
-                    </button>
-                    <button
-                        disabled={!canSubmit}
-                        onClick={() => onConfirm(order.id)}
-                        className="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed flex items-center gap-1.5"
-                    >
-                        Confirm & place order <ChevronRight size={15} />
-                    </button>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-// ---- Invoice modal ---------------------------------------------------------
-function InvoiceModal({ order, onClose }) {
-    if (!order) return null;
-
-    const unitPrice = order.quotedAmount / order.qty;
-    const taxRate = 0.18;
-    const taxAmount = order.quotedAmount * taxRate;
-    const grandTotal = order.quotedAmount + taxAmount;
-
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div
-                className="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px]"
-                onClick={onClose}
-            />
-            <div className="relative w-full max-w-xl rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden">
-                {/* Header */}
-                <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-slate-100">
-                    <div>
-                        <h2 className="text-lg font-bold text-slate-900">Invoice</h2>
-                        <p className="text-sm text-slate-500 mt-1">
-                            {order.invoiceId} &middot; {order.id}
-                        </p>
-                    </div>
-                    <button
-                        onClick={onClose}
-                        className="text-slate-400 hover:text-slate-600 rounded-lg p-1"
-                    >
-                        <X size={18} />
-                    </button>
-                </div>
-
-                <div className="px-6 py-5 space-y-5 max-h-[65vh] overflow-y-auto custom-scrollbar">
-                    {/* Status + dates */}
-                    <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
-                            <CheckCircle2 size={12} /> Delivered {formatDate(order.deliveredDate)}
-                        </span>
-                        <span className="text-xs text-slate-400">
-                            Order placed &middot; {order.enquiryId}
-                        </span>
-                    </div>
-
-                    {/* Vendor / delivery details */}
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="rounded-xl bg-slate-50 border border-slate-100 p-4">
-                            <div className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase mb-2">
-                                Billed by
-                            </div>
-                            <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-                                <Building2 size={14} /> {order.vendor}
-                            </div>
-                            <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-1">
-                                <MapPin size={12} /> {order.location}
-                            </div>
-                            <div className="flex items-center gap-1 text-xs text-slate-500 mt-1">
-                                <Star size={11} className="fill-amber-400 text-amber-400" />
-                                {order.vendorRating} vendor rating
-                            </div>
-                        </div>
-                        <div className="rounded-xl bg-slate-50 border border-slate-100 p-4">
-                            <div className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase mb-2">
-                                Delivery details
-                            </div>
-                            <div className="flex items-center gap-1.5 text-sm text-slate-700">
-                                <Calendar size={14} /> Delivered {formatDate(order.deliveredDate)}
-                            </div>
-                            <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-1">
-                                <Package size={12} /> {order.qty} {order.unit} received
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Line items */}
-                    <div>
-                        <div className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase mb-2">
-                            Line items
-                        </div>
-                        <div className="rounded-xl border border-slate-100 overflow-hidden">
-                            <table className="w-full text-sm">
-                                <thead>
-                                    <tr className="bg-slate-50 text-left text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-                                        <th className="px-4 py-2.5 font-semibold">Item</th>
-                                        <th className="px-4 py-2.5 font-semibold text-right">Qty</th>
-                                        <th className="px-4 py-2.5 font-semibold text-right">Unit Price</th>
-                                        <th className="px-4 py-2.5 font-semibold text-right">Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td className="px-4 py-3">
-                                            <div className="font-medium text-slate-800">{order.item}</div>
-                                            <div className="text-xs text-slate-400">{order.category}</div>
-                                        </td>
-                                        <td className="px-4 py-3 text-right text-slate-600">
-                                            {order.qty} {order.unit}
-                                        </td>
-                                        <td className="px-4 py-3 text-right text-slate-600">
-                                            {currency(Math.round(unitPrice))}
-                                        </td>
-                                        <td className="px-4 py-3 text-right font-medium text-slate-800">
-                                            {currency(order.quotedAmount)}
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    {/* Totals */}
-                    <div className="space-y-2 border-t border-slate-100 pt-4">
-                        <div className="flex items-center justify-between text-sm">
-                            <span className="text-slate-500">Subtotal</span>
-                            <span className="text-slate-700">{currency(order.quotedAmount)}</span>
-                        </div>
-                        <div className="flex items-center justify-between text-sm">
-                            <span className="text-slate-500">GST (18%)</span>
-                            <span className="text-slate-700">{currency(Math.round(taxAmount))}</span>
-                        </div>
-                        <div className="flex items-center justify-between text-base font-bold pt-2 border-t border-slate-100">
-                            <span className="text-slate-900">Total paid</span>
-                            <span className="text-slate-900">{currency(Math.round(grandTotal))}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-end gap-3 bg-slate-50">
-                    <button
-                        onClick={onClose}
-                        className="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100"
+                        className="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors"
                     >
                         Close
                     </button>
-                    <button className="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 flex items-center gap-1.5">
-                        <FileText size={15} /> Download PDF
-                    </button>
                 </div>
             </div>
         </div>
     );
 }
 
-// ---- Main page -----------------------------------------------------------------
-export default function OrdersPage() {
-    const [orders, setOrders] = useState(initialOrders);
-    const [query, setQuery] = useState("");
-    const [activeOrder, setActiveOrder] = useState(null);
-    const [invoiceOrder, setInvoiceOrder] = useState(null);
-    const [toast, setToast] = useState(null);
-    const [tab, setTab] = useState("active"); // "active" | "delivered"
+// ---- Status Timeline Component -----------------------------------------------
+function StatusTimeline({ currentStatus }) {
+    const statuses = ["CREATED", "ACCEPTED", "IN_PROGRESS", "QUALITY_CHECK", "READY_FOR_DELIVERY", "DELIVERED", "COMPLETED"];
+    const currentIndex = statuses.indexOf(currentStatus);
+    const isCancelled = currentStatus === "CANCELLED";
 
-    const counts = {
-        total: orders.length,
-        pending: orders.filter((o) => o.status === "pending_acceptance").length,
-        accepted: orders.filter((o) =>
-            ["accepted", "in_production", "shipped"].includes(o.status)
-        ).length,
-        delivered: orders.filter((o) => o.status === "delivered").length,
-    };
-
-    const matchesQuery = (o) => {
-        const q = query.toLowerCase();
+    if (isCancelled) {
         return (
-            o.item.toLowerCase().includes(q) ||
-            o.id.toLowerCase().includes(q) ||
-            o.vendor.toLowerCase().includes(q) ||
-            o.category.toLowerCase().includes(q)
+            <div className="flex items-center gap-2 p-3 bg-red-50 rounded-xl border border-red-200">
+                <XCircle size={20} className="text-red-500 flex-shrink-0" />
+                <span className="text-sm font-medium text-red-700">Order has been cancelled</span>
+            </div>
         );
-    };
-
-    // Active tab = quotation accepted, preparing, or on the way (not yet delivered)
-    const activeOrders = orders.filter(
-        (o) =>
-            ["pending_acceptance", "accepted", "in_production", "shipped"].includes(
-                o.status
-            ) && matchesQuery(o)
-    );
-
-    // Delivered tab = orders that have already reached the customer
-    const deliveredOrders = orders.filter(
-        (o) => o.status === "delivered" && matchesQuery(o)
-    );
-
-    const filtered = tab === "active" ? activeOrders : deliveredOrders;
-
-    const handleConfirm = (orderId) => {
-        setOrders((prev) =>
-            prev.map((o) =>
-                o.id === orderId ? { ...o, status: "accepted" } : o
-            )
-        );
-        setActiveOrder(null);
-        setToast("Order placed. The vendor has been notified.");
-        setTimeout(() => setToast(null), 3200);
-    };
+    }
 
     return (
-        <div className="h-screen overflow-y-auto custom-scrollbar bg-slate-50 py-8 px-6 font-sans">
-            <ScrollbarStyles />
-            <div className="max-w-6xl mx-auto space-y-6">
+        <div className="relative">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+                {statuses.map((status, index) => {
+                    const config = getStatusConfig(status);
+                    const isCompleted = index <= currentIndex;
+                    const isCurrent = index === currentIndex;
+                    const StatusIcon = config.icon;
+
+                    return (
+                        <React.Fragment key={status}>
+                            <div className="flex items-center gap-1 sm:gap-2">
+                                <div
+                                    className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-medium transition-all ${
+                                        isCompleted
+                                            ? 'bg-emerald-100 text-emerald-700'
+                                            : 'bg-slate-100 text-slate-400'
+                                    } ${isCurrent ? 'ring-2 ring-emerald-400 shadow-sm' : ''}`}
+                                >
+                                    <StatusIcon
+                                        size={12}
+                                        className={isCompleted ? 'text-emerald-600' : 'text-slate-400'}
+                                    />
+                                    <span className="whitespace-nowrap">{config.label}</span>
+                                    {isCurrent && (
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse ml-0.5" />
+                                    )}
+                                </div>
+                                {index < statuses.length - 1 && (
+                                    <div className={`w-4 sm:w-6 h-0.5 ${index < currentIndex ? 'bg-emerald-400' : 'bg-slate-200'}`} />
+                                )}
+                            </div>
+                        </React.Fragment>
+                    );
+                })}
+            </div>
+        </div>
+    );
+}
+
+// ---- Mobile Order Card --------------------------------------------------------
+function MobileOrderCard({ booking, onViewDetails, onStatusUpdate }) {
+    const cfg = getStatusConfig(booking.bookingStatus);
+    const StatusIcon = cfg.icon;
+
+    return (
+        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div className="flex items-start justify-between mb-3">
                 <div>
-                    <h1 className="text-xl font-bold text-slate-900">Orders</h1>
-                    <p className="text-sm text-slate-500 mt-0.5">
-                        Review accepted quotations and track every order through to delivery.
-                    </p>
+                    <div className="font-semibold text-slate-900">#{booking.bookingId}</div>
+                    <div className="text-xs text-slate-400">{booking.bookingType || "WORK_ORDER"}</div>
                 </div>
-
-                {/* Stat cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <StatCard label="Total Orders" value={counts.total} icon={Package} accent="#6366F1" />
-                    <StatCard
-                        label="Pending Acceptance"
-                        value={counts.pending}
-                        icon={Clock}
-                        accent="#4f46e5"
-                    />
-                    <StatCard
-                        label="Accepted / Active"
-                        value={counts.accepted}
-                        icon={CheckCircle2}
-                        accent="#0EA5E9"
-                    />
-                    <StatCard
-                        label="Delivered"
-                        value={counts.delivered}
-                        icon={Truck}
-                        accent="#22C55E"
-                    />
-                </div>
-
-                {/* Search */}
-                <div className="relative max-w-md">
-                    <Search
-                        size={16}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                    />
-                    <input
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search by order ID, item, vendor..."
-                        className="w-full rounded-full border border-slate-200 bg-white pl-10 pr-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
-                    />
-                </div>
-
-                {/* Tabs */}
-                <div className="inline-flex items-center gap-1 rounded-full bg-slate-100 p-1">
-                    <button
-                        onClick={() => setTab("active")}
-                        className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${tab === "active"
-                            ? "bg-white text-indigo-700 shadow-sm"
-                            : "text-slate-500 hover:text-slate-700"
-                            }`}
+                <div className="flex items-center gap-2">
+                    <span
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium"
+                        style={{ backgroundColor: cfg.bg, color: cfg.text }}
                     >
-                        Active Orders
-                        <span
-                            className={`ml-2 inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full text-[11px] font-bold ${tab === "active"
-                                ? "bg-indigo-100 text-indigo-700"
-                                : "bg-slate-200 text-slate-500"
-                                }`}
-                        >
-                            {counts.pending + counts.accepted}
-                        </span>
-                    </button>
-                    <button
-                        onClick={() => setTab("delivered")}
-                        className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${tab === "delivered"
-                            ? "bg-white text-indigo-700 shadow-sm"
-                            : "text-slate-500 hover:text-slate-700"
-                            }`}
-                    >
-                        Delivered Orders
-                        <span
-                            className={`ml-2 inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full text-[11px] font-bold ${tab === "delivered"
-                                ? "bg-indigo-100 text-indigo-700"
-                                : "bg-slate-200 text-slate-500"
-                                }`}
-                        >
-                            {counts.delivered}
-                        </span>
-                    </button>
+                        <StatusIcon size={10} />
+                        {cfg.label}
+                    </span>
                 </div>
-
-                {/* Orders table */}
-                <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                    <div className="px-6 py-4 border-b border-slate-100">
-                        <h2 className="font-bold text-slate-900 text-[15px]">
-                            {tab === "active" ? "Active Orders" : "Delivered Orders"}
-                        </h2>
-                        <p className="text-xs text-slate-400 mt-0.5">
-                            {tab === "active"
-                                ? "Accept new quotations and track orders being prepared or shipped."
-                                : "A record of every order that has reached your customer."}
-                        </p>
-                    </div>
-
-                    <div className="overflow-auto max-h-[480px] custom-scrollbar">
-                        <table className="w-full text-sm">
-                            {tab === "active" ? (
-                                <>
-                                    <thead className="sticky top-0 z-10 bg-white">
-                                        <tr className="text-left text-[11px] font-semibold tracking-wider text-slate-400 uppercase border-b border-slate-100">
-                                            <th className="px-6 py-3 font-semibold">Order</th>
-                                            <th className="px-4 py-3 font-semibold">Vendor</th>
-                                            <th className="px-4 py-3 font-semibold">Quoted Amount</th>
-                                            <th className="px-4 py-3 font-semibold">Delivery Target</th>
-                                            <th className="px-4 py-3 font-semibold">Status</th>
-                                            <th className="px-6 py-3 font-semibold text-right">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {filtered.map((o) => {
-                                            const cfg = STATUS_CONFIG[o.status];
-                                            return (
-                                                <tr
-                                                    key={o.id}
-                                                    className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors"
-                                                >
-                                                    <td className="px-6 py-4">
-                                                        <div className="font-semibold text-slate-900">{o.item}</div>
-                                                        <div className="text-xs text-slate-400 mt-0.5">
-                                                            {o.id} &middot; {o.category}
-                                                        </div>
-                                                    </td>
-                                                    <td className="px-4 py-4">
-                                                        <div className="font-medium text-slate-700">{o.vendor}</div>
-                                                        <div className="flex items-center gap-1 text-xs text-slate-400 mt-0.5">
-                                                            <Star size={11} className="fill-amber-400 text-amber-400" />
-                                                            {o.vendorRating}
-                                                            <span className="mx-1">&middot;</span>
-                                                            <MapPin size={11} /> {o.location}
-                                                        </div>
-                                                    </td>
-                                                    <td className="px-4 py-4">
-                                                        <div className="font-semibold text-slate-900">
-                                                            {currency(o.quotedAmount)}
-                                                        </div>
-                                                        <div className="text-xs text-slate-400 mt-0.5">
-                                                            {o.qty} {o.unit}
-                                                        </div>
-                                                    </td>
-                                                    <td className="px-4 py-4 text-slate-600">
-                                                        {formatDate(o.deliveryDate)}
-                                                    </td>
-                                                    <td className="px-4 py-4">
-                                                        <span
-                                                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
-                                                            style={{ backgroundColor: cfg.bg, color: cfg.text }}
-                                                        >
-                                                            <span
-                                                                className="w-1.5 h-1.5 rounded-full"
-                                                                style={{ backgroundColor: cfg.dot }}
-                                                            />
-                                                            {cfg.label}
-                                                        </span>
-                                                    </td>
-                                                    <td className="px-6 py-4 text-right">
-                                                        {o.status === "pending_acceptance" ? (
-                                                            <button
-                                                                onClick={() => setActiveOrder(o)}
-                                                                className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl"
-                                                            >
-                                                                Accept & Place Order <ChevronRight size={14} />
-                                                            </button>
-                                                        ) : (
-                                                            <button className="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 text-sm font-medium px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50">
-                                                                <FileText size={14} /> View Details
-                                                            </button>
-                                                        )}
-                                                    </td>
-                                                </tr>
-                                            );
-                                        })}
-                                        {filtered.length === 0 && (
-                                            <tr>
-                                                <td colSpan={6} className="px-6 py-10 text-center text-slate-400 text-sm">
-                                                    No active orders match your search.
-                                                </td>
-                                            </tr>
-                                        )}
-                                    </tbody>
-                                </>
-                            ) : (
-                                <>
-                                    <thead className="sticky top-0 z-10 bg-white">
-                                        <tr className="text-left text-[11px] font-semibold tracking-wider text-slate-400 uppercase border-b border-slate-100">
-                                            <th className="px-6 py-3 font-semibold">Order</th>
-                                            <th className="px-4 py-3 font-semibold">Vendor</th>
-                                            <th className="px-4 py-3 font-semibold">Amount Paid</th>
-                                            <th className="px-4 py-3 font-semibold">Delivered On</th>
-                                            <th className="px-4 py-3 font-semibold">Invoice</th>
-                                            <th className="px-6 py-3 font-semibold text-right">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {filtered.map((o) => (
-                                            <tr
-                                                key={o.id}
-                                                className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors"
-                                            >
-                                                <td className="px-6 py-4">
-                                                    <div className="font-semibold text-slate-900">{o.item}</div>
-                                                    <div className="text-xs text-slate-400 mt-0.5">
-                                                        {o.id} &middot; {o.category}
-                                                    </div>
-                                                </td>
-                                                <td className="px-4 py-4">
-                                                    <div className="font-medium text-slate-700">{o.vendor}</div>
-                                                    <div className="flex items-center gap-1 text-xs text-slate-400 mt-0.5">
-                                                        <Star size={11} className="fill-amber-400 text-amber-400" />
-                                                        {o.vendorRating}
-                                                        <span className="mx-1">&middot;</span>
-                                                        <MapPin size={11} /> {o.location}
-                                                    </div>
-                                                </td>
-                                                <td className="px-4 py-4">
-                                                    <div className="font-semibold text-slate-900">
-                                                        {currency(o.quotedAmount)}
-                                                    </div>
-                                                    <div className="text-xs text-slate-400 mt-0.5">
-                                                        {o.qty} {o.unit}
-                                                    </div>
-                                                </td>
-                                                <td className="px-4 py-4">
-                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
-                                                        <CheckCircle2 size={12} />
-                                                        {formatDate(o.deliveredDate)}
-                                                    </span>
-                                                </td>
-                                                <td className="px-4 py-4 text-slate-600">{o.invoiceId}</td>
-                                                <td className="px-6 py-4 text-right">
-                                                    <div className="inline-flex items-center gap-2">
-                                                        <button
-                                                            onClick={() => setInvoiceOrder(o)}
-                                                            className="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 text-sm font-medium px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50"
-                                                        >
-                                                            <FileText size={14} /> Invoice
-                                                        </button>
-                                                        <button className="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 text-sm font-medium px-3 py-2 rounded-xl border border-indigo-100 hover:bg-indigo-50">
-                                                            <Star size={14} /> Rate Vendor
-                                                        </button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                        {filtered.length === 0 && (
-                                            <tr>
-                                                <td colSpan={6} className="px-6 py-10 text-center text-slate-400 text-sm">
-                                                    No delivered orders match your search.
-                                                </td>
-                                            </tr>
-                                        )}
-                                    </tbody>
-                                </>
-                            )}
-                        </table>
-                    </div>
+            </div>
+            
+            <div className="space-y-2 text-sm">
+                <div className="flex items-start gap-2">
+                    <User size={14} className="text-slate-400 mt-0.5 flex-shrink-0" />
+                    <span className="text-slate-700">{booking.userName}</span>
+                </div>
+                <div className="flex items-start gap-2">
+                    <Package size={14} className="text-slate-400 mt-0.5 flex-shrink-0" />
+                    <span className="text-slate-700">{booking.machineName}</span>
+                </div>
+                <div className="flex items-start gap-2">
+                    <Building2 size={14} className="text-slate-400 mt-0.5 flex-shrink-0" />
+                    <span className="text-slate-700 text-xs">{booking.facilityName}</span>
+                </div>
+                <div className="flex items-start gap-2">
+                    <IndianRupee size={14} className="text-slate-400 mt-0.5 flex-shrink-0" />
+                    <span className="font-semibold text-slate-900">{currency(booking.totalAmount)}</span>
+                </div>
+                <div className="flex items-start gap-2">
+                    <Calendar size={14} className="text-slate-400 mt-0.5 flex-shrink-0" />
+                    <span className="text-slate-700">{formatDate(booking.bookingDate)}</span>
                 </div>
             </div>
 
-            {activeOrder && (
-                <AcceptOrderModal
-                    order={activeOrder}
-                    onClose={() => setActiveOrder(null)}
-                    onConfirm={handleConfirm}
+            <div className="flex items-center gap-2 mt-3">
+                {/* Status Dropdown */}
+                <div className="flex-1">
+                    <StatusDropdown 
+                        currentStatus={booking.bookingStatus}
+                        bookingId={booking.bookingId}
+                        onStatusUpdate={onStatusUpdate}
+                    />
+                </div>
+                
+                <button
+                    onClick={() => onViewDetails(booking)}
+                    className="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-colors"
+                >
+                    <Eye size={14} /> View
+                </button>
+            </div>
+        </div>
+    );
+}
+
+// ---- Main page ----------------------------------------------------------------
+export default function OrdersPage() {
+    const [bookings, setBookings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [query, setQuery] = useState("");
+    const [selectedBooking, setSelectedBooking] = useState(null);
+    const [toast, setToast] = useState(null);
+    const [activeFilter, setActiveFilter] = useState("all");
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth < 640);
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    useEffect(() => {
+        // Try to load from cache first
+        const cached = bookingService.getCachedBookings();
+        if (cached && cached.length > 0) {
+            setBookings(cached);
+            setLoading(false);
+        }
+        fetchBookings();
+    }, []);
+
+    const fetchBookings = async () => {
+        setLoading(true);
+        setError(null);
+        try {
+            const data = await bookingService.getVendorBookings();
+            setBookings(data || []);
+            if (data && data.length === 0) {
+                setToast("No bookings found");
+                setTimeout(() => setToast(null), 3000);
+            }
+        } catch (err) {
+            console.error("Error fetching bookings:", err);
+            // If API fails, try to use cached data
+            const cached = bookingService.getCachedBookings();
+            if (cached && cached.length > 0) {
+                setBookings(cached);
+                setError("Using cached data. Please refresh to get latest updates.");
+            } else {
+                setError("Failed to load bookings. Please try again.");
+                setToast("Failed to load bookings");
+                setTimeout(() => setToast(null), 3000);
+            }
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleStatusUpdate = (bookingId, newStatus) => {
+        setBookings(prev =>
+            prev.map(b =>
+                b.bookingId === bookingId
+                    ? { ...b, bookingStatus: newStatus }
+                    : b
+            )
+        );
+        setToast(`Order #${bookingId} status updated to ${getStatusConfig(newStatus).label}`);
+        setTimeout(() => setToast(null), 3000);
+    };
+
+    const matchesQuery = (b) => {
+        const q = query.toLowerCase();
+        return (
+            b.machineName?.toLowerCase().includes(q) ||
+            b.facilityName?.toLowerCase().includes(q) ||
+            b.userName?.toLowerCase().includes(q) ||
+            b.bookingId?.toString().includes(q)
+        );
+    };
+
+    const getFilteredBookings = () => {
+        let filtered = bookings.filter(matchesQuery);
+        if (activeFilter !== "all") {
+            filtered = filtered.filter(b => b.bookingStatus === activeFilter.toUpperCase());
+        }
+        return filtered;
+    };
+
+    const filteredBookings = getFilteredBookings();
+
+    const counts = {
+        total: bookings.length,
+        created: bookings.filter((b) => b.bookingStatus === "CREATED").length,
+        accepted: bookings.filter((b) => b.bookingStatus === "ACCEPTED").length,
+        in_progress: bookings.filter((b) => b.bookingStatus === "IN_PROGRESS").length,
+        quality_check: bookings.filter((b) => b.bookingStatus === "QUALITY_CHECK").length,
+        ready_for_delivery: bookings.filter((b) => b.bookingStatus === "READY_FOR_DELIVERY").length,
+        delivered: bookings.filter((b) => b.bookingStatus === "DELIVERED").length,
+        completed: bookings.filter((b) => b.bookingStatus === "COMPLETED").length,
+        cancelled: bookings.filter((b) => b.bookingStatus === "CANCELLED").length,
+    };
+
+    if (loading) {
+        return (
+            <div className="flex items-center justify-center h-screen">
+                <div className="text-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+                    <p className="mt-4 text-slate-600">Loading orders...</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (error && !bookings.length) {
+        return (
+            <div className="flex items-center justify-center h-screen px-4">
+                <div className="text-center">
+                    <p className="text-red-600 mb-4">{error}</p>
+                    <button
+                        onClick={fetchBookings}
+                        className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700"
+                    >
+                        Retry
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="min-h-screen bg-slate-50 py-4 sm:py-8 px-3 sm:px-6 font-sans overflow-y-auto custom-scrollbar">
+            <ScrollbarStyles />
+            <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6">
+                {/* Header */}
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+                    <div>
+                        <h1 className="text-lg sm:text-xl font-bold text-slate-900">Work Orders</h1>
+                        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                            Manage all work orders from customers
+                        </p>
+                    </div>
+                    <button
+                        onClick={fetchBookings}
+                        className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-medium transition-colors hover:shadow-lg w-full sm:w-auto justify-center"
+                    >
+                        <RefreshCw size={14} /> Refresh
+                    </button>
+                </div>
+
+                {/* Stat cards */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-4">
+    
+    <StatCard
+        label="Created"
+        value={counts.created}
+        icon={Clock}
+        accent="#F59E0B"
+        onClick={() => setActiveFilter("created")}
+        active={activeFilter === "created"}
+    />
+    <StatCard
+        label="Accepted"
+        value={counts.accepted}
+        icon={CheckCircle2}
+        accent="#6366F1"
+        onClick={() => setActiveFilter("accepted")}
+        active={activeFilter === "accepted"}
+    />
+    <StatCard
+        label="In Progress"
+        value={counts.in_progress + counts.quality_check}
+        icon={Truck}
+        accent="#0EA5E9"
+        onClick={() => setActiveFilter("in_progress")}
+        active={activeFilter === "in_progress" || activeFilter === "quality_check"}
+    />
+    <StatCard
+        label="Completed"
+        value={counts.completed + counts.delivered}
+        icon={CheckCircle2}
+        accent="#22C55E"
+        onClick={() => setActiveFilter("completed")}
+        active={activeFilter === "completed" || activeFilter === "delivered"}
+    />
+    <StatCard
+        label="Cancelled"
+        value={counts.cancelled}
+        icon={XCircle}
+        accent="#EF4444"
+        onClick={() => setActiveFilter("cancelled")}
+        active={activeFilter === "cancelled"}
+    />
+</div>
+
+                {/* Search and Filters */}
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-between">
+                    <div className="relative flex-1 max-w-full sm:max-w-md">
+                        <Search
+                            size={16}
+                            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                        />
+                        <input
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            placeholder="Search by machine, facility, user..."
+                            className="w-full rounded-full border border-slate-200 bg-white pl-9 sm:pl-10 pr-4 py-2 text-xs sm:text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                        />
+                    </div>
+
+                    {/* Mobile Filter Dropdown */}
+                    <div className="sm:hidden flex gap-2">
+                        <select
+                            value={activeFilter}
+                            onChange={(e) => setActiveFilter(e.target.value)}
+                            className="flex-1 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                        >
+                            <option value="all">All ({counts.total})</option>
+                            <option value="created">Created ({counts.created})</option>
+                            <option value="accepted">Accepted ({counts.accepted})</option>
+                            <option value="in_progress">In Progress ({counts.in_progress + counts.quality_check})</option>
+                            <option value="completed">Completed ({counts.completed + counts.delivered})</option>
+                            <option value="cancelled">Cancelled ({counts.cancelled})</option>
+                        </select>
+                    </div>
+
+                    {/* Desktop Filter Tabs */}
+                    <div className="hidden sm:inline-flex items-center gap-1 rounded-full bg-slate-100 p-1 flex-wrap">
+                        <button
+                            onClick={() => setActiveFilter("all")}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${activeFilter === "all"
+                                    ? "bg-white text-indigo-700 shadow-sm"
+                                    : "text-slate-500 hover:text-slate-700"
+                                }`}
+                        >
+                            All ({counts.total})
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter("created")}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${activeFilter === "created"
+                                    ? "bg-white text-indigo-700 shadow-sm"
+                                    : "text-slate-500 hover:text-slate-700"
+                                }`}
+                        >
+                            Created ({counts.created})
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter("accepted")}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${activeFilter === "accepted"
+                                    ? "bg-white text-indigo-700 shadow-sm"
+                                    : "text-slate-500 hover:text-slate-700"
+                                }`}
+                        >
+                            Accepted ({counts.accepted})
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter("in_progress")}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${activeFilter === "in_progress" || activeFilter === "quality_check"
+                                    ? "bg-white text-indigo-700 shadow-sm"
+                                    : "text-slate-500 hover:text-slate-700"
+                                }`}
+                        >
+                            In Progress ({counts.in_progress + counts.quality_check})
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter("completed")}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${activeFilter === "completed" || activeFilter === "delivered"
+                                    ? "bg-white text-indigo-700 shadow-sm"
+                                    : "text-slate-500 hover:text-slate-700"
+                                }`}
+                        >
+                            Completed ({counts.completed + counts.delivered})
+                        </button>
+                    </div>
+                </div>
+
+                {/* Bookings table / cards */}
+                <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+                    <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-100">
+                        <h2 className="font-bold text-slate-900 text-sm sm:text-[15px]">
+                            {activeFilter === "all" ? "All Work Orders" : `${activeFilter.replace('_', ' ').toUpperCase()} Orders`}
+                        </h2>
+                        <p className="text-xs text-slate-400 mt-0.5">
+                            {activeFilter === "all"
+                                ? "View all work orders and their status"
+                                : `View all ${activeFilter.replace('_', ' ')} orders`}
+                        </p>
+                    </div>
+
+                    {/* Mobile View - Cards */}
+                    {isMobile ? (
+                        <div className="p-3 space-y-3">
+                            {filteredBookings.map((b) => (
+                                <MobileOrderCard
+                                    key={b.bookingId}
+                                    booking={b}
+                                    onViewDetails={setSelectedBooking}
+                                    onStatusUpdate={handleStatusUpdate}
+                                />
+                            ))}
+                            {filteredBookings.length === 0 && (
+                                <div className="text-center text-slate-400 text-sm py-8">
+                                    {query ? "No orders match your search." : "No orders found."}
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        /* Desktop View - Table */
+                        <div className="overflow-auto max-h-[480px] custom-scrollbar">
+                            <table className="w-full text-sm">
+                                <thead className="sticky top-0 z-10 bg-white">
+                                    <tr className="text-left text-[11px] font-semibold tracking-wider text-slate-400 uppercase border-b border-slate-100">
+                                        <th className="px-6 py-3 font-semibold">Order</th>
+                                        <th className="px-4 py-3 font-semibold">Customer</th>
+                                        <th className="px-4 py-3 font-semibold">Machine / Facility</th>
+                                        <th className="px-4 py-3 font-semibold">Date & Time</th>
+                                        <th className="px-4 py-3 font-semibold text-right">Amount</th>
+                                        <th className="px-4 py-3 font-semibold">Status</th>
+                                        <th className="px-6 py-3 font-semibold text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {filteredBookings.map((b) => {
+                                        const cfg = getStatusConfig(b.bookingStatus);
+                                        const StatusIcon = cfg.icon;
+                                        return (
+                                            <tr
+                                                key={b.bookingId}
+                                                className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors"
+                                            >
+                                                <td className="px-6 py-4">
+                                                    <div className="font-semibold text-slate-900">
+                                                        #{b.bookingId}
+                                                    </div>
+                                                    <div className="text-xs text-slate-400 mt-0.5">
+                                                        {b.bookingType || "WORK_ORDER"}
+                                                    </div>
+                                                </td>
+                                                <td className="px-4 py-4">
+                                                    <div className="font-medium text-slate-700">{b.userName}</div>
+                                                    <div className="text-xs text-slate-400 mt-0.5">
+                                                        User #{b.userId}
+                                                    </div>
+                                                </td>
+                                                <td className="px-4 py-4">
+                                                    <div className="font-medium text-slate-700">{b.machineName}</div>
+                                                    <div className="text-xs text-slate-400 mt-0.5 flex items-center gap-1">
+                                                        <Building2 size={11} />
+                                                        {b.facilityName}
+                                                    </div>
+                                                </td>
+                                                <td className="px-4 py-4">
+                                                    <div className="text-slate-700">{formatDate(b.bookingDate)}</div>
+                                                    <div className="text-xs text-slate-400 mt-0.5">
+                                                        {formatTime(b.startTime)} - {formatTime(b.endTime?.split('T')[1] || b.endTime)}
+                                                    </div>
+                                                </td>
+                                                <td className="px-4 py-4 text-right">
+                                                    <div className="font-semibold text-slate-900">
+                                                        {currency(b.totalAmount)}
+                                                    </div>
+                                                    <div className="text-xs text-slate-400 mt-0.5">
+                                                        {b.durationHours} hrs @ {currency(b.hourlyRate)}/hr
+                                                    </div>
+                                                </td>
+                                                <td className="px-4 py-4">
+                                                    <StatusDropdown 
+                                                        currentStatus={b.bookingStatus}
+                                                        bookingId={b.bookingId}
+                                                        onStatusUpdate={handleStatusUpdate}
+                                                    />
+                                                </td>
+                                                <td className="px-6 py-4 text-right">
+                                                    <button
+                                                        onClick={() => setSelectedBooking(b)}
+                                                        className="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 text-sm font-medium px-3 py-2 rounded-xl border border-indigo-100 hover:bg-indigo-50 transition-colors"
+                                                    >
+                                                        <Eye size={14} /> View Details
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                    {filteredBookings.length === 0 && (
+                                        <tr>
+                                            <td colSpan={7} className="px-6 py-10 text-center text-slate-400 text-sm">
+                                                {query ? "No orders match your search." : "No orders found."}
+                                            </td>
+                                        </tr>
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {selectedBooking && (
+                <BookingDetailsModal
+                    booking={selectedBooking}
+                    onClose={() => setSelectedBooking(null)}
                 />
             )}
 
-            {invoiceOrder && (
-                <InvoiceModal order={invoiceOrder} onClose={() => setInvoiceOrder(null)} />
-            )}
-
             {toast && (
-                <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-lg flex items-center gap-2 z-50">
-                    <CheckCircle2 size={16} className="text-emerald-400" />
-                    {toast}
+                <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-lg flex items-center gap-2 z-50 max-w-[90%]">
+                    <CheckCircle2 size={14} className="text-emerald-400 flex-shrink-0" />
+                    <span className="truncate">{toast}</span>
                 </div>
             )}
         </div>

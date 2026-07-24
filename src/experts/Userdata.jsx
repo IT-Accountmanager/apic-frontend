@@ -11,6 +11,7 @@ import {
     MapPin,
     Calendar,
 } from "lucide-react";
+import { getUsers } from "../service/userService";
 const USERS = [
     {
         id: "USR-2101",
@@ -110,43 +111,43 @@ export default function Userdata() {
     const [loading, setLoading] = useState(true);
 
 
-    // useEffect(() => {
-    //     fetchUsers();
-    // }, []);
+    useEffect(() => {
+        fetchUsers();
+    }, []);
 
-    // const fetchUsers = async () => {
-    //     try {
-    //         setLoading(true);
+    const fetchUsers = async () => {
+        try {
+            setLoading(true);
 
-    //         const response = await getUsers();
+            const response = await getUsers();
 
-    //         if (response.success) {
-    //             const formattedUsers = response.data.map((user) => ({
-    //                 id: user.id,
-    //                 name: user.name,
-    //                 email: user.email,
-    //                 phone: user.mobileNumber,
-    //                 role: user.role.replace("ROLE_", ""),
-    //                 centre: "-",
-    //                 registeredOn: new Date(user.createdAt).toLocaleDateString(
-    //                     "en-GB",
-    //                     {
-    //                         day: "2-digit",
-    //                         month: "short",
-    //                         year: "numeric",
-    //                     }
-    //                 ),
-    //                 status: user.enabled ? "Active" : "Suspended",
-    //             }));
+            if (response.success) {
+                const formattedUsers = response.data.map((user) => ({
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    phone: user.mobileNumber,
+                    role: user.role.replace("ROLE_", ""),
+                    centre: "-",
+                    registeredOn: new Date(user.createdAt).toLocaleDateString(
+                        "en-GB",
+                        {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                        }
+                    ),
+                    status: user.enabled ? "Active" : "Suspended",
+                }));
 
-    //             setUsers(formattedUsers);
-    //         }
-    //     } catch (error) {
-    //         console.error(error);
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // };
+                setUsers(formattedUsers);
+            }
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
 
     const roles = useMemo(

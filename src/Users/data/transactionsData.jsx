@@ -54,17 +54,17 @@ const transactions = [
     status: "Completed",
     statusColor: "bg-green-100 text-green-700",
   },
-  {
-    id: "TXN-87622",
-    type: "Debit",
-    title: "Payment for IoT Smart Water Sensor",
-    reference: "QT-2411-0129",
-    date: "Nov 20, 2026",
-    method: "Net Banking",
-    amount: 21400,
-    status: "Pending",
-    statusColor: "bg-orange-100 text-orange-700",
-  },
+  // {
+  //   id: "TXN-87622",
+  //   type: "Debit",
+  //   title: "Payment for IoT Smart Water Sensor",
+  //   reference: "QT-2411-0129",
+  //   date: "Nov 20, 2026",
+  //   method: "Net Banking",
+  //   amount: 21400,
+  //   status: "Pending",
+  //   statusColor: "bg-orange-100 text-orange-700",
+  // },
 ];
 
 export default transactions;

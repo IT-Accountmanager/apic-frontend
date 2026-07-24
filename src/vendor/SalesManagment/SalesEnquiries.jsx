@@ -101,24 +101,8 @@ const SalesEnquiries = () => {
           ))}
         </div>
 
-        {/* Pipeline Flow Section */}
-        <div className="vks-pipeline-area">
-          <h2 className="vks-section-heading">Pipeline Flow</h2>
-          <div className="vks-pipeline-track">
-            {pipelineStages.map((stage, idx) => (
-              <React.Fragment key={idx}>
-                <div className="vks-pipeline-node">
-                  <div className="vks-pipeline-name">{stage}</div>
-                  <div className="vks-pipeline-counter">{pipelineCounts[idx]}</div>
-                  <div className="vks-pipeline-amount">{pipelineValues[idx]}</div>
-                </div>
-                {idx < pipelineStages.length - 1 && (
-                  <div className="vks-pipeline-connector">→</div>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
+      
+        
 
         {/* Two Column Layout: Enquiry Status + Project Status */}
         <div className="vks-two-column-layout">

@@ -971,7 +971,7 @@ const allInnovatorTypes = [
 
 // ✅ Types shown for each role
 const roleBasedTypes = {
-  Innovator: ["STARTUP", "MSME", "STUDENT_FACULTY", "RESEARCHER"], 
+  Innovator: ["STARTUP", "MSME", "STUDENT_FACULTY", "RESEARCHER"],
   vendor: ["STARTUP", "MSME", "RESEARCHER", "INDUSTRY"],
   expert: ["STARTUP", "MSME", "RESEARCHER", "INDUSTRY"],
 };
@@ -993,6 +993,7 @@ export default function Register() {
   const [success, setSuccess] = useState("");
 
   // Form fields
+  // Register.jsx - Add new state fields for expert
   const [formData, setFormData] = useState({
     name: "",
     organization: "",
@@ -1005,7 +1006,16 @@ export default function Register() {
     aadharNumber: "",
     panNumber: "",
     password: "",
+    // ✅ Expert specific fields
+    specialization: "",
+    qualification: "",
+    about: "",
+    experienceYears: "",
+    available: true,
   });
+
+  // ✅ Check if expert fields should be shown
+  const showExpertFields = selectedRole === "expert";
 
   // ✅ Get the types to show based on selected role
   const getVisibleTypes = () => {
@@ -1035,7 +1045,6 @@ export default function Register() {
       let requestBody = {};
 
       if (selectedRole === "Innovator") {
-        // User/Innovator registration with all fields
         requestBody = {
           name: formData.name,
           email: formData.email,
@@ -1047,10 +1056,9 @@ export default function Register() {
           gstin: formData.gstin,
           dpiitNumber: formData.dpiit,
           industry: formData.industry,
-          userType: selectedType, // STARTUP, MSME, RESEARCHER, INDUSTRY, INNOVATOR, STUDENT_FACULTY
+          userType: selectedType,
         };
       } else if (selectedRole === "vendor") {
-        // Vendor registration
         requestBody = {
           name: formData.name,
           email: formData.email,
@@ -1059,21 +1067,37 @@ export default function Register() {
           businessName: formData.organization,
         };
       } else if (selectedRole === "expert") {
-        // Expert registration - using same structure as user for now
         requestBody = {
-          name: formData.name,
-          email: formData.email,
-          mobileNumber: formData.mobile,
-          password: formData.password,
-          location: formData.location,
-          industry: formData.industry,
+          fullName: formData.name,
           userType: selectedType,
+          organization: formData.organization,
+          email: formData.email,
+          mobile: formData.mobile,
+          location: formData.location,
+          gstin: formData.gstin || "",
+          dpiitNumber: formData.dpiit || "",
+          password: formData.password,
+          specialization: formData.specialization,
+          qualification: formData.qualification,
+          about: formData.about,
+          experienceYears: parseInt(formData.experienceYears) || 0,
+          available: true,
         };
       }
 
       const response = await authService.register(requestBody, selectedRole);
+      console.log("Registration response:", response);
 
-      if (response.success) {
+      // ✅ Fix: Check for expertId (with 't')
+      const isSuccess =
+        response.success === true ||
+        response.expertId ||
+        response.id ||
+        response.userId ||
+        response.data?.id ||
+        response.data?.expertId;
+
+      if (isSuccess) {
         setSuccess("Registration successful! Redirecting to login...");
         setTimeout(() => {
           navigate("/login");
@@ -1082,6 +1106,7 @@ export default function Register() {
         setError(response.message || "Registration failed. Please try again.");
       }
     } catch (err) {
+      console.error("Registration error:", err);
       setError(err.message || "Registration failed. Please check your details and try again.");
     } finally {
       setLoading(false);
@@ -1310,6 +1335,51 @@ export default function Register() {
               </>
             )}
           </div>
+          {/* Expert Specific Fields */}
+          {showExpertFields && (
+            <div className="border-t border-gray-200 pt-6 mt-6">
+              <p className="text-sm font-semibold text-gray-700 mb-4">Expert Details</p>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <Field
+                  label="Specialization"
+                  name="specialization"
+                  value={formData.specialization}
+                  onChange={handleInputChange}
+                  placeholder="e.g., Additive Manufacturing, Robotics"
+                  required={selectedRole === "expert"}
+                />
+                <Field
+                  label="Qualification"
+                  name="qualification"
+                  value={formData.qualification}
+                  onChange={handleInputChange}
+                  placeholder="e.g., Ph.D., M.Tech, B.E."
+                  required={selectedRole === "expert"}
+                />
+                <Field
+                  label="Experience (Years)"
+                  name="experienceYears"
+                  type="number"
+                  value={formData.experienceYears}
+                  onChange={handleInputChange}
+                  placeholder="e.g., 10"
+                  required={selectedRole === "expert"}
+                />
+                <div className="sm:col-span-2">
+                  <Field
+                    label="About / Bio"
+                    name="about"
+                    value={formData.about}
+                    onChange={handleInputChange}
+                    placeholder="Tell us about your expertise and experience..."
+                    textarea={true}
+                    required={selectedRole === "expert"}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
 
           {/* Password field with eye icon */}
           <div className="mb-6">
@@ -1364,16 +1434,25 @@ export default function Register() {
   );
 }
 
-function Field({ label, optional, ...props }) {
+function Field({ label, optional, type = "text", textarea = false, ...props }) {
   return (
     <label className="block">
       <span className="block text-sm font-medium text-gray-700 mb-1.5">
         {label} {optional && <span className="text-gray-400 font-normal">(optional)</span>}
       </span>
-      <input
-        {...props}
-        className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-      />
+      {textarea ? (
+        <textarea
+          {...props}
+          rows={3}
+          className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
+        />
+      ) : (
+        <input
+          type={type}
+          {...props}
+          className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+        />
+      )}
     </label>
   );
 }

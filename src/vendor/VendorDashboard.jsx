@@ -17,6 +17,10 @@ import Enquiries from "./Enquiries";
 import Orderspage from "./Orderspage";
 import Repportsanylisis from './Repportsanylisis';
 import FacilitiesManagement from './FacilitiesManagement';
+import Profilemangement from './Profilemangement';
+import Teammanagement from './Teammanagement';
+import Registration  from './Registration';
+import Payments from './Payments';
 // import Salesdata from "./Salesdata";
 // import Quotations from "./Quotations";
 // import Orders from "./Orders";
@@ -53,7 +57,7 @@ export default function VendorDashboard() {
                     <Route path="projects" element={<Projects />} />
                     <Route path="quotations" element={<Centres />} />
                     <Route path="billing" element={<Centres />} />
-                    <Route path="payments" element={<Centres />} />
+                    {/* <Route path="payments" element={<Centres />} /> */}
                     <Route path="operators" element={<Centres />} />
                     <Route path="experts" element={<Centres />} />
                     <Route path="inventory" element={<Centres />} />
@@ -69,6 +73,10 @@ export default function VendorDashboard() {
                     <Route path="orderspage" element={<Orderspage />} />
                     <Route path="/Repportsanylisis"element={<Repportsanylisis/>}/>
                     <Route path="/FacilitiesManagement"element={<FacilitiesManagement/>}/>
+                    <Route path="/Profilemangement"element={<Profilemangement/>}/>
+                    <Route path="/Teammanagement"element={<Teammanagement/>}/>
+                    <Route path="Registration"element={<Registration />}/>
+                    <Route path="/Payments" element={<Payments/>}/>
 
                     {/* <Route path="salesdata" element={<Salesdata />} /> */}
                 </Routes>

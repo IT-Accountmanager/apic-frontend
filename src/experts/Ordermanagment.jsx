@@ -1,127 +1,169 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
     Search,
     Star,
-    CalendarCheck,
     Clock,
-    MapPin,
+    Mail,
+    Phone,
     IndianRupee,
     CalendarClock,
     History,
     XCircle,
     CheckCircle2,
-    RotateCcw,
     Ban,
+    Loader2,
+    AlertCircle,
+    CalendarDays,
 } from "lucide-react";
+import { getExpertBookings } from "../service/courseService.jsx";
 
-// ---------------------------------------------------------------------------
-// Sample data — replace with your API / DB data. Shape stays the same.
-// An "upcoming" booking lives in UPCOMING_BOOKINGS; anything finished
-// (completed or cancelled) lives in ORDER_HISTORY.
-// ---------------------------------------------------------------------------
-const UPCOMING_BOOKINGS = [
-    {
-        id: "b1",
-        mentorName: "Dr. Ananya Reddy",
-        initials: "DA",
-        course: "Additive Manufacturing",
-        institution: "IIT Tirupati",
-        date: "2026-07-28",
-        time: "6:00 PM - 7:00 PM",
-        price: 1500,
-        status: "upcoming",
-        location: "Online",
-    },
-    {
-        id: "b2",
-        mentorName: "Prof. Karthik Iyer",
-        initials: "PK",
-        course: "Robotics & Mechatronics",
-        institution: "IIIT Sri City",
-        date: "2026-07-30",
-        time: "5:30 PM - 6:15 PM",
-        price: 1800,
-        status: "upcoming",
-        location: "Online",
-    },
-    {
-        id: "b3",
-        mentorName: "Rahul Varma",
-        initials: "RV",
-        course: "EV Powertrain",
-        institution: "Ashok Leyland R&D",
-        date: "2026-08-02",
-        time: "4:00 PM - 5:00 PM",
-        price: 2200,
-        status: "confirmed",
-        location: "Chennai R&D Center",
-    },
-];
+// Change this if expertId should come from auth/context instead of being fixed.
+const EXPERT_ID = 2;
 
-const ORDER_HISTORY = [
-    {
-        id: "h1",
-        mentorName: "Meera Sundaram",
-        initials: "MS",
-        course: "PCB & Embedded Design",
-        institution: "APIC Visakhapatnam",
-        date: "2026-06-14",
-        time: "10:00 AM - 10:45 AM",
-        price: 1200,
-        status: "completed",
-        myRating: 5,
-    },
-    {
-        id: "h2",
-        mentorName: "Dr. Ananya Reddy",
-        initials: "DA",
-        course: "Additive Manufacturing",
-        institution: "IIT Tirupati",
-        date: "2026-05-20",
-        time: "6:00 PM - 7:00 PM",
-        price: 1500,
-        status: "completed",
-        myRating: 4,
-    },
-    {
-        id: "h3",
-        mentorName: "Prof. Karthik Iyer",
-        initials: "PK",
-        course: "Robotics & Mechatronics",
-        institution: "IIIT Sri City",
-        date: "2026-05-02",
-        time: "5:30 PM - 6:15 PM",
-        price: 1800,
-        status: "cancelled",
-        myRating: null,
-    },
-];
+// Statuses that belong in the "Order History" tab; everything else (CONFIRMED,
+// PENDING, etc.) is treated as an upcoming booking.
+const HISTORY_STATUSES = new Set(["COMPLETED", "CANCELLED", "REJECTED"]);
 
 const STATUS_STYLES = {
-    upcoming: "bg-blue-50 text-blue-700",
     confirmed: "bg-indigo-50 text-indigo-700",
+    pending: "bg-amber-50 text-amber-700",
     completed: "bg-emerald-50 text-emerald-700",
     cancelled: "bg-rose-50 text-rose-600",
+    rejected: "bg-rose-50 text-rose-600",
 };
 
 function StatusBadge({ status }) {
-    const label = status.charAt(0).toUpperCase() + status.slice(1);
+    const key = (status || "").toLowerCase();
+    const label = status ? status.charAt(0) + status.slice(1).toLowerCase() : "Unknown";
     return (
-        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_STYLES[status] || "bg-slate-100 text-slate-600"}`}>
-            {status === "completed" && <CheckCircle2 className="h-3 w-3" />}
-            {status === "cancelled" && <XCircle className="h-3 w-3" />}
-            {(status === "upcoming" || status === "confirmed") && <Clock className="h-3 w-3" />}
+        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_STYLES[key] || "bg-slate-100 text-slate-600"}`}>
+            {key === "completed" && <CheckCircle2 className="h-3 w-3" />}
+            {(key === "cancelled" || key === "rejected") && <XCircle className="h-3 w-3" />}
+            {(key === "confirmed" || key === "pending") && <Clock className="h-3 w-3" />}
             {label}
         </span>
     );
 }
 
-function formatDate(iso) {
-    return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", {
+function getInitials(name) {
+    const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return "??";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function formatDate(isoDate) {
+    if (!isoDate) return "—";
+    return new Date(`${isoDate}T00:00:00`).toLocaleDateString("en-IN", {
         day: "numeric",
         month: "short",
         year: "numeric",
     });
+}
+
+// "12:01:00" -> Date object anchored to isoDate, for formatting / arithmetic.
+function toDateTime(isoDate, timeStr) {
+    if (!isoDate || !timeStr) return null;
+    const [h = "0", m = "0", s = "0"] = timeStr.split(":");
+    const d = new Date(`${isoDate}T00:00:00`);
+    d.setHours(Number(h), Number(m), Number(s) || 0, 0);
+    return d;
+}
+
+function formatTimeRange(isoDate, timeStr, durationMinutes) {
+    const start = toDateTime(isoDate, timeStr);
+    if (!start) return "—";
+    const fmt = (d) => d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true });
+    if (!durationMinutes) return fmt(start);
+    const end = new Date(start.getTime() + durationMinutes * 60000);
+    return `${fmt(start)} - ${fmt(end)}`;
+}
+
+// ---------------------------------------------------------------------------
+// Map an API booking record -> the flat shape the UI works with.
+// ---------------------------------------------------------------------------
+function normalizeBooking(b) {
+    const status = (b.bookingStatus || "").toUpperCase();
+    return {
+        id: b.bookingId,
+        userId: b.userId,
+        expertId: b.expertId,
+        expertName: b.expertName,
+        customerName: b.fullName,
+        initials: getInitials(b.fullName),
+        email: b.email,
+        phone: b.phone,
+        date: b.bookingDate,
+        timeLabel: formatTimeRange(b.bookingDate, b.bookingTime, b.durationMinutes),
+        durationMinutes: b.durationMinutes,
+        message: b.message,
+        consultationFee: Number(b.consultationFee) || 0,
+        price: Number(b.totalAmount ?? b.consultationFee) || 0,
+        status: status.toLowerCase(),
+        rawStatus: status,
+        paymentStatus: b.paymentStatus,
+        createdAt: b.createdAt,
+        updatedAt: b.updatedAt,
+        bucket: HISTORY_STATUSES.has(status) ? "history" : "upcoming",
+    };
+}
+
+// ---------------------------------------------------------------------------
+// Date-filter helpers — all comparisons work directly on "YYYY-MM-DD"
+// strings since ISO dates sort/compare lexicographically.
+// ---------------------------------------------------------------------------
+function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+}
+function yesterdayStr() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d.toISOString().slice(0, 10);
+}
+
+function DateFilterBar({ dateFilter, setDateFilter, customFrom, setCustomFrom, customTo, setCustomTo }) {
+    const options = [
+        { key: "all", label: "All dates" },
+        { key: "today", label: "Today" },
+        { key: "yesterday", label: "Yesterday" },
+        { key: "custom", label: "Custom range" },
+    ];
+
+    return (
+        <div className="flex flex-wrap items-center gap-2">
+            <CalendarDays className="h-4 w-4 text-slate-400 shrink-0" />
+            {options.map((o) => (
+                <button
+                    key={o.key}
+                    onClick={() => setDateFilter(o.key)}
+                    className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors ${dateFilter === o.key
+                        ? "bg-indigo-600 border-indigo-600 text-white"
+                        : "border-slate-200 text-slate-600 hover:border-indigo-300"
+                        }`}
+                >
+                    {o.label}
+                </button>
+            ))}
+
+            {dateFilter === "custom" && (
+                <div className="flex items-center gap-2">
+                    <input
+                        type="date"
+                        value={customFrom}
+                        onChange={(e) => setCustomFrom(e.target.value)}
+                        className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    />
+                    <span className="text-xs text-slate-400">to</span>
+                    <input
+                        type="date"
+                        value={customTo}
+                        onChange={(e) => setCustomTo(e.target.value)}
+                        className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    />
+                </div>
+            )}
+        </div>
+    );
 }
 
 // ---------------------------------------------------------------------------
@@ -130,38 +172,77 @@ function formatDate(iso) {
 export default function BookingsPage() {
     const [tab, setTab] = useState("upcoming"); // "upcoming" | "history"
     const [search, setSearch] = useState("");
-    const [historyFilter, setHistoryFilter] = useState("All");
+    const [statusFilter, setStatusFilter] = useState("All");
 
-    const [upcoming, setUpcoming] = useState(UPCOMING_BOOKINGS);
-    const [history, setHistory] = useState(ORDER_HISTORY);
+    // Date filter — shared across both tabs
+    const [dateFilter, setDateFilter] = useState("all"); // all | today | yesterday | custom
+    const [customFrom, setCustomFrom] = useState("");
+    const [customTo, setCustomTo] = useState("");
 
-    const filteredUpcoming = useMemo(
-        () =>
-            upcoming.filter(
-                (b) =>
-                    b.mentorName.toLowerCase().includes(search.toLowerCase()) ||
-                    b.course.toLowerCase().includes(search.toLowerCase())
-            ),
-        [upcoming, search]
-    );
+    const [bookings, setBookings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState(null);
 
-    const filteredHistory = useMemo(
-        () =>
-            history.filter((h) => {
-                const matchesSearch =
-                    h.mentorName.toLowerCase().includes(search.toLowerCase()) ||
-                    h.course.toLowerCase().includes(search.toLowerCase());
-                const matchesStatus = historyFilter === "All" || h.status === historyFilter.toLowerCase();
-                return matchesSearch && matchesStatus;
-            }),
-        [history, search, historyFilter]
-    );
+    const loadBookings = async () => {
+        try {
+            setLoading(true);
+            setLoadError(null);
+            const response = await getExpertBookings(EXPERT_ID);
+            const list = Array.isArray(response) ? response : response?.data || [];
+            setBookings(list.map(normalizeBooking));
+        } catch (err) {
+            console.error("Failed to fetch bookings:", err);
+            setLoadError(err.message || "Failed to load bookings. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
+    useEffect(() => {
+        loadBookings();
+    }, []);
+
+    const upcoming = useMemo(() => bookings.filter((b) => b.bucket === "upcoming"), [bookings]);
+    const history = useMemo(() => bookings.filter((b) => b.bucket === "history"), [bookings]);
+
+    // Applies search + date filter to a list of normalized bookings.
+    const applyCommonFilters = (rows) =>
+        rows.filter((b) => {
+            const matchesSearch =
+                (b.customerName || "").toLowerCase().includes(search.toLowerCase()) ||
+                (b.expertName || "").toLowerCase().includes(search.toLowerCase()) ||
+                (b.email || "").toLowerCase().includes(search.toLowerCase());
+
+            let matchesDate = true;
+            if (dateFilter === "today") {
+                matchesDate = b.date === todayStr();
+            } else if (dateFilter === "yesterday") {
+                matchesDate = b.date === yesterdayStr();
+            } else if (dateFilter === "custom") {
+                if (customFrom && b.date < customFrom) matchesDate = false;
+                if (customTo && b.date > customTo) matchesDate = false;
+            }
+
+            return matchesSearch && matchesDate;
+        });
+
+    const filteredUpcoming = useMemo(() => applyCommonFilters(upcoming), [upcoming, search, dateFilter, customFrom, customTo]);
+
+    const filteredHistory = useMemo(() => {
+        let rows = applyCommonFilters(history);
+        if (statusFilter !== "All") {
+            rows = rows.filter((h) => h.status === statusFilter.toLowerCase());
+        }
+        return rows;
+    }, [history, search, dateFilter, customFrom, customTo, statusFilter]);
+
+    // Local-only cancel — no cancel/update endpoint was provided. Swap this
+    // for a real API call (see updateBookingStatus in bookingService.jsx)
+    // once one exists, then call loadBookings() to refresh from the server.
     const cancelBooking = (id) => {
-        const booking = upcoming.find((b) => b.id === id);
-        if (!booking) return;
-        setUpcoming((prev) => prev.filter((b) => b.id !== id));
-        setHistory((prev) => [{ ...booking, status: "cancelled", myRating: null }, ...prev]);
+        setBookings((prev) =>
+            prev.map((b) => (b.id === id ? { ...b, status: "cancelled", rawStatus: "CANCELLED", bucket: "history" } : b))
+        );
     };
 
     return (
@@ -172,33 +253,29 @@ export default function BookingsPage() {
                     <div className="flex gap-2">
                         <button
                             onClick={() => setTab("upcoming")}
-                            className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${tab === "upcoming"
+                            disabled={loading}
+                            className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 ${tab === "upcoming"
                                 ? "border-indigo-600 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm"
                                 : "border-slate-200 bg-white text-slate-500 hover:text-slate-800"
                                 }`}
                         >
                             <CalendarClock className="h-4 w-4" />
                             Bookings
-                            <span
-                                className={`rounded-full px-1.5 text-xs ${tab === "upcoming" ? "bg-white/20" : "bg-slate-100"
-                                    }`}
-                            >
+                            <span className={`rounded-full px-1.5 text-xs ${tab === "upcoming" ? "bg-white/20" : "bg-slate-100"}`}>
                                 {upcoming.length}
                             </span>
                         </button>
                         <button
                             onClick={() => setTab("history")}
-                            className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${tab === "history"
+                            disabled={loading}
+                            className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 ${tab === "history"
                                 ? "border-indigo-600 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm"
                                 : "border-slate-200 bg-white text-slate-500 hover:text-slate-800"
                                 }`}
                         >
                             <History className="h-4 w-4" />
                             Order History
-                            <span
-                                className={`rounded-full px-1.5 text-xs ${tab === "history" ? "bg-white/20" : "bg-slate-100"
-                                    }`}
-                            >
+                            <span className={`rounded-full px-1.5 text-xs ${tab === "history" ? "bg-white/20" : "bg-slate-100"}`}>
                                 {history.length}
                             </span>
                         </button>
@@ -210,23 +287,45 @@ export default function BookingsPage() {
                             <input
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Search mentor or course..."
-                                className="w-56 rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                placeholder="Search customer, expert, email..."
+                                disabled={loading}
+                                className="w-56 rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
                             />
                         </div>
                         {tab === "history" && (
                             <select
-                                value={historyFilter}
-                                onChange={(e) => setHistoryFilter(e.target.value)}
-                                className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                value={statusFilter}
+                                onChange={(e) => setStatusFilter(e.target.value)}
+                                disabled={loading}
+                                className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
                             >
                                 <option value="All">All statuses</option>
                                 <option value="Completed">Completed</option>
                                 <option value="Cancelled">Cancelled</option>
+                                <option value="Rejected">Rejected</option>
                             </select>
                         )}
                     </div>
                 </div>
+
+                {/* Date filters */}
+                <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-3">
+                    <DateFilterBar
+                        dateFilter={dateFilter}
+                        setDateFilter={setDateFilter}
+                        customFrom={customFrom}
+                        setCustomFrom={setCustomFrom}
+                        customTo={customTo}
+                        setCustomTo={setCustomTo}
+                    />
+                </div>
+
+                {loadError && (
+                    <div className="mb-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+                        <AlertCircle size={20} />
+                        <span>{loadError}</span>
+                    </div>
+                )}
 
                 {/* Upcoming bookings table */}
                 {tab === "upcoming" && (
@@ -235,65 +334,79 @@ export default function BookingsPage() {
                             <table className="w-full text-sm">
                                 <thead>
                                     <tr className="border-b border-slate-100 bg-slate-50/80 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                        <th className="px-4 py-3">Mentor / Course</th>
+                                        <th className="px-4 py-3">Customer</th>
                                         <th className="px-4 py-3">Date & Time</th>
-                                        <th className="px-4 py-3">Location</th>
+                                        <th className="px-4 py-3">Contact</th>
                                         <th className="px-4 py-3">Price</th>
                                         <th className="px-4 py-3">Status</th>
                                         <th className="px-4 py-3 text-right">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredUpcoming.map((b) => (
-                                        <tr key={b.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors">
-                                            <td className="px-4 py-3">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="h-9 w-9 shrink-0 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-xs font-semibold text-white">
-                                                        {b.initials}
-                                                    </div>
-                                                    <div>
-                                                        <p className="font-medium text-slate-900">{b.mentorName}</p>
-                                                        <p className="text-xs text-slate-400">{b.course}</p>
-                                                    </div>
+                                    {loading && (
+                                        <tr>
+                                            <td colSpan={6} className="px-4 py-12 text-center text-slate-400">
+                                                <div className="flex items-center justify-center gap-2">
+                                                    <Loader2 size={18} className="animate-spin" />
+                                                    Loading bookings...
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3 text-slate-600">
-                                                <p>{formatDate(b.date)}</p>
-                                                <p className="flex items-center gap-1 text-xs text-slate-400">
-                                                    <Clock className="h-3 w-3" /> {b.time}
-                                                </p>
-                                            </td>
-                                            <td className="px-4 py-3 text-slate-600">
-                                                <span className="flex items-center gap-1.5">
-                                                    <MapPin className="h-3.5 w-3.5 text-slate-400" />
-                                                    {b.location}
-                                                </span>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <span className="flex items-center font-semibold text-indigo-600">
-                                                    <IndianRupee className="h-3.5 w-3.5" />
-                                                    {b.price.toLocaleString("en-IN")}
-                                                </span>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <StatusBadge status={b.status} />
-                                            </td>
-                                            <td className="px-4 py-3 text-right">
-                                                <button
-                                                    onClick={() => cancelBooking(b.id)}
-                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors"
-                                                >
-                                                    <Ban className="h-3.5 w-3.5" />
-                                                    Cancel
-                                                </button>
-                                            </td>
                                         </tr>
-                                    ))}
+                                    )}
 
-                                    {filteredUpcoming.length === 0 && (
+                                    {!loading &&
+                                        filteredUpcoming.map((b) => (
+                                            <tr key={b.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors">
+                                                <td className="px-4 py-3">
+                                                    <div className="flex items-center gap-3">
+                                                        <div className="h-9 w-9 shrink-0 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-xs font-semibold text-white">
+                                                            {b.initials}
+                                                        </div>
+                                                        <div>
+                                                            <p className="font-medium text-slate-900">{b.customerName}</p>
+                                                            <p className="text-xs text-slate-400">{b.expertName}</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td className="px-4 py-3 text-slate-600">
+                                                    <p>{formatDate(b.date)}</p>
+                                                    <p className="flex items-center gap-1 text-xs text-slate-400">
+                                                        <Clock className="h-3 w-3" /> {b.timeLabel}
+                                                    </p>
+                                                </td>
+                                                <td className="px-4 py-3 text-xs text-slate-500">
+                                                    <p className="flex items-center gap-1.5">
+                                                        <Mail className="h-3.5 w-3.5 text-slate-400" /> {b.email || "—"}
+                                                    </p>
+                                                    <p className="flex items-center gap-1.5 mt-0.5">
+                                                        <Phone className="h-3.5 w-3.5 text-slate-400" /> {b.phone || "—"}
+                                                    </p>
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    <span className="flex items-center font-semibold text-indigo-600">
+                                                        <IndianRupee className="h-3.5 w-3.5" />
+                                                        {b.price.toLocaleString("en-IN")}
+                                                    </span>
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    <StatusBadge status={b.rawStatus} />
+                                                </td>
+                                                <td className="px-4 py-3 text-right">
+                                                    <button
+                                                        onClick={() => cancelBooking(b.id)}
+                                                        className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors"
+                                                    >
+                                                        <Ban className="h-3.5 w-3.5" />
+                                                        Cancel
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))}
+
+                                    {!loading && !loadError && filteredUpcoming.length === 0 && (
                                         <tr>
                                             <td colSpan={6} className="px-4 py-10 text-center text-sm text-slate-400">
-                                                No upcoming bookings match your search.
+                                                No upcoming bookings match your filters.
                                             </td>
                                         </tr>
                                     )}
@@ -310,60 +423,64 @@ export default function BookingsPage() {
                             <table className="w-full text-sm">
                                 <thead>
                                     <tr className="border-b border-slate-100 bg-slate-50/80 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                        <th className="px-4 py-3">Mentor / Course</th>
+                                        <th className="px-4 py-3">Customer</th>
                                         <th className="px-4 py-3">Date & Time</th>
                                         <th className="px-4 py-3">Price</th>
-                                        <th className="px-4 py-3">My Rating</th>
+                                        <th className="px-4 py-3">Payment</th>
                                         <th className="px-4 py-3">Status</th>
-
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredHistory.map((h) => (
-                                        <tr key={h.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors">
-                                            <td className="px-4 py-3">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="h-9 w-9 shrink-0 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-xs font-semibold text-white">
-                                                        {h.initials}
-                                                    </div>
-                                                    <div>
-                                                        <p className="font-medium text-slate-900">{h.mentorName}</p>
-                                                        <p className="text-xs text-slate-400">{h.course}</p>
-                                                    </div>
+                                    {loading && (
+                                        <tr>
+                                            <td colSpan={5} className="px-4 py-12 text-center text-slate-400">
+                                                <div className="flex items-center justify-center gap-2">
+                                                    <Loader2 size={18} className="animate-spin" />
+                                                    Loading bookings...
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3 text-slate-600">
-                                                <p>{formatDate(h.date)}</p>
-                                                <p className="flex items-center gap-1 text-xs text-slate-400">
-                                                    <Clock className="h-3 w-3" /> {h.time}
-                                                </p>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <span className="flex items-center font-semibold text-indigo-600">
-                                                    <IndianRupee className="h-3.5 w-3.5" />
-                                                    {h.price.toLocaleString("en-IN")}
-                                                </span>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                {h.myRating ? (
-                                                    <span className="flex items-center gap-1 font-medium text-slate-700">
-                                                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {h.myRating}
-                                                    </span>
-                                                ) : (
-                                                    <span className="text-xs text-slate-300">—</span>
-                                                )}
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <StatusBadge status={h.status} />
-                                            </td>
-
                                         </tr>
-                                    ))}
+                                    )}
 
-                                    {filteredHistory.length === 0 && (
+                                    {!loading &&
+                                        filteredHistory.map((h) => (
+                                            <tr key={h.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors">
+                                                <td className="px-4 py-3">
+                                                    <div className="flex items-center gap-3">
+                                                        <div className="h-9 w-9 shrink-0 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-xs font-semibold text-white">
+                                                            {h.initials}
+                                                        </div>
+                                                        <div>
+                                                            <p className="font-medium text-slate-900">{h.customerName}</p>
+                                                            <p className="text-xs text-slate-400">{h.expertName}</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td className="px-4 py-3 text-slate-600">
+                                                    <p>{formatDate(h.date)}</p>
+                                                    <p className="flex items-center gap-1 text-xs text-slate-400">
+                                                        <Clock className="h-3 w-3" /> {h.timeLabel}
+                                                    </p>
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    <span className="flex items-center font-semibold text-indigo-600">
+                                                        <IndianRupee className="h-3.5 w-3.5" />
+                                                        {h.price.toLocaleString("en-IN")}
+                                                    </span>
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    <span className="text-xs text-slate-500">{h.paymentStatus || "—"}</span>
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    <StatusBadge status={h.rawStatus} />
+                                                </td>
+                                            </tr>
+                                        ))}
+
+                                    {!loading && !loadError && filteredHistory.length === 0 && (
                                         <tr>
-                                            <td colSpan={6} className="px-4 py-10 text-center text-sm text-slate-400">
-                                                No past orders match your search.
+                                            <td colSpan={5} className="px-4 py-10 text-center text-sm text-slate-400">
+                                                No past orders match your filters.
                                             </td>
                                         </tr>
                                     )}

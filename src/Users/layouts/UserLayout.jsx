@@ -358,6 +358,9 @@
 
 
 
+
+
+
 import { useState, useRef, useEffect } from "react";
 import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
 import {
@@ -375,7 +378,7 @@ const discoverLinks = [
 ];
 
 const manageLinks = [
-  { to: "/app/quotations", label: "Quotations", icon: FileText, badge: 2 },
+  // { to: "/app/quotations", label: "Quotations", icon: FileText, badge: 2 },
   { to: "/app/orders", label: "Orders", icon: ShoppingCart },
   // { to: "/app/promotions", label: "Promotions", icon: BadgePercent },
   { to: "/app/payments", label: "Payments", icon: CreditCard },
@@ -426,7 +429,7 @@ export default function UserLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-
+  const [userName, setUserName] = useState("");
   const navigate = useNavigate();
   const profileRef = useRef(null);
 
@@ -447,24 +450,37 @@ export default function UserLayout() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
- const handleLogout = () => {
-  // Clear all localStorage items
-  localStorage.clear();
-  // Or if you want to be more specific:
-  // localStorage.removeItem('user');
-  // localStorage.removeItem('role');
-  // localStorage.removeItem('userId');
-  // localStorage.removeItem('adminId');
-  // localStorage.removeItem('vendorId');
-  // localStorage.removeItem('expertId');
-  // localStorage.removeItem('accessToken');
-  // localStorage.removeItem('refreshToken');
-  // localStorage.removeItem('tokenType');
-  // localStorage.removeItem('accessTokenExpiresInMs');
-  
-  closeProfile();
-  navigate("/");
-};
+  useEffect(() => {
+    const user = localStorage.getItem('user');
+    if (user) {
+      try {
+        const userData = JSON.parse(user);
+        setUserName(userData.name || "User");
+      } catch {
+        setUserName("User");
+      }
+    }
+  }, []);
+
+
+  const handleLogout = () => {
+    // Clear all localStorage items
+    localStorage.clear();
+    // Or if you want to be more specific:
+    // localStorage.removeItem('user');
+    // localStorage.removeItem('role');
+    // localStorage.removeItem('userId');
+    // localStorage.removeItem('adminId');
+    // localStorage.removeItem('vendorId');
+    // localStorage.removeItem('expertId');
+    // localStorage.removeItem('accessToken');
+    // localStorage.removeItem('refreshToken');
+    // localStorage.removeItem('tokenType');
+    // localStorage.removeItem('accessTokenExpiresInMs');
+
+    closeProfile();
+    navigate("/");
+  };
 
   return (
     <div className="flex min-h-screen bg-gray-50">
@@ -487,7 +503,7 @@ export default function UserLayout() {
           ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
           ${isCollapsed ? "w-20" : "w-50"}
         `}
-        style={{ maxHeight: "100vh", overflow: "auto", scrollbarWidth: "none",backgroundColor:"#0c1c45" }}
+        style={{ maxHeight: "100vh", overflow: "auto", scrollbarWidth: "none", backgroundColor: "#0c1c45" }}
       >
         {/* Close button - mobile only */}
         <button
@@ -532,6 +548,21 @@ export default function UserLayout() {
             </div>
           )} */}
         </div>
+        {!isCollapsed && (
+          <div className="flex items-center gap-2 px-3 py-2 mb-4 bg-white/5 rounded-xl">
+            <div className="w-8 h-8 rounded-full bg-indigo-500/30 flex items-center justify-center text-white font-bold text-sm">
+              {userName ? userName.charAt(0).toUpperCase() : "U"}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-white truncate">
+                {userName || "User"}
+              </p>
+              <p className="text-[10px] text-indigo-300/60 truncate">
+                Innovator
+              </p>
+            </div>
+          </div>
+        )}
 
 
         <nav className="flex flex-col gap-1">
@@ -542,6 +573,23 @@ export default function UserLayout() {
             onClick={closeSidebar}
             isCollapsed={isCollapsed}
           />
+          <NavItem
+            to="/app/new-prototype"
+            label="New Prototype"
+            icon={PlusCircle}
+            onClick={closeSidebar}
+            isCollapsed={isCollapsed}
+          />
+
+          <NavItem
+            to="/app/quotations"
+            label="Quotations"
+            icon={FileText}
+            badge={2}
+            onClick={closeSidebar}
+            isCollapsed={isCollapsed}
+          />
+
           <NavItem
             to="/app/my-enquiries"
             label="My Enquiries"
@@ -560,13 +608,7 @@ export default function UserLayout() {
           />
 
 
-          <NavItem
-            to="/app/new-prototype"
-            label="New Prototype"
-            icon={PlusCircle}
-            onClick={closeSidebar}
-            isCollapsed={isCollapsed}
-          />
+
         </nav>
 
         <nav className="flex flex-col gap-1">
@@ -599,14 +641,7 @@ export default function UserLayout() {
             <Menu className="w-6 h-6" />
           </button>
 
-          {/* Search */}
-          <div className="hidden sm:flex items-center gap-2 flex-1 max-w-md bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5">
-            <Search className="w-4 h-4 text-gray-400 shrink-0" />
-            <input
-              placeholder="Search projects, machines, centres..."
-              className="w-full bg-transparent text-sm focus:outline-none min-w-0"
-            />
-          </div>
+
 
           {/* Mobile search icon */}
           <button className="sm:hidden text-gray-500 hover:text-gray-700">
@@ -614,14 +649,14 @@ export default function UserLayout() {
           </button>
 
           <div className="flex items-center gap-2 sm:gap-4 ml-auto">
-            <Link
+            {/* <Link
               to="/app/new-prototype"
               className="hidden sm:flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-xl transition whitespace-nowrap"
             >
               <PlusCircle className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">New Prototype</span>
               <span className="sm:hidden">New</span>
-            </Link>
+            </Link> */}
 
             <button className="text-gray-500 hover:text-gray-700 hidden sm:block">
               <HelpCircle className="w-5 h-5" />
@@ -678,7 +713,7 @@ export default function UserLayout() {
                   {/* Logout button */}
                   <button
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-black-600 hover:bg-red-50 transition border-t border-gray-100"
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-black-600 hover:bg-red-50 transition border-gray-100"
                   >
                     <LogOut className="w-4 h-4" />
                     Logout

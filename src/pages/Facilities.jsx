@@ -1036,13 +1036,13 @@ export default function Facilities() {
                     </div>
 
                     <div className="facility-card-footer">
-                      <button
+                      {/* <button
                         className="facility-book-btn"
                         onClick={() => handleBook(centre)}
                       >
                         <Calendar className="w-4 h-4" />
                         Book a Machine
-                      </button>
+                      </button> */}
                       <button
                         className="facility-details-btn"
                         onClick={() => handleDetails(centre)}

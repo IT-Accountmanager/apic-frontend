@@ -142,7 +142,6 @@ export default function NewPrototype() {
     setError("");
 
     try {
-      // ✅ Get userId directly from localStorage (stored by authService)
       const userId = localStorage.getItem('userId');
 
       if (!userId) {
@@ -165,11 +164,15 @@ export default function NewPrototype() {
         preferredLocation: formData.preferredLocation || "Visakhapatnam",
         specialRequirements: formData.specialRequirements || "",
         additionalNotes: formData.additionalNotes || "",
+        enquiryFiles: formData.enquiryFiles?.map(file => file.name) || [], // ✅ Send file names as array
         manufacturingProcesses: mapManufacturingProcesses(formData.manufacturingProcesses || [formData.process]),
         requiredMaterials: mapRequiredMaterials(formData.requiredMaterials || []),
         manufacturingRequirements: formData.manufacturingRequirements || "",
+        enquiryStatus: "DRAFT", // ✅ Add this field
       };
 
+      // ✅ If you're sending files separately in FormData, don't include them in the JSON
+      // If sending files in JSON, use the above approach
       const files = formData.enquiryFiles || [];
       const response = await enquiryService.createEnquiry(enquiryData, files);
 

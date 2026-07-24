@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-    Search,
     Bell,
     HelpCircle,
     LogOut,
@@ -26,25 +25,11 @@ export default function Topbar() {
         setMenuOpen(false);
         // clear any stored auth/session data here if needed
         // e.g. localStorage.removeItem("token");
-         localStorage.clear();
         navigate("/");
     };
 
     return (
-        <header className="bg-white h-16 border-b flex items-center justify-between px-8">
-            <div className="relative w-[450px]">
-                <Search
-                    size={18}
-                    className="absolute left-4 top-4 text-gray-400"
-                />
-
-                <input
-                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-gray-100 outline-none"
-                    placeholder="Search projects, machines, centres..."
-                     style={{margin:"10px"}}
-                />
-            </div>
-
+        <header className="bg-white h-16 border-b flex items-center justify-end px-8" style={{padding:"10px"}}>
             <div className="flex items-center gap-6">
                 <HelpCircle />
                 <Bell />

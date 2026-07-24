@@ -82,9 +82,9 @@
 import { useState } from "react";
 
 const categories = [
-  "Electronics", "PCB", "Robotics", "Drone", "EV", "Automotive",
+ "Drone", "EV", "Automotive",
   "Aerospace", "Medical Device", "Industrial", "Consumer",
-  "IoT", "3D Printing", "CNC", "Injection Moulding",
+  "IoT", 
 ];
 
 const industrySectors = [
@@ -200,11 +200,10 @@ export default function ProjectInfoStep({ formData, updateField }) {
                     key={sector}
                     type="button"
                     onClick={() => updateField("industrySector", sector)}
-                    className={`text-sm font-medium px-4 py-2 rounded-full border transition ${
-                      isSelected
+                    className={`text-sm font-medium px-4 py-2 rounded-full border transition ${isSelected
                         ? "bg-indigo-600 border-indigo-600 text-white"
                         : "bg-white border-gray-200 text-gray-700 hover:border-indigo-300"
-                    }`}
+                      }`}
                   >
                     {sector}
                   </button>
@@ -224,11 +223,10 @@ export default function ProjectInfoStep({ formData, updateField }) {
                     key={stage}
                     type="button"
                     onClick={() => updateField("developmentStage", stage)}
-                    className={`text-sm font-medium px-4 py-2 rounded-full border transition ${
-                      isSelected
+                    className={`text-sm font-medium px-4 py-2 rounded-full border transition ${isSelected
                         ? "bg-indigo-600 border-indigo-600 text-white"
                         : "bg-white border-gray-200 text-gray-700 hover:border-indigo-300"
-                    }`}
+                      }`}
                   >
                     {stage}
                   </button>
@@ -248,11 +246,10 @@ export default function ProjectInfoStep({ formData, updateField }) {
                     key={range}
                     type="button"
                     onClick={() => updateField("expectedBudgetRange", range)}
-                    className={`text-sm font-medium px-4 py-2 rounded-full border transition ${
-                      isSelected
+                    className={`text-sm font-medium px-4 py-2 rounded-full border transition ${isSelected
                         ? "bg-indigo-600 border-indigo-600 text-white"
                         : "bg-white border-gray-200 text-gray-700 hover:border-indigo-300"
-                    }`}
+                      }`}
                   >
                     {range}
                   </button>
@@ -261,27 +258,39 @@ export default function ProjectInfoStep({ formData, updateField }) {
             </div>
           </div>
 
-          {/* Location */}
-          <label className="block">
-            <span className="block text-sm font-medium text-gray-700 mb-1.5">Preferred Location</span>
-            <input
-              value={formData.preferredLocation}
-              onChange={(e) => updateField("preferredLocation", e.target.value)}
-              placeholder="Visakhapatnam, AP"
-              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-            />
-          </label>
+          <div style={{display:"flex",gap:"20px" }}>
 
-          {/* Target Delivery Date */}
-          <label className="block">
-            <span className="block text-sm font-medium text-gray-700 mb-1.5">Target Delivery Date</span>
-            <input
-              type="date"
-              value={formData.targetDeliveryDate}
-              onChange={(e) => updateField("targetDeliveryDate", e.target.value)}
-              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-            />
-          </label>
+            {/* Location */}
+            {/* <label className="block" style={{flex:1}} >
+              <span className="block text-sm font-medium text-gray-700 mb-1.5">Preferred Location</span>
+              <input
+                value={formData.preferredLocation}
+                onChange={(e) => updateField("preferredLocation", e.target.value)}
+                placeholder="Visakhapatnam, AP"
+                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              />
+            </label> */}
+
+            {/* Target Delivery Date */}
+            <label className="block"  style={{flex:1}} >
+              <span className="block text-sm font-medium text-gray-700 mb-1.5">Target Delivery Date</span>
+              <input
+                type="date"
+                value={formData.targetDeliveryDate}
+                onChange={(e) => updateField("targetDeliveryDate", e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              />
+            </label>
+             <label className="block"  style={{flex:1}} >
+              {/* <span className="block text-sm font-medium text-gray-700 mb-1.5">Target Delivery Date</span>
+              <input
+                type="date"
+                value={formData.targetDeliveryDate}
+                onChange={(e) => updateField("targetDeliveryDate", e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              /> */}
+            </label>
+          </div>
         </div>
       )}
     </div>

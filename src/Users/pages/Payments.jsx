@@ -50,7 +50,7 @@ import AddMoneyModal from "../components/modules/payments/AddMoneyModal";
 import TransactionRow from "../components/modules/payments/TransactionRow";
 import transactionsData from "../data/transactionsData";
 
-const filters = ["All", "Credit", "Debit", "Pending"];
+const filters = ["All", "Credit", "Debit"];
 
 export default function Payments() {
   const [balance, setBalance] = useState(48600);

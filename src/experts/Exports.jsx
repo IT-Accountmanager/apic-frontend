@@ -14,6 +14,9 @@ import ExpertsManagement from "./ExpertsManagement";
 import PromotionsDashboard from "./PromotionsDashboard";
 import CentresAnalytics from "./CentresAnalytics";
 import Reportsdata from "./Reportsdata";
+import Registration from "./Registration ";
+import Payments from "./Payments";
+import Teammanagement from "./Teammanagement";
 // import Quotations from "./Quotations";
 // import Orders from "./Orders";
 // import Billing from "./Billing";
@@ -24,6 +27,8 @@ import Reportsdata from "./Reportsdata";
 // import Maintenance from "./Maintenance";
 // import Quality from "./Quality";
 // import Logistics from "./Logistics";
+import Profilemangement from "./Profilemangement";
+
 
 export default function Exports() {
     const [collapsed, setCollapsed] = useState(false);
@@ -50,7 +55,7 @@ export default function Exports() {
                     <Route path="quotations" element={<Centres />} />
                     <Route path="orders" element={<Ordermanagment />} />
                     <Route path="billing" element={<Centres />} />
-                    <Route path="payments" element={<Centres />} />
+                    {/* <Route path="payments" element={<Centres />} /> */}
                     <Route path="operators" element={<Centres />} />
                     <Route path="experts" element={<Centres />} />
                     <Route path="inventory" element={<Centres />} />
@@ -63,7 +68,10 @@ export default function Exports() {
                     <Route path="promotionsdashboard" element={<PromotionsDashboard />} />
                     <Route path="centresanalytics" element={<CentresAnalytics />} />
                     <Route path="reportsdata" element={<Reportsdata />} />
-
+                    <Route path="registration" element={<Registration />} />
+                    <Route path="profilemanagement" element={<Profilemangement />} />
+                    <Route path="payments" element={<Payments />} />
+                    <Route path="teammanagement" element={<Teammanagement />} />
 
                 </Routes>
             </div>

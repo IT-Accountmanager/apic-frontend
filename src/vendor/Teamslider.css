@@ -1,0 +1,434 @@
+/* TeamSlider.css */
+
+.team-slider-container {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  border-radius: 3.5rem;
+  box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.3);
+  position: relative;
+}
+
+/* Header */
+.team-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.team-header h1 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #1f3a6b, #2b4f8a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.team-header h1 i {
+  background: #1f3a6b;
+  -webkit-text-fill-color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 3rem;
+  font-size: 1.3rem;
+  color: white;
+}
+
+.add-btn {
+  background: #1f3a6b;
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 3rem;
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  box-shadow: 0 8px 16px -6px rgba(31, 58, 107, 0.3);
+  transition: all 0.2s;
+}
+
+.add-btn:hover {
+  background: #2b4f8a;
+  transform: scale(1.02);
+}
+
+/* Slider */
+.slider-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.nav-btn {
+  background: white;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  flex-shrink: 0;
+  color: #1f3a6b;
+}
+
+.nav-btn:hover {
+  background: #1f3a6b;
+  color: white;
+  transform: scale(1.05);
+}
+
+.slide-container {
+  flex: 1;
+  overflow: hidden;
+  padding: 0.5rem 0;
+}
+
+.member-card {
+  background: white;
+  border-radius: 2rem;
+  padding: 1.8rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.member-image {
+  flex: 0 0 160px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #e8eff8;
+  box-shadow: 0 8px 20px rgba(31, 58, 107, 0.15);
+}
+
+.member-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.member-info h2 {
+  font-size: 1.6rem;
+  color: #1f3a6b;
+  margin-bottom: 0.2rem;
+}
+
+.member-info h3 {
+  font-size: 1rem;
+  color: #4a6b9a;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+
+.member-info p {
+  color: #3d4f6b;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.card-actions button {
+  padding: 0.4rem 1.2rem;
+  border: none;
+  border-radius: 2rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.edit-btn {
+  background: #e8f0fe;
+  color: #1f3a6b;
+}
+
+.edit-btn:hover {
+  background: #d0def0;
+}
+
+.delete-btn {
+  background: #fee8e8;
+  color: #b33636;
+}
+
+.delete-btn:hover {
+  background: #fdd0d0;
+}
+
+/* Dots */
+.dots-container {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c5d4e8;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dot.active {
+  background: #1f3a6b;
+  width: 28px;
+  border-radius: 10px;
+}
+
+.dot:hover {
+  background: #2b4f8a;
+  transform: scale(1.2);
+}
+
+/* Form Modal */
+.form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1.5rem;
+}
+
+.form-modal {
+  background: white;
+  border-radius: 2.5rem;
+  padding: 2rem 2.2rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+  animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.form-modal h2 {
+  color: #1f3a6b;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.form-modal input,
+.form-modal textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #dde6f2;
+  border-radius: 1rem;
+  font-size: 1rem;
+  transition: border 0.2s;
+  background: #f8faff;
+}
+
+.form-modal input:focus,
+.form-modal textarea:focus {
+  outline: none;
+  border-color: #1f3a6b;
+  background: white;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.submit-btn {
+  flex: 2;
+  background: #1f3a6b;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.submit-btn:hover {
+  background: #2b4f8a;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: #f0f4fc;
+  color: #3d4f6b;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 3rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #e0e8f2;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #4a6b9a;
+}
+
+.empty-state i {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .team-slider-container {
+    padding: 1rem;
+    border-radius: 2rem;
+  }
+
+  .member-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .member-image {
+    flex: 0 0 130px;
+    width: 130px;
+    height: 130px;
+  }
+
+  .member-info h2 {
+    font-size: 1.3rem;
+  }
+
+  .card-actions {
+    justify-content: center;
+  }
+
+  .nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .team-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .add-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .form-modal {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .team-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .team-header h1 {
+    justify-content: center;
+  }
+
+  .add-btn {
+    justify-content: center;
+  }
+
+  .slider-wrapper {
+    gap: 0.3rem;
+  }
+
+  .nav-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .member-image {
+    flex: 0 0 100px;
+    width: 100px;
+    height: 100px;
+  }
+
+  .member-info h2 {
+    font-size: 1.1rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .dots-container {
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .dot.active {
+    width: 20px;
+  }
+}

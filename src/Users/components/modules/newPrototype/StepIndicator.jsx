@@ -18,7 +18,7 @@ export default function StepIndicator({ currentStep }) {
           const isDone = stepNum < currentStep;
           const isCurrent = stepNum === currentStep;
           return (
-            <div key={label} className="flex items-center">
+            <div key={label} className="flex items-center" style={{display:"contents"}}>
               <div className="flex items-center gap-2">
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${

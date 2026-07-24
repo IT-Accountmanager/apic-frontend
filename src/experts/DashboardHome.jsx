@@ -33,13 +33,13 @@ import {
 
 // ---- Sample data (swap for real API data) ----------------------------------
 const expert = {
-    name: "Rahul",
+    name: "Vikram",
     title: "CAD Design Expert",
     skills: ["SolidWorks", "AutoCAD", "Fusion 360", "GD&T"],
-    location: "Bengaluru, KA",
+    location: "Visakhapatnam, AP",
     rating: 4.9,
     reviews: 86,
-    bio: "12+ years helping manufacturers move from concept to production-ready CAD models.",
+    bio: "6+ years helping manufacturers move from concept to production-ready CAD models.",
 };
 
 const bookingTrend = [

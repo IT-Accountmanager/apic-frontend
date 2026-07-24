@@ -1,4 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastProvider } from "./context/ToastContext.jsx";
+
+
+
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -49,55 +53,57 @@ import Exports from "./experts/Exports.jsx";
 function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/facilities" element={<Facilities />} />
-        <Route path="/howitworks" element={<HowItWorks />} />
-        <Route path="/machinemarketplace" element={<MachineMarketplace />} />
+      <ToastProvider >
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/facilities" element={<Facilities />} />
+          <Route path="/howitworks" element={<HowItWorks />} />
+          <Route path="/machinemarketplace" element={<MachineMarketplace />} />
 
 
-        <Route path="/app" element={<UserLayout />}>
-          {/* dashboard, projects, bookings, quotations... will go here as children */}
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="my-enquiries" element={<MyEnquiries />} />
-          <Route path="projects" element={<MyProjects />} />
-          <Route path="new-prototype" element={<NewPrototype />} />
-          <Route path="facilities" element={<UserFacilities />} /> {/* Added this line */}
-          <Route path="machines" element={<Machines />} />
-          {/* <Route path="facilities/:city/machines" element={<Machines />} /> */}
-           <Route path="facilities/:facilityId/machines" element={<Machines />} />
-          <Route path="experts" element={<Experts />} />
-          <Route path="quotations" element={<Quotations />} />
-          <Route path="quotations/:id" element={<QuotationDetail />} />  {/* ✅ Uncomment and fix path */}
-          <Route path="orders" element={<Orders />} />
-          <Route path="payments" element={<Payments />} />
-          <Route path="documents" element={<Documents />} />
-          <Route path="messages" element={<Messages />} />
-          <Route path="help" element={<Help />} />
-          <Route path="promotions" element={<Promotions />} />
-        </Route>
+          <Route path="/app" element={<UserLayout />}>
+            {/* dashboard, projects, bookings, quotations... will go here as children */}
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="my-enquiries" element={<MyEnquiries />} />
+            <Route path="projects" element={<MyProjects />} />
+            <Route path="new-prototype" element={<NewPrototype />} />
+            <Route path="facilities" element={<UserFacilities />} /> {/* Added this line */}
+            <Route path="machines" element={<Machines />} />
+            <Route path="facilities/:city/machines" element={<Machines />} />
+            {/* <Route path="facilities/:facilityId/machines" element={<Machines />} /> */}
+            <Route path="experts" element={<Experts />} />
+            <Route path="quotations" element={<Quotations />} />
+            <Route path="quotations/:id" element={<QuotationDetail />} />  {/* ✅ Uncomment and fix path */}
+            <Route path="orders" element={<Orders />} />
+            <Route path="payments" element={<Payments />} />
+            <Route path="documents" element={<Documents />} />
+            <Route path="messages" element={<Messages />} />
+            <Route path="help" element={<Help />} />
+            <Route path="promotions" element={<Promotions />} />
+          </Route>
 
 
-        <Route path="/machine/:id" element={<MachineDetails />} />
-        <Route path="/Innovatorshome" element={<Innovatorshome />} />
-        <Route path="/Facilitieshomepage" element={<Facilitieshomepage />} />
-        <Route path="/ExpertConnect" element={<ExpertConnect />} />
-        <Route path="/AboutAPIC" element={<AboutAPIC />} />
-        <Route path="/centre/:id" element={<ExploreCentresdetals />} />
-        <Route path="/machineMarketplace" element={<MachineMarketplace />} />
-        <Route path="/facility/:id" element={<FacilityDetails/>}/>
+          <Route path="/machine/:id" element={<MachineDetails />} />
+          <Route path="/Innovatorshome" element={<Innovatorshome />} />
+          <Route path="/Facilitieshomepage" element={<Facilitieshomepage />} />
+          <Route path="/ExpertConnect" element={<ExpertConnect />} />
+          <Route path="/AboutAPIC" element={<AboutAPIC />} />
+          <Route path="/centre/:id" element={<ExploreCentresdetals />} />
+          <Route path="/machineMarketplace" element={<MachineMarketplace />} />
+          <Route path="/facility/:id" element={<FacilityDetails />} />
 
 
-        <Route path="/admin/*" element={<AdminDashboard />} />
+          <Route path="/admin/*" element={<AdminDashboard />} />
 
-        <Route path="/vendor/*" element={<VendorDashboard />} />
+          <Route path="/vendor/*" element={<VendorDashboard />} />
 
-        <Route path="/experts/*" element={<Exports />} />
+          <Route path="/experts/*" element={<Exports />} />
 
-      </Routes>
+        </Routes>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

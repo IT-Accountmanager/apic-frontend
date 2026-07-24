@@ -37,14 +37,14 @@ export default function ProjectCard({ project }) {
           <Clock className="w-3.5 h-3.5" />
           ETA {eta}
         </span>
-        <button
+        {/* <button
           type="button"
           onClick={() => navigate(`/app/projects/${id}`)}
           className="flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
         >
           Open workspace
           <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        </button> */}
       </div>
     </div>
   );

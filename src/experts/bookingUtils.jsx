@@ -1,0 +1,85 @@
+export const UPCOMING_BOOKINGS = [
+    {
+        id: "b1",
+        mentorName: "Dr. Ananya Reddy",
+        initials: "DA",
+        course: "Additive Manufacturing",
+        institution: "IIT Tirupati",
+        date: "2026-07-28",
+        time: "6:00 PM - 7:00 PM",
+        price: 1500,
+        status: "upcoming",
+        location: "Online",
+    },
+    {
+        id: "b2",
+        mentorName: "Prof. Karthik Iyer",
+        initials: "PK",
+        course: "Robotics & Mechatronics",
+        institution: "IIIT Sri City",
+        date: "2026-07-30",
+        time: "5:30 PM - 6:15 PM",
+        price: 1800,
+        status: "upcoming",
+        location: "Online",
+    },
+    {
+        id: "b3",
+        mentorName: "Rahul Varma",
+        initials: "RV",
+        course: "EV Powertrain",
+        institution: "Ashok Leyland R&D",
+        date: "2026-08-02",
+        time: "4:00 PM - 5:00 PM",
+        price: 2200,
+        status: "confirmed",
+        location: "Online",
+    },
+];
+
+export const ORDER_HISTORY = [
+    {
+        id: "h1",
+        mentorName: "Meera Sundaram",
+        initials: "MS",
+        course: "PCB & Embedded Design",
+        institution: "APIC Visakhapatnam",
+        date: "2026-06-14",
+        time: "10:00 AM - 10:45 AM",
+        price: 1200,
+        status: "completed",
+        myRating: 5,
+    },
+    {
+        id: "h2",
+        mentorName: "Dr. Ananya Reddy",
+        initials: "DA",
+        course: "Additive Manufacturing",
+        institution: "IIT Tirupati",
+        date: "2026-05-20",
+        time: "6:00 PM - 7:00 PM",
+        price: 1500,
+        status: "completed",
+        myRating: 4,
+    },
+    {
+        id: "h3",
+        mentorName: "Prof. Karthik Iyer",
+        initials: "PK",
+        course: "Robotics & Mechatronics",
+        institution: "IIIT Sri City",
+        date: "2026-05-02",
+        time: "5:30 PM - 6:15 PM",
+        price: 1800,
+        status: "cancelled",
+        myRating: null,
+    },
+];
+
+export function formatDate(iso) {
+    return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+    });
+}
