@@ -9,7 +9,6 @@ import {
     Megaphone,
     LifeBuoy,
     Layers,
-    UserPlus,
     Menu,
 } from "lucide-react";
 
@@ -21,9 +20,8 @@ export default function Sidebar({ collapsed, setCollapsed, basePath = "/admin" }
             label: null,
             items: [
                 { icon: LayoutDashboard, label: "Dashboard", path: `${basePath}`, end: true },
-                // {icon:Lightbulb, label: "Profile Management", path: `${basePath}/profilemanagement`},
-                { icon: UserPlus, label: "Profile", path: `${basePath}/registration` },
-                { icon: Cpu, label: "expertise ", path: `${basePath}/machines` },
+                { icon: Lightbulb, label: "Registration", path: `${basePath}/registration` },
+                { icon: Cpu, label: "Expertise", path: `${basePath}/machines` },
                 { icon: ShoppingCart, label: "Bookings", path: `${basePath}/orders` },
                 { icon: FolderKanban, label: "Payments", path: `${basePath}/payments` },
                 // { icon: GraduationCap, label: "Team Managment", path: `${basePath}/Teammanagement` },
@@ -103,7 +101,7 @@ export default function Sidebar({ collapsed, setCollapsed, basePath = "/admin" }
         `}
                 >
                     <Building2 size={collapsed ? 22 : 18} />
-                    {!collapsed && <span>Expert · Vikram</span>}
+                    {!collapsed && <span>Expert · Rahul</span>}
                 </button>
             </div>
 

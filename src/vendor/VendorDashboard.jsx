@@ -21,12 +21,16 @@ import Profilemangement from './Profilemangement';
 import Teammanagement from './Teammanagement';
 import Registration  from './Registration';
 import Payments from './Payments';
+import Erpdashbord from './Erpdashbord';
+import Inventry from './Inventry'
+import Maintance from './Maintance'
+import Quilty from './Quilty'
 // import Salesdata from "./Salesdata";
 // import Quotations from "./Quotations";
 // import Orders from "./Orders";
 // import Billing from "./Billing";
 // import Payments from "./Payments";
-// import Operators from "./Operators";
+import Operatorsvendor from "./Operatorsvendor";
 // import Experts from "./Experts";
 // import Inventory from "./Inventory";
 // import Maintenance from "./Maintenance";
@@ -77,6 +81,16 @@ export default function VendorDashboard() {
                     <Route path="/Teammanagement"element={<Teammanagement/>}/>
                     <Route path="Registration"element={<Registration />}/>
                     <Route path="/Payments" element={<Payments/>}/>
+                    <Route path="/Erpdashbord"element={<Erpdashbord/>}/>
+                    <Route path="/Operatorsvendor"element={<Operatorsvendor/>}/>
+                    <Route path="/Inventry"element={<Inventry/>}/>
+                     <Route path="/Maintance"element={<Maintance/>}/>
+                     <Route path="/Quilty"element={<Quilty/>}/>
+                     
+
+                    
+
+                    
 
                     {/* <Route path="salesdata" element={<Salesdata />} /> */}
                 </Routes>

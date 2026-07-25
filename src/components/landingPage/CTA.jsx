@@ -18,7 +18,11 @@ export default function CTA() {
                         Start Your Prototype
                     </Link>
 
-                   
+                    {/* <a href="#dashboard"
+                        className="border border-white/30 font-semibold px-6 py-3 rounded-xl hover:bg-white/10 transition"
+                    >
+                        See Innovator Dashboard
+                    </a> */}
                 </div>
             </div>
         </section>

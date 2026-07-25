@@ -10,6 +10,8 @@ export const UPCOMING_BOOKINGS = [
         price: 1500,
         status: "upcoming",
         location: "Online",
+        mailid: "ananya.reddy@iittp.ac.in",
+        mobile: "+91 98765 43210",
     },
     {
         id: "b2",
@@ -22,6 +24,8 @@ export const UPCOMING_BOOKINGS = [
         price: 1800,
         status: "upcoming",
         location: "Online",
+        mailid: "karthik.iyer@iiits.in",
+        mobile: "+91 98450 12345",
     },
     {
         id: "b3",
@@ -34,6 +38,8 @@ export const UPCOMING_BOOKINGS = [
         price: 2200,
         status: "confirmed",
         location: "Online",
+        mailid: "rahul.varma@ashokleyland.com",
+        mobile: "+91 97890 11223",
     },
 ];
 
@@ -49,6 +55,8 @@ export const ORDER_HISTORY = [
         price: 1200,
         status: "completed",
         myRating: 5,
+        mailid: "meera.sundaram@apic.in",
+        mobile: "+91 99887 65432",
     },
     {
         id: "h2",
@@ -61,6 +69,8 @@ export const ORDER_HISTORY = [
         price: 1500,
         status: "completed",
         myRating: 4,
+        mailid: "ananya.reddy@iittp.ac.in",
+        mobile: "+91 98765 43210",
     },
     {
         id: "h3",
@@ -73,6 +83,8 @@ export const ORDER_HISTORY = [
         price: 1800,
         status: "cancelled",
         myRating: null,
+        mailid: "karthik.iyer@iiits.in",
+        mobile: "+91 98450 12345",
     },
 ];
 

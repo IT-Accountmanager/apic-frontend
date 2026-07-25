@@ -373,13 +373,15 @@ import {
 
 const discoverLinks = [
   { to: "/app/facilities", label: "Facilities", icon: Compass },
+  { to: "/app/orders", label: "Orders", icon: ShoppingCart },
+
   // { to: "/app/machines", label: "Machines", icon: Cpu },
   { to: "/app/experts", label: "Experts", icon: Users },
+  { to: "/app/bookings", label: "Bookings", icon: Calendar },
 ];
 
 const manageLinks = [
   // { to: "/app/quotations", label: "Quotations", icon: FileText, badge: 2 },
-  { to: "/app/orders", label: "Orders", icon: ShoppingCart },
   // { to: "/app/promotions", label: "Promotions", icon: BadgePercent },
   { to: "/app/payments", label: "Payments", icon: CreditCard },
   // { to: "/app/documents", label: "Documents", icon: File },

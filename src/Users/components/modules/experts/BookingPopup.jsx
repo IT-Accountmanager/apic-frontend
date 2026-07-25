@@ -925,10 +925,10 @@ export default function BookingPopup({ expert, onClose, onSubmit }) {
               onChange={(e) => setDurationMinutes(parseInt(e.target.value))}
               className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             >
-              <option value={30}>30 minutes (1 session) - ₹{consultationFee}</option>
-              <option value={60}>60 minutes (2 sessions) - ₹{consultationFee * 2}</option>
-              <option value={90}>90 minutes (3 sessions) - ₹{consultationFee * 3}</option>
-              <option value={120}>120 minutes (4 sessions) - ₹{consultationFee * 4}</option>
+              <option value={30}>30 minutes  </option>
+              <option value={60}>60 minutes </option>
+              <option value={90}>90 minutes </option>
+              <option value={120}>120 minutes </option>
             </select>
           </div>
 

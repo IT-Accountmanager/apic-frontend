@@ -181,6 +181,14 @@ import {
     Menu,
     UserPlus,
     BarChart3,
+    Users,
+    UserCog,
+    Package,
+    Wrench,
+    ShieldCheck,
+    Truck,
+
+
 
 
 } from "lucide-react";
@@ -199,11 +207,11 @@ export default function Sidebar({ collapsed, setCollapsed, basePath = "/admin" }
         path: `${basePath}`,
         end: true,
       },
-      {
-        icon: Lightbulb,
-        label: "Profile Management",
-        path: `${basePath}/Profilemangement`,
-      },
+      // {
+      //   icon: Lightbulb,
+      //   label: "Profile Management",
+      //   path: `${basePath}/Profilemangement`,
+      // },
     ],
   },
 
@@ -215,18 +223,53 @@ export default function Sidebar({ collapsed, setCollapsed, basePath = "/admin" }
         label: "Team Management",
         path: `${basePath}/Teammanagement`,
       },
-      {
-        icon: UserPlus,
-        label: "Registration",
-        path: `${basePath}/Registration`,
-      },
+    //   {
+    //     icon: UserPlus,
+    //     label: "Erp",
+    //     path: `${basePath}/Erpdashbord`,
+    //   },
       {
         icon: Cpu,
-        label: "Facilities",
+        label: "Machine",
         path: `${basePath}/FacilitiesManagement`,
       },
 
       
+    ],
+  },
+  {
+  
+    items: [
+      {
+        icon: Users,
+        label: "Operators",
+        path: `${basePath}/Operatorsvendor`,
+      },
+      // {
+      //   icon: UserCog,
+      //   label: "Experts",
+      //   path: `${basePath}/experts`,
+      // },
+      {
+        icon: Package,
+        label: "Inventory",
+        path: `${basePath}/Inventry`,
+      },
+      {
+        icon: Wrench,
+        label: "Maintenance",
+        path: `${basePath}/Maintance`,
+      },
+      {
+        icon: ShieldCheck,
+        label: "Quality",
+        path: `${basePath}/Quilty`,
+      },
+      // {
+      //   icon: Truck,
+      //   label: "Logistics",
+      //   path: `${basePath}/logistics`,
+      // },
     ],
   },
 
@@ -247,6 +290,11 @@ export default function Sidebar({ collapsed, setCollapsed, basePath = "/admin" }
         icon: FaPaypal,
         label: "Payments",
         path: `${basePath}/Payments`,
+      },
+      {
+        icon: UserPlus,
+        label: "Registration",
+        path: `${basePath}/Registration`,
       },
       {
         icon: BarChart3,

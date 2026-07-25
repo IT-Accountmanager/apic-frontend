@@ -23,7 +23,7 @@ import {
   Award
 } from 'lucide-react';
 import './WhyConsultFirst.css';
-import CTA from'./CTA';
+
 
 const WhyConsultFirst = () => {
   const withoutExpert = [
@@ -172,10 +172,7 @@ const WhyConsultFirst = () => {
           </div>
         </div>
 
-        {/* ========== CTA SECTION ========== */}
-       <CTA/>
-
-        {/* ========== STATS BAR ========== */}
+     
         
       </div>
     </section>

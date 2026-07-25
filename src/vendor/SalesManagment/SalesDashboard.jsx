@@ -1,63 +1,131 @@
-import React, { useState, useEffect } from "react";
-import "./SalseQuotation.css";
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { quotationService } from '../../service/Vendorservisefile/quotationService.jsx';
+import { inquiryService } from '../../service/Vendorservisefile/inquiryService';
+import './SalseQuotation.css';
 
 const InquiryComponent = () => {
   // State for inquiries data
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+  const [submitting, setSubmitting] = useState(false);
+
   // State for popup visibility and selected inquiry
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [selectedInquiry, setSelectedInquiry] = useState(null);
-  
+
   // State for view modal
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [viewInquiry, setViewInquiry] = useState(null);
+
+  const [sentQuotations, setSentQuotations] = useState(() => {
+    const saved = localStorage.getItem("sentQuotations");
+    return saved ? JSON.parse(saved) : {};
+  });
 
   // State for form data
   const [formData, setFormData] = useState({
     subject: "",
     amount: "",
-    validity: "14 days",
+    validity: "",
     message: "",
-    attachment: "",
+    document: null,
+    documentName: "",
+    deliveryDays: ""
   });
 
-  // State for sent status
-  const [sentInquiries, setSentInquiries] = useState({});
+  // File input ref
+  const fileInputRef = useRef(null);
 
-  // View mode: 'grid' or 'table'
-  const [viewMode, setViewMode] = useState('grid');
+  // Vendor ID
+  const VENDOR_ID = 1;
 
-  // Fetch inquiries from API
+  // Fetch inquiries
   useEffect(() => {
-    const fetchInquiries = async () => {
+    const fetchData = async () => {
       try {
         setLoading(true);
-        const response = await fetch('http://staging.maamaas.com:8080/protohub/api/user/enquiry/getAll');
-        if (!response.ok) {
-          throw new Error('Failed to fetch inquiries');
-        }
-        const data = await response.json();
-        // Filter out inquiries with empty project name or null values
-        const filteredData = data.filter(item => item.projectName && item.projectName.trim() !== '');
+
+        // Fetch all inquiries
+        const inquiriesData = await inquiryService.getAllInquiries();
+
+        const filteredData = inquiriesData.filter(
+          (item) => item.projectName && item.projectName.trim() !== ""
+        );
+
         setInquiries(filteredData);
+
+        // Load sent quotations from localStorage
+        const localSent = JSON.parse(
+          localStorage.getItem("sentQuotations") || "{}"
+        );
+
+        try {
+          // Fetch quotations from API
+          const quotationsData = await quotationService.getVendorQuotations(
+            VENDOR_ID
+          );
+
+          const sentMap = {};
+
+          if (Array.isArray(quotationsData)) {
+            quotationsData.forEach((quote) => {
+              if (quote.enquiryId) {
+                sentMap[quote.enquiryId] = true;
+              }
+            });
+          }
+
+          // Merge API + LocalStorage
+          const mergedSent = {
+            ...localSent,
+            ...sentMap,
+          };
+
+          setSentQuotations(mergedSent);
+
+          localStorage.setItem(
+            "sentQuotations",
+            JSON.stringify(mergedSent)
+          );
+        } catch (quoteError) {
+          console.log(
+            "Could not fetch quotations, using localStorage only"
+          );
+
+          // Use only localStorage if API fails
+          setSentQuotations(localSent);
+        }
+
         setLoading(false);
       } catch (err) {
-        setError(err.message);
+        console.error(err);
+
+        setError(err.message || "Failed to load inquiries");
+
         setLoading(false);
       }
     };
 
-    fetchInquiries();
+    fetchData();
   }, []);
 
   // Format date
   const formatDate = (dateString) => {
     if (!dateString) return 'N/A';
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    return date.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+  };
+
+  // Format date for API
+  const formatDateForApi = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toISOString().split('T')[0];
   };
 
   // Format budget range
@@ -127,12 +195,18 @@ const InquiryComponent = () => {
   // Handlers
   const handleOpenPopup = (inquiry) => {
     setSelectedInquiry(inquiry);
+    const today = new Date();
+    const validUntil = new Date(today);
+    validUntil.setDate(today.getDate() + 14);
+
     setFormData({
       subject: `Quotation: ${inquiry.projectName}`,
-      amount: inquiry.expectedBudgetRange ? '0' : '',
-      validity: "14 days",
+      amount: '',
+      validity: formatDateForApi(validUntil),
       message: `Dear Customer,\n\nThank you for your inquiry regarding "${inquiry.projectName}".\n\nWe are pleased to provide you with our quotation. Please find the details below and let us know if you have any questions.\n\nLooking forward to working with you!`,
-      attachment: `quotation_${inquiry.id}.pdf`,
+      document: null,
+      documentName: "",
+      deliveryDays: "20"
     });
     setIsPopupOpen(true);
   };
@@ -140,6 +214,18 @@ const InquiryComponent = () => {
   const handleClosePopup = () => {
     setIsPopupOpen(false);
     setSelectedInquiry(null);
+    setFormData({
+      subject: "",
+      amount: "",
+      validity: "",
+      message: "",
+      document: null,
+      documentName: "",
+      deliveryDays: ""
+    });
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   const handleOpenViewModal = (inquiry) => {
@@ -157,17 +243,143 @@ const InquiryComponent = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert(
-      `✅ Quotation sent successfully!\n\nTo: ${selectedInquiry.projectName}\nSubject: ${formData.subject}\nAmount: $${formData.amount}\nValidity: ${formData.validity}\nMessage: ${formData.message}\nAttachment: ${formData.attachment || "None"}`
-    );
-    setSentInquiries((prev) => ({
-      ...prev,
-      [selectedInquiry.id]: true,
-    }));
-    handleClosePopup();
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      // Validate file type
+      const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      if (!validTypes.includes(file.type) && !file.name.endsWith('.pdf') && !file.name.endsWith('.doc') && !file.name.endsWith('.docx')) {
+        alert('Please upload a PDF or Word document.');
+        e.target.value = '';
+        return;
+      }
+
+      // Validate file size (max 10MB)
+      if (file.size > 10 * 1024 * 1024) {
+        alert('File size should be less than 10MB.');
+        e.target.value = '';
+        return;
+      }
+
+      setFormData(prev => ({
+        ...prev,
+        document: file,
+        documentName: file.name
+      }));
+    }
   };
+
+  const handleRemoveFile = () => {
+    setFormData(prev => ({
+      ...prev,
+      document: null,
+      documentName: ""
+    }));
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!selectedInquiry) return;
+
+    // Validation
+    if (!formData.amount || Number(formData.amount) <= 0) {
+      alert("Please enter a valid quotation amount.");
+      return;
+    }
+
+    try {
+      setSubmitting(true);
+
+      // Prepare quotation data
+      const quotationData = {
+        enquiryId: selectedInquiry.id,
+        vendorId: VENDOR_ID,
+        quotationAmount: Number(formData.amount),
+        estimatedDeliveryDays: Number(formData.deliveryDays) || 20,
+        validUntil:
+          formData.validity ||
+          new Date(Date.now() + 14 * 24 * 60 * 60 * 1000)
+            .toISOString()
+            .split("T")[0],
+        message:
+          formData.message ||
+          `Quotation for ${selectedInquiry.projectName}`,
+      };
+
+      // Send quotation
+      const response = await quotationService.sendQuotation(
+        quotationData,
+        formData.document
+      );
+
+      console.log("Quotation Response:", response);
+
+      // Update sent quotations
+      const updatedSent = {
+        ...sentQuotations,
+        [selectedInquiry.id]: true,
+      };
+
+      setSentQuotations(updatedSent);
+
+      // Save in localStorage
+      localStorage.setItem(
+        "sentQuotations",
+        JSON.stringify(updatedSent)
+      );
+
+      // Success message
+      alert(
+        `✅ Quotation Sent Successfully!
+
+Project: ${selectedInquiry.projectName}
+
+Amount: ₹${quotationData.quotationAmount}
+
+Delivery Days: ${quotationData.estimatedDeliveryDays}
+
+Valid Until: ${quotationData.validUntil}
+
+${
+  formData.document
+    ? `Document: ${formData.document.name}`
+    : "No Document Attached"
+}`
+      );
+
+      // Close popup
+      handleClosePopup();
+    } catch (error) {
+      console.error("Quotation Error:", error);
+
+      alert(
+        "❌ Failed to send quotation.\n\n" +
+          (error.message || "Something went wrong.")
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // Reload data
+  const reloadData = useCallback(async () => {
+    try {
+      setLoading(true);
+      const inquiriesData = await inquiryService.getAllInquiries();
+      const filteredData = inquiriesData.filter(item =>
+        item.projectName && item.projectName.trim() !== ''
+      );
+      setInquiries(filteredData);
+      setLoading(false);
+    } catch (err) {
+      setError(err.message);
+      setLoading(false);
+    }
+  }, []);
 
   if (loading) {
     return (
@@ -186,8 +398,8 @@ const InquiryComponent = () => {
         <div className="error-message">
           <i className="fas fa-exclamation-circle"></i>
           <p>Error: {error}</p>
-          <button onClick={() => window.location.reload()} className="btn btn-retry">
-            Retry
+          <button onClick={reloadData} className="btn btn-retry">
+            <i className="fas fa-sync"></i> Retry
           </button>
         </div>
       </div>
@@ -196,25 +408,16 @@ const InquiryComponent = () => {
 
   return (
     <div className="inquiry-container">
-      {/* Header with View Toggle */}
+      {/* Header */}
       <div className="inquiry-page-header">
         <h1 className="page-title">
           <i className="fas fa-file-invoice"></i>
           Customer Inquiries
           <span className="inquiry-count">{inquiries.length} inquiries</span>
         </h1>
-        <div className="view-toggle">
-          <button 
-            className={`toggle-btn ${viewMode === 'grid' ? 'active' : ''}`}
-            onClick={() => setViewMode('grid')}
-          >
-            <i className="fas fa-th"></i> Grid
-          </button>
-          <button 
-            className={`toggle-btn ${viewMode === 'table' ? 'active' : ''}`}
-            onClick={() => setViewMode('table')}
-          >
-            <i className="fas fa-table"></i> Table
+        <div className="header-actions">
+          <button className="btn btn-refresh" onClick={reloadData} title="Refresh">
+            <i className="fas fa-sync"></i> Refresh
           </button>
         </div>
       </div>
@@ -223,134 +426,64 @@ const InquiryComponent = () => {
         <div className="no-inquiries">
           <i className="fas fa-inbox"></i>
           <p>No inquiries found</p>
+          <button className="btn btn-primary" onClick={reloadData}>
+            <i className="fas fa-sync"></i> Refresh
+          </button>
         </div>
       ) : (
-        <>
-          {/* Grid View */}
-          {viewMode === 'grid' && (
-            <div className="inquiry-grid">
+        <div className="table-responsive">
+          <table className="inquiry-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Project Name</th>
+                <th>Quantity</th>
+                <th>Category</th>
+                <th>Budget</th>
+                <th>Delivery Date</th>
+                <th>Processes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
               {inquiries.map((inquiry) => (
-                <div key={inquiry.id} className="inquiry-card">
-                  {/* Header */}
-                  <div className="inquiry-header">
-                    <h3 className="inquiry-title">
-                      <i className="fas fa-file-invoice"></i>
-                      #{inquiry.id}
-                    </h3>
-                    <span className="inquiry-badge">
-                      <i className="far fa-clock"></i> {inquiry.developmentStage ? formatStage(inquiry.developmentStage) : 'New'}
-                    </span>
-                  </div>
-
-                  {/* Inquiry Details */}
-                  <div className="inquiry-detail">
-                    <div className="detail-item">
-                      <span className="detail-label">
-                        <i className="fas fa-project-diagram"></i> Project
-                      </span>
-                      <span className="detail-value">{inquiry.projectName}</span>
-                    </div>
-                    <div className="detail-item">
-                      <span className="detail-label">
-                        <i className="fas fa-boxes"></i> Quantity
-                      </span>
-                      <span className="detail-value">{inquiry.requiredQuantity || 'N/A'} units</span>
-                    </div>
-                    <div className="detail-item">
-                      <span className="detail-label">
-                        <i className="fas fa-calendar-check"></i> Delivery
-                      </span>
-                      <span className="detail-value">{formatDate(inquiry.targetDeliveryDate)}</span>
-                    </div>
-                    <div className="detail-item">
-                      <span className="detail-label">
-                        <i className="fas fa-money-bill-wave"></i> Budget
-                      </span>
-                      <span className="detail-value">{formatBudget(inquiry.expectedBudgetRange)}</span>
-                    </div>
-                    <div className="detail-item">
-                      <span className="detail-label">
-                        <i className="fas fa-tag"></i> Category
-                      </span>
-                      <span className="detail-value">{formatCategory(inquiry.productCategory)}</span>
-                    </div>
-                    <div className="detail-item">
-                      <span className="detail-label">
-                        <i className="fas fa-industry"></i> Process
-                      </span>
-                      <span className="detail-value">{formatProcesses(inquiry.manufacturingProcesses)}</span>
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="action-bar">
-                    <button className="btn btn-view" onClick={() => handleOpenViewModal(inquiry)}>
-                      <i className="fas fa-eye"></i> View
-                    </button>
-                    {sentInquiries[inquiry.id] ? (
-                      <span className="btn btn-sent">
-                        <i className="fas fa-check-circle"></i> Sent
-                      </span>
-                    ) : (
-                      <button className="btn btn-send" onClick={() => handleOpenPopup(inquiry)}>
-                        <i className="fas fa-paper-plane"></i> Send Quote
+                <tr key={inquiry.id}>
+                  <td data-label="ID">#{inquiry.id}</td>
+                  <td data-label="Project Name" className="project-name-cell">{inquiry.projectName}</td>
+                  <td data-label="Quantity">{inquiry.requiredQuantity || 'N/A'} units</td>
+                  <td data-label="Category">{formatCategory(inquiry.productCategory)}</td>
+                  <td data-label="Budget">{formatBudget(inquiry.expectedBudgetRange)}</td>
+                  <td data-label="Delivery Date">{formatDate(inquiry.targetDeliveryDate)}</td>
+                  <td data-label="Processes" className="processes-cell">{formatProcesses(inquiry.manufacturingProcesses)}</td>
+                  <td data-label="Actions">
+                    <div className="table-actions">
+                      <button
+                        className="btn btn-view"
+                        onClick={() => handleOpenViewModal(inquiry)}
+                        title="View inquiry details"
+                      >
+                        <i className="fas fa-eye"></i> View
                       </button>
-                    )}
-                  </div>
-                </div>
+                      {sentQuotations[inquiry.id] ? (
+                        <span className="btn btn-sent" title="Quotation already sent">
+                          <i className="fas fa-check-circle"></i> Sent
+                        </span>
+                      ) : (
+                        <button
+                          className="btn btn-send"
+                          onClick={() => handleOpenPopup(inquiry)}
+                          title="Send quotation"
+                        >
+                          <i className="fas fa-paper-plane"></i> Send Quote
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
               ))}
-            </div>
-          )}
-
-          {/* Table View */}
-          {viewMode === 'table' && (
-            <div className="table-responsive">
-              <table className="inquiry-table">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Project Name</th>
-                    <th>Quantity</th>
-                    <th>Category</th>
-                    <th>Budget</th>
-                    <th>Delivery Date</th>
-                    <th>Processes</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {inquiries.map((inquiry) => (
-                    <tr key={inquiry.id}>
-                      <td>#{inquiry.id}</td>
-                      <td className="project-name-cell">{inquiry.projectName}</td>
-                      <td>{inquiry.requiredQuantity || 'N/A'}</td>
-                      <td>{formatCategory(inquiry.productCategory)}</td>
-                      <td>{formatBudget(inquiry.expectedBudgetRange)}</td>
-                      <td>{formatDate(inquiry.targetDeliveryDate)}</td>
-                      <td className="processes-cell">{formatProcesses(inquiry.manufacturingProcesses)}</td>
-                      <td>
-                        <div className="table-actions">
-                          <button className="btn btn-view-small" onClick={() => handleOpenViewModal(inquiry)}>
-                            <i className="fas fa-eye"></i>
-                          </button>
-                          {sentInquiries[inquiry.id] ? (
-                            <span className="btn btn-sent-small">
-                              <i className="fas fa-check-circle"></i>
-                            </span>
-                          ) : (
-                            <button className="btn btn-send-small" onClick={() => handleOpenPopup(inquiry)}>
-                              <i className="fas fa-paper-plane"></i>
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </>
+            </tbody>
+          </table>
+        </div>
       )}
 
       {/* View Modal */}
@@ -459,7 +592,7 @@ const InquiryComponent = () => {
               <button className="btn btn-cancel" onClick={handleCloseViewModal}>
                 Close
               </button>
-              {!sentInquiries[viewInquiry.id] && (
+              {!sentQuotations[viewInquiry.id] && (
                 <button className="btn btn-submit" onClick={() => {
                   handleCloseViewModal();
                   handleOpenPopup(viewInquiry);
@@ -472,7 +605,7 @@ const InquiryComponent = () => {
         </div>
       )}
 
-      {/* Send Quotation Popup */}
+      {/* Send Quotation Popup with PDF Upload */}
       {isPopupOpen && selectedInquiry && (
         <div className="popup-overlay" onClick={handleClosePopup}>
           <div className="popup-card" onClick={(e) => e.stopPropagation()}>
@@ -485,7 +618,6 @@ const InquiryComponent = () => {
               </button>
             </div>
 
-            {/* Quotation Preview */}
             <div className="quotation-preview">
               <div className="preview-row">
                 <strong><i className="fas fa-arrow-right"></i> Project:</strong>
@@ -529,39 +661,58 @@ const InquiryComponent = () => {
                   onChange={handleInputChange}
                   className="form-input"
                   placeholder="Quotation subject"
+                  required
                 />
+              </div>
+
+              <div className="form-row">
+                <div className="form-group half">
+                  <label className="form-label">
+                    <i className="fas fa-rupee-sign"></i> Amount (₹)
+                  </label>
+                  <input
+                    type="number"
+                    name="amount"
+                    value={formData.amount}
+                    onChange={handleInputChange}
+                    className="form-input"
+                    placeholder="e.g. 2450"
+                    step="0.01"
+                    required
+                    min="0"
+                  />
+                </div>
+
+                <div className="form-group half">
+                  <label className="form-label">
+                    <i className="fas fa-calendar-alt"></i> Valid Until
+                  </label>
+                  <input
+                    type="date"
+                    name="validity"
+                    value={formData.validity}
+                    onChange={handleInputChange}
+                    className="form-input"
+                    required
+                    min={new Date().toISOString().split('T')[0]}
+                  />
+                </div>
               </div>
 
               <div className="form-group">
                 <label className="form-label">
-                  <i className="fas fa-dollar-sign"></i> Amount (USD)
+                  <i className="fas fa-clock"></i> Estimated Delivery Days
                 </label>
                 <input
                   type="number"
-                  name="amount"
-                  value={formData.amount}
+                  name="deliveryDays"
+                  value={formData.deliveryDays}
                   onChange={handleInputChange}
                   className="form-input"
-                  placeholder="e.g. 2450"
-                  step="0.01"
+                  placeholder="e.g. 20"
+                  required
+                  min="1"
                 />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">
-                  <i className="fas fa-clock"></i> Validity
-                </label>
-                <select
-                  name="validity"
-                  value={formData.validity}
-                  onChange={handleInputChange}
-                  className="form-input"
-                >
-                  <option value="7 days">7 days</option>
-                  <option value="14 days">14 days</option>
-                  <option value="30 days">30 days</option>
-                  <option value="60 days">60 days</option>
-                </select>
               </div>
 
               <div className="form-group">
@@ -574,21 +725,47 @@ const InquiryComponent = () => {
                   onChange={handleInputChange}
                   className="form-input form-textarea"
                   placeholder="Add a note for the client..."
+                  rows="4"
                 />
               </div>
 
+              {/* PDF Upload Section */}
               <div className="form-group">
                 <label className="form-label">
-                  <i className="fas fa-paperclip"></i> Attach (optional)
+                  <i className="fas fa-paperclip"></i> Attach Document (PDF/Word)
                 </label>
-                <input
-                  type="text"
-                  name="attachment"
-                  value={formData.attachment}
-                  onChange={handleInputChange}
-                  className="form-input"
-                  placeholder="PDF, DOC, or link"
-                />
+                <div className="file-upload-container">
+                  <div className="file-upload-area">
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      onChange={handleFileChange}
+                      className="file-input"
+                      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    />
+                    <div className="file-upload-placeholder">
+                      <i className="fas fa-cloud-upload-alt"></i>
+                      <p>Click or drag to upload document</p>
+                      <span className="file-hint">PDF, DOC, DOCX (Max 10MB)</span>
+                    </div>
+                  </div>
+
+                  {formData.documentName && (
+                    <div className="file-info">
+                      <div className="file-name">
+                        <i className="fas fa-file-pdf"></i>
+                        <span>{formData.documentName}</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn-remove-file"
+                        onClick={handleRemoveFile}
+                      >
+                        <i className="fas fa-times"></i>
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div className="form-actions">
@@ -596,11 +773,24 @@ const InquiryComponent = () => {
                   type="button"
                   className="btn btn-cancel"
                   onClick={handleClosePopup}
+                  disabled={submitting}
                 >
                   Cancel
                 </button>
-                <button type="submit" className="btn btn-submit">
-                  <i className="fas fa-paper-plane"></i> Send Quotation
+                <button
+                  type="submit"
+                  className="btn btn-submit"
+                  disabled={submitting}
+                >
+                  {submitting ? (
+                    <>
+                      <i className="fas fa-spinner fa-spin"></i> Sending...
+                    </>
+                  ) : (
+                    <>
+                      <i className="fas fa-paper-plane"></i> Send Quotation
+                    </>
+                  )}
                 </button>
               </div>
             </form>

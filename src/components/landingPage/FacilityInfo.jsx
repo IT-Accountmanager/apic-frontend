@@ -1,192 +1,194 @@
-// FacilityInfo.jsx
-import React from 'react';
-import { 
-  Building2, 
-  Factory, 
-  Users, 
-  Rocket, 
-  ArrowRight, 
-  Search, 
-  Briefcase, 
-  Sparkles,
-  CheckCircle,
-  Zap,
-  Globe,
-  Shield,
-  TrendingUp,
-  Award,
-  Cpu
-} from 'lucide-react';
-import './FacilityInfo.css';
+import React from "react";
 
-const FacilityInfo = () => {
+export default function FacilityFeaturesSection() {
+  const features = [
+    {
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f7941d" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      ),
+      title: "Get discovered",
+      desc: "Showcase your facility and capabilities to innovators, startups, industries and government organisations.",
+    },
+    {
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f7941d" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4.5 16.5c-1.5 1.5-2 5-2 5s3.5-.5 5-2c.8-.8 1-2 1-2s-1.2.2-2 1c0 0-.5-2 1-3.5" />
+          <path d="M14 12l6-6c.9-.9 1.5-2.5 1.5-4 0 0-3.1.6-4 1.5l-6 6" />
+          <path d="M12 15c-1.5-1.5-3-2-3-2s.5 3 2 4.5c1.7 1.7 4.5 2 4.5 2s-.3-2.8-2-4.5" />
+          <path d="M9 9c-1.5-1.5-3.5-1-3.5-1s-.5 2 1 3.5c1.5 1.5 3.5 1 3.5 1" />
+        </svg>
+      ),
+      title: "Get new business opportunities",
+      desc: "Receive relevant prototype RFQs based on your machines, technologies and registered capabilities.",
+    },
+    {
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f7941d" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      ),
+      title: "Manage everything digitally",
+      desc: "Handle quotations, projects, work orders, teams, payments and facility utilisation from one platform.",
+    },
+  ];
+
   return (
-    <section className="facility-info">
-      <div className="facility-container">
-        {/* ========== HERO SECTION ========== */}
-        <div className="facility-hero">
-          {/* Left Side - Text */}
-          <div className="facility-hero-left">
-            <div className="facility-badge">
-              <Sparkles size={16} className="facility-badge-icon" />
-              <span>For Facilities</span>
-            </div>
+    <section className="facility-features-section">
+      <style>{`
+        .facility-features-section {
+          width: 100%;
+          background: linear-gradient(180deg, #f7f9fd 0%, #eef1f8 100%);
+          font-family: 'Inter', 'Segoe UI', sans-serif;
+          box-sizing: border-box;
+          padding: 30px 0;
+        }
+        .ff-wrap {
+          width: 100%;
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 32px;
+          display: grid;
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 56px;
+          align-items: center;
+          box-sizing: border-box;
+        }
+        .ff-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          padding: 9px 18px;
+          border-radius: 999px;
+          background: #fdecd3;
+          font-family: 'Sora', 'Segoe UI', sans-serif;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          color: #0b1330;
+        }
+        .ff-eyebrow-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #f7941d;
+          flex-shrink: 0;
+        }
+        .ff-heading {
+          font-family: 'Sora', 'Segoe UI', sans-serif;
+          font-weight: 800;
+          font-size: clamp(1.9rem, 5vw, 3.4rem);
+          line-height: 1.14;
+          letter-spacing: -0.02em;
+          color: #0b1330;
+          margin-top: 24px;
+        }
+        .ff-accent { color: #f7941d; }
+        .ff-paragraph {
+          margin-top: 24px;
+          max-width: 560px;
+          font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+          line-height: 1.75;
+          color: #5a6280;
+        }
+        .ff-card-col {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+        }
+        .ff-card {
+          background: #ffffff;
+          border: 1px solid #e7eaf3;
+          border-radius: 18px;
+          padding: 28px 30px;
+          box-shadow: 0 20px 40px -28px rgba(11,19,48,0.18);
+          box-sizing: border-box;
+        }
+        .ff-icon-box {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          background: #0b1330;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 20px;
+        }
+        .ff-card-title {
+          font-family: 'Sora', 'Segoe UI', sans-serif;
+          font-weight: 700;
+          font-size: 1.2rem;
+          color: #0b1330;
+          margin: 0;
+        }
+        .ff-card-desc {
+          margin-top: 10px;
+          font-size: 0.98rem;
+          line-height: 1.65;
+          color: #6b7290;
+        }
 
-            <h1 className="facility-hero-title">
-              <span className="facility-hero-title-line1">What is APIC</span>
-              <span className="facility-hero-title-line2">ProtoHub for Facilities?</span>
-            </h1>
+        /* Stack the two columns once there isn't room to sit side by side */
+        @media (max-width: 900px) {
+          .ff-wrap {
+            grid-template-columns: 1fr;
+            gap: 40px;
+          }
+          .ff-paragraph { max-width: 100%; }
+        }
 
-            <div className="facility-hero-content">
-              <h2 className="facility-hero-subtitle">
-                Your facility. Your machines. <span>More opportunities.</span>
-              </h2>
+        @media (max-width: 600px) {
+          .facility-features-section { padding: 48px 0; }
+          .ff-wrap { padding: 0 20px; gap: 32px; }
+          .ff-card { padding: 24px 22px; }
+        }
+      `}</style>
 
-              <p className="facility-hero-description">
-                Many manufacturing facilities have advanced machines, skilled teams and 
-                valuable technical capabilities — but their capacity is not always fully utilised.
-              </p>
+      <div className="ff-wrap">
+        {/* LEFT */}
+        <div>
+          <span className="ff-eyebrow">
+            <span className="ff-eyebrow-dot" />
+            WHAT IS APIC PROTOHUB FOR FACILITIES?
+          </span>
 
-              <p className="facility-hero-description">
-                APIC ProtoHub creates a digital bridge between these capabilities and 
-                innovators who need access to manufacturing infrastructure. Register your 
-                facility to showcase capabilities to a larger innovation ecosystem and 
-                take on prototype development opportunities.
-              </p>
-            </div>
+          <h2 className="ff-heading">
+            Your facility. Your
+            <br />
+            machines. <span className="ff-accent">More</span>
+            <br />
+            <span className="ff-accent">opportunities.</span>
+          </h2>
 
-            {/* CTA Buttons */}
-            <div className="facility-hero-cta">
-              <button className="facility-cta-primary">
-                <Building2 size={18} />
-                <span>Register Your Facility</span>
-                <ArrowRight size={18} className="facility-cta-arrow" />
-              </button>
-              <button className="facility-cta-secondary">
-                <Users size={18} />
-                <span>Learn More</span>
-              </button>
-            </div>
-          </div>
+          <p className="ff-paragraph">
+            Many manufacturing facilities have advanced machines, skilled
+            teams and valuable technical capabilities — but their capacity is
+            not always fully utilised.
+          </p>
 
-          {/* Right Side - Image/Stats */}
-          <div className="facility-hero-right">
-            <div className="facility-hero-image-wrapper">
-              <img
-                src="https://images.unsplash.com/photo-1581092335871-5f2b5e17cd7a?w=800&h=600&fit=crop&crop=center&auto=format&q=80"
-                alt="Modern manufacturing facility"
-                className="facility-hero-image"
-                loading="lazy"
-              />
-              
-              {/* Floating Stats Card */}
-              <div className="facility-float-stats">
-                <div className="facility-float-stat-item">
-                  <p className="facility-float-stat-value">50+</p>
-                  <p className="facility-float-stat-label">Facilities</p>
-                </div>
-                <div className="facility-float-stat-divider"></div>
-                <div className="facility-float-stat-item">
-                  <p className="facility-float-stat-value">150+</p>
-                  <p className="facility-float-stat-label">Machines</p>
-                </div>
-                <div className="facility-float-stat-divider"></div>
-                <div className="facility-float-stat-item">
-                  <p className="facility-float-stat-value">2.5K+</p>
-                  <p className="facility-float-stat-label">Innovators</p>
-                </div>
-              </div>
-
-              {/* Floating Badge */}
-              <div className="facility-float-badge">
-                <div className="facility-float-badge-icon">
-                  <Award size={18} />
-                </div>
-                <div>
-                  <p className="facility-float-badge-title">Verified</p>
-                  <p className="facility-float-badge-sub">Trusted Platform</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p className="ff-paragraph">
+            APIC ProtoHub creates a digital bridge between these capabilities
+            and innovators who need access to manufacturing infrastructure.
+            Register your facility to showcase capabilities to a larger
+            innovation ecosystem and take on prototype development
+            opportunities.
+          </p>
         </div>
 
-        {/* ========== BENEFITS SECTION ========== */}
-        <div className="facility-benefits">
-          <div className="facility-benefits-header">
-            <div className="facility-benefits-badge">
-              <Zap size={14} className="facility-badge-icon" />
-              <span>Why Join</span>
+        {/* RIGHT */}
+        <div className="ff-card-col">
+          {features.map((f, i) => (
+            <div className="ff-card" key={i}>
+              <div className="ff-icon-box">{f.icon}</div>
+              <h3 className="ff-card-title">{f.title}</h3>
+              <p className="ff-card-desc">{f.desc}</p>
             </div>
-            <h3 className="facility-benefits-title">
-              Unlock New Opportunities <span>for Your Facility</span>
-            </h3>
-          </div>
-
-          <div className="facility-benefits-grid">
-            {/* Benefit 1 */}
-            <div className="facility-benefit-card">
-              <div className="facility-benefit-icon-wrapper">
-                <div className="facility-benefit-icon">
-                  <Search size={24} />
-                </div>
-              </div>
-              <h4 className="facility-benefit-card-title">Get discovered</h4>
-              <p className="facility-benefit-card-desc">
-                Showcase your facility and capabilities to innovators, startups, 
-                industries and government organisations.
-              </p>
-              <div className="facility-benefit-tag">
-                <CheckCircle size={14} />
-                <span>Visibility</span>
-              </div>
-            </div>
-
-            {/* Benefit 2 */}
-            <div className="facility-benefit-card featured">
-              <div className="facility-benefit-icon-wrapper">
-                <div className="facility-benefit-icon">
-                  <Briefcase size={24} />
-                </div>
-              </div>
-              <h4 className="facility-benefit-card-title">Get new business opportunities</h4>
-              <p className="facility-benefit-card-desc">
-                Receive relevant prototype RFQs based on your machines, technologies 
-                and registered capabilities.
-              </p>
-              <div className="facility-benefit-tag">
-                <TrendingUp size={14} />
-                <span>Growth</span>
-              </div>
-              <div className="facility-benefit-featured-badge">Popular</div>
-            </div>
-
-            {/* Benefit 3 */}
-            <div className="facility-benefit-card">
-              <div className="facility-benefit-icon-wrapper">
-                <div className="facility-benefit-icon">
-                  <Globe size={24} />
-                </div>
-              </div>
-              <h4 className="facility-benefit-card-title">Global Network</h4>
-              <p className="facility-benefit-card-desc">
-                Connect with a larger innovation ecosystem and expand your 
-                facility's reach beyond local boundaries.
-              </p>
-              <div className="facility-benefit-tag">
-                <Shield size={14} />
-                <span>Trusted</span>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-
-        {/* ========== STATS BAR ========== */}
-        {/*   </div> */}
-        </div>
-    
+      </div>
     </section>
   );
-};
-
-export default FacilityInfo;
+}

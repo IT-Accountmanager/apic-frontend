@@ -11,7 +11,7 @@ import {
     AlertCircle,
     RefreshCw,
 } from "lucide-react";
-import { getExpertTickets } from "../service/Vendorservisefile/suportservises";
+import { getExpertTickets } from "../service/Vendorservisefile/suportservises.jsx";
 
 const TICKET_STATUS_STYLES = {
     Pending: "bg-amber-100 text-amber-700",

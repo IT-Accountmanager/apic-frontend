@@ -13,33 +13,33 @@ const features = [
 
 export default function Features() {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-20">
+    <section className="max-w-7xl mx-auto px-6 py-5">
 
-      <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 max-w-2xl">
-        How ProtoHub {" "}
-        <span className="bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">
-          works
-        </span>
-      </h2>
-      <p className="text-gray-600 max-w-xl mb-12">
-        From discovery to delivery — a complete digital operating system
-        for advanced prototyping.
-      </p>
+  <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 max-w-2xl">
+    How ProtoHub {" "}
+    <span className="bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">
+      works
+    </span>
+  </h2>
+  <p className="text-gray-600 max-w-xl mb-12">
+    From discovery to delivery — a complete digital operating system
+    for advanced prototyping.
+  </p>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {features.map(({ icon: Icon, bg, title, desc }) => (
-          <div
-            key={title}
-            className="border border-gray-100 rounded-2xl p-6 hover:shadow-lg transition"
-          >
-            <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${bg} flex items-center justify-center mb-4`}>
-              <Icon className="w-5 h-5 text-white" />
-            </div>
-            <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
-            <p className="text-sm text-gray-600">{desc}</p>
-          </div>
-        ))}
+  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {features.map(({ icon: Icon, bg, title, desc }) => (
+      <div
+        key={title}
+        className="border border-gray-100 rounded-2xl p-6 hover:shadow-lg transition"
+      >
+        <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${bg} flex items-center justify-center mb-4`}>
+          <Icon className="w-5 h-5 text-white" />
+        </div>
+        <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
+        <p className="text-sm text-gray-600">{desc}</p>
       </div>
-    </section>
+    ))}
+  </div>
+</section>
   );
 }

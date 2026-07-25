@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+
 // Slide 0: original Hero machine grid
 const machines = [
   { label: "3D Print", icon: Printer, bg: "from-sky-400 to-blue-500" },
@@ -43,7 +44,7 @@ const eventSlides = [
     description:
       "Hands-on with industrial FDM, SLA and metal printing. Certification included.",
     bg: "from-[#0c4a6e] via-[#0369a1] to-[#4c1d95]",
-    href: "/register",
+    href: "/events/3d-printing-bootcamp",
     icons: [
       { label: "FDM", icon: Printer, bg: "from-sky-400 to-blue-500" },
       { label: "Layers", icon: Layers, bg: "from-cyan-400 to-sky-500" },
@@ -59,7 +60,7 @@ const eventSlides = [
     description:
       "48-hour hardware sprint with ₹15L in prizes, mentorship and industry partners.",
     bg: "from-[#4c1d95] via-[#a21caf] to-[#c2410c]",
-    href: "/register",
+    href: "/events/ev-mobility-hackathon",
     icons: [
       { label: "EV", icon: Car, bg: "from-orange-400 to-rose-500" },
       { label: "Battery", icon: Battery, bg: "from-fuchsia-400 to-purple-600" },
@@ -75,7 +76,7 @@ const eventSlides = [
     description:
       "From schematic to soldered board — layout, etching and reflow, taught by industry engineers.",
     bg: "from-[#064e3b] via-[#0f766e] to-[#0e7490]",
-    href: "/register",
+    href: "/events/pcb-workshop",
     icons: [
       { label: "Layout", icon: LayoutGrid, bg: "from-teal-400 to-emerald-500" },
       { label: "Fab", icon: Cpu, bg: "from-cyan-400 to-teal-600" },
@@ -91,7 +92,7 @@ const eventSlides = [
     description:
       "Startups and student teams showcase working robotics prototypes to investors and industry.",
     bg: "from-[#831843] via-[#a21caf] to-[#4c1d95]",
-    href: "/register",
+    href: "/events/robotics-demo-day",
     icons: [
       { label: "Robotics", icon: Bot, bg: "from-pink-400 to-fuchsia-600" },
       { label: "Launch", icon: Rocket, bg: "from-amber-400 to-orange-500" },
@@ -167,7 +168,7 @@ export default function HeroCarousel() {
                 </Link>
 
                 <Link
-                  to="/facilities"
+                  to="/Facilitieshomepage"
                   className="flex items-center gap-2 border border-white/30 font-semibold px-6 py-3 rounded-xl hover:bg-white/10 transition"
                 >
                   Explore APIC Facilities
@@ -234,18 +235,15 @@ export default function HeroCarousel() {
                 </p>
 
                 <div className="flex flex-wrap gap-4">
-                  <Link
-                    to={slide.href}
-                    className="flex items-center gap-2 bg-white text-indigo-900 font-semibold px-6 py-3 rounded-xl hover:bg-gray-100 transition"
-                  >
-                    Register →
-                  </Link>
-                  {/* <Link
-                    to={slide.href}
-                    className="flex items-center gap-2 border border-white/30 font-semibold px-6 py-3 rounded-xl hover:bg-white/10 transition"
-                  >
-                    Details
-                  </Link> */}
+                
+
+<Link
+  to="/register"
+  className="flex items-center gap-2 bg-white text-indigo-900 font-semibold px-6 py-3 rounded-xl hover:bg-gray-100 transition"
+>
+  Register →
+</Link>
+                  
                 </div>
               </div>
 

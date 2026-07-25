@@ -30,7 +30,7 @@ export default function Topbar() {
     };
 
     return (
-        <header className="bg-white h-16 border-b flex items-center justify-between px-8" style={{justifyContent:"end",padding:"10px"}}>
+        <header className="bg-white h-16 border-b flex items-center justify-between px-8" style={{justifyContent:"end" , padding:"10px"}}>
             {/* <div className="relative w-[450px]">
                 <Search
                     size={18}

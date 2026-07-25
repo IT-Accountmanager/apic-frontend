@@ -28,7 +28,7 @@ import Messages from "./Users/pages/Messages";
 import Help from "./Users/pages/Help";
 import Promotions from "./Users/pages/Promotions";
 import MyEnquiries from "./Users/pages/MyEnquiries";
-
+import Bookings from "./Users/pages/Bookings.jsx";
 
 import Howitsworksdata from "./components/landingPage/Howitsworksdata.jsx"
 import MachineDetails from './components/landingPage/MachineDetails';
@@ -83,6 +83,7 @@ function App() {
             <Route path="messages" element={<Messages />} />
             <Route path="help" element={<Help />} />
             <Route path="promotions" element={<Promotions />} />
+            <Route path="bookings" element={<Bookings />} />
           </Route>
 
 

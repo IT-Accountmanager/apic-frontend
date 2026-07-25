@@ -1,29 +1,82 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { CheckCircle, ArrowRight, Shield, Zap, Users } from 'lucide-react';
 import Navbar from './Navbar';
 import MachineMarketfilter from './MachineMarketfilter';
 import CTA from './CTA';
 import Footer from './Footer';
+import cnc from '../image/cnc.webp'
+import pcb from '../image/pcb.jpg'
+import robo from '../image/robo.jpg'
 
 const AbnerComponent = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  
+  // Background images for carousel
+  const backgroundImages = [
+  cnc,
+  pcb,
+  robo,
+];
+
+  // Auto-scroll effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % backgroundImages.length);
+    }, 4000); // Change slide every 4 seconds
+
+    return () => clearInterval(interval);
+  }, [backgroundImages.length]);
+
+  // Manual navigation
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+  };
+
   return (
     <>
       <Navbar />
       <section className="relative w-full overflow-hidden font-sans antialiased min-h-[450px] md:h-[450px]">
-        {/* ---------- BACKGROUND IMAGE (professional & premium) ---------- */}
+        {/* ---------- BACKGROUND IMAGE CAROUSEL ---------- */}
         <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1400&q=80"
-            alt="Industrial machinery background"
-            className="h-full w-full object-cover object-center"
-            loading="eager"
-          />
+          {backgroundImages.map((img, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                index === currentSlide ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <img
+                src={img}
+                alt={`Industrial machinery background ${index + 1}`}
+                className="h-full w-full object-cover object-center"
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+            </div>
+          ))}
+          
           {/* dark gradient overlays for depth & readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-800/50 to-slate-900/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+          
           {/* premium accent glow */}
           <div className="absolute -top-20 -right-20 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
           <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-cyan-500/10 blur-2xl" />
+        </div>
+
+        {/* ---------- SLIDE INDICATORS (dots) ---------- */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {backgroundImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              className={`transition-all duration-300 rounded-full ${
+                index === currentSlide
+                  ? 'w-8 h-2 bg-white'
+                  : 'w-2 h-2 bg-white/50 hover:bg-white/80'
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
         </div>
 
         {/* ---------- CONTENT (on top of background) ---------- */}
@@ -91,12 +144,7 @@ const AbnerComponent = () => {
                     <span>Get started</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </button>
-                  <span className="text-[10px] sm:text-xs bg-white/20 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/30 flex items-center gap-1.5 text-white shadow-lg">
-                    <span className="text-yellow-300 text-[10px] sm:text-xs">★</span> 
-                    <span className="font-medium text-[10px] sm:text-xs">Premium</span>
-                    <span className="text-white/60 hidden sm:inline text-[10px] sm:text-xs">·</span>
-                    <span className="text-white/80 hidden sm:inline text-[10px] sm:text-xs">professional grade</span>
-                  </span>
+                  
                 </div>
 
                 {/* small trust line */}
@@ -109,29 +157,8 @@ const AbnerComponent = () => {
               {/* ---------- RIGHT SIDE: IMAGE CARD (hidden on mobile, visible on md+) ---------- */}
               <div className="hidden md:flex flex-1 w-full lg:max-w-lg justify-center lg:justify-end">
                 <div className="relative w-full max-w-sm md:max-w-md">
-                  {/* elegant card frame with glass effect */}
-                  <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/40 ring-1 ring-white/20 bg-white/10 backdrop-blur-md p-1">
-                    <div className="rounded-xl overflow-hidden bg-slate-200/20">
-                      <img
-                        src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop&crop=center&auto=format&q=80"
-                        alt="Professional industrial machines and control panel"
-                        className="w-full h-auto aspect-[4/3] object-cover transition-transform duration-700 hover:scale-105"
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-
-                  {/* floating badge – premium accent */}
-                  <div className="absolute -bottom-2 -right-2 bg-white/90 backdrop-blur-md rounded-xl px-3 py-2 shadow-2xl border border-white/50 flex items-center gap-2">
-                    <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-md">
-                      <Zap size={16} fill="white" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Pro</p>
-                      <p className="text-xs font-bold text-slate-800">Premium access</p>
-                    </div>
-                  </div>
-
+                  
+                
                   {/* small floating dot – design detail */}
                   <div className="absolute -top-2 -left-2 w-12 h-12 bg-blue-400/30 rounded-full blur-2xl -z-10" />
                   <div className="absolute -bottom-6 -right-6 w-20 h-20 bg-cyan-300/20 rounded-full blur-3xl -z-10" />

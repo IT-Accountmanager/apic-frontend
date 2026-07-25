@@ -27,8 +27,6 @@ import Teammanagement from "./Teammanagement";
 // import Maintenance from "./Maintenance";
 // import Quality from "./Quality";
 // import Logistics from "./Logistics";
-import Profilemangement from "./Profilemangement";
-
 
 export default function Exports() {
     const [collapsed, setCollapsed] = useState(false);
@@ -69,7 +67,7 @@ export default function Exports() {
                     <Route path="centresanalytics" element={<CentresAnalytics />} />
                     <Route path="reportsdata" element={<Reportsdata />} />
                     <Route path="registration" element={<Registration />} />
-                    <Route path="profilemanagement" element={<Profilemangement />} />
+
                     <Route path="payments" element={<Payments />} />
                     <Route path="teammanagement" element={<Teammanagement />} />
 
